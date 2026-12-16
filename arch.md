@@ -842,7 +842,7 @@ and duplicated core logic. There is exactly one path money can move by, and ever
 
 ## Technology Stack
 
-See [README.md, Technology](README.md#technology): every component by layer, with version and whether it is running, built or planned.
+See [README.md, Technology (October 2026)](https://github.com/vaullet-dev/architecture/blob/7f4ff50ea34746a903df987c26c98cc4b70680f2/README.md#technology): every component by layer, with version and whether it is running, built or planned.
 
 ## Market Context and Comparable Systems
 
