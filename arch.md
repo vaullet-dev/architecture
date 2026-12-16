@@ -1,5 +1,38 @@
 # Vaullet Walleting System - Architecture Overview
 
+## The new design
+
+We are redesigning Vaullet from the ground up, and we haven't built anything in this section yet.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/design/system-design-dark.svg">
+  <img alt="System design: end user, web app, Keycloak, API gateway, ledger service and transaction service, each service with its own database" src="docs/design/system-design-light.svg">
+</picture>
+
+Each box is something you run, and a request goes left to right. Keycloak is our IAM (identity and access management):
+it holds the users, roles and logins. The web app signs the user in there and sends a token with each request, and the
+gateway checks it. Only the ledger changes balances.
+
+**Later, tokens won't reach the browser.** In the first version the web app holds the token. After that, a Backend for
+Frontend keeps it on the server and gives the browser a session cookie.
+
+### Features per service
+
+Each action the end user takes follows a path of steps. Steps that do the same job belong to one service, and a service
+has the same colour in both pictures.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/design/features-per-service-dark.svg">
+  <img alt="Features per service: the steps for register, top up, pay, and see balance and history, coloured by the service that does each step" src="docs/design/features-per-service-light.svg">
+</picture>
+
+These actions have no path yet: sign in, withdraw, ask for a refund, use a bonus, subscribe. The
+[README](README.md#open-questions) lists the open questions.
+
+## The earlier version
+
+The sections below describe the version we are replacing. Use them as reference, since the new design may drop any of it.
+
 ## System Architecture
 
 ### High-Level Architecture

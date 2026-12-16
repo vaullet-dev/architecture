@@ -31,6 +31,8 @@ flowchart LR
 - **Only the ledger changes balances.** The transaction service asks it to hold, take or add money.
 - **The ledger books a bet or a win in one step.** Game providers call it without going through the transaction service.
 
+[arch.md](arch.md#the-new-design) shows the steps of each action and the service that does them.
+
 ## Planned after the first version
 
 - **Tokens stay out of the browser.** The web app holds the token at first. A Backend for Frontend will keep it on the
@@ -48,7 +50,7 @@ flowchart LR
 
 These documents describe the version we are replacing. Use them as reference, since the new design may drop any of it.
 
-- [Architecture](arch.md)
+- [Architecture](arch.md#the-earlier-version)
 - [Decision records](docs/adr/README.md)
 - [Database schemas](docs/schema/README.md)
 
