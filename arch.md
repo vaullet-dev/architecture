@@ -6,12 +6,12 @@ This is the high-level design of the new Vaullet. It is a draft, and we haven't 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/design/system-design-dark.svg">
-  <img alt="System design: end user, web app, Keycloak, API gateway, ledger service and transaction service, each service with its own database" src="docs/design/system-design-light.svg">
+  <img alt="System design: end user, web app, Keycloak, API gateway, and the user, ledger and transaction services, each with its own database" src="docs/design/system-design-light.svg">
 </picture>
 
-Each box is something you run, and a request goes left to right. Keycloak is our IAM (identity and access management):
-it holds the users, roles and logins. The web app signs the user in there and sends a token with each request, and the
-gateway checks it. Only the ledger changes balances.
+Each box is something you run, and a request goes left to right. The web app signs the user in through Keycloak, our IAM
+(identity and access management), and sends a token with each request. The gateway checks it. The user service opens and
+closes accounts, and only the ledger changes balances.
 
 **Later, tokens won't reach the browser.** In the first version the web app holds the token. After that, a Backend for
 Frontend keeps it on the server and gives the browser a session cookie.
@@ -19,15 +19,41 @@ Frontend keeps it on the server and gives the browser a session cookie.
 ### Features per service
 
 Each action the end user takes follows a path of steps. Steps that do the same job belong to one service, and a service
-has the same colour in both pictures.
+has the same colour in each picture.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/design/features-per-service-dark.svg">
-  <img alt="Features per service: the steps for register, top up, pay, and see balance and history, coloured by the service that does each step" src="docs/design/features-per-service-light.svg">
+  <img alt="Features per service: the steps for register, sign in, reset password or change details, close account, top up, pay, and see balance and history, coloured by the service that does each step" src="docs/design/features-per-service-light.svg">
 </picture>
 
-These actions have no path yet: sign in, withdraw, ask for a refund, use a bonus, subscribe. The
+In the first version the end user pays a shop or app. A payment holds the money first, and the ledger takes it when the
+shop confirms. Top-ups use test money.
+
+These actions have no path yet: withdraw, ask for a refund, use a bonus, subscribe. The
 [README](README.md#open-questions) lists the open questions.
+
+### How a wallet is created
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/design/wallet-creation-dark.svg">
+  <img alt="How a wallet is created: Keycloak, web app, API gateway, then the user service finds the account or creates the user and has the ledger open an empty wallet" src="docs/design/wallet-creation-light.svg">
+</picture>
+
+- **Register and sign in end in the same request.** If a user leaves before the wallet opens, the next sign-in opens it.
+- **The user ID comes from the token.** Nobody can open or read a wallet for someone else.
+- **Each step is safe to repeat.** The ledger allows one owner for each user ID, so nobody gets two wallets.
+
+### What a wallet holds
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/design/wallet-dark.svg">
+  <img alt="An owner has a wallet, and the wallet holds cash, held money and later a bonus" src="docs/design/wallet-light.svg">
+</picture>
+
+- **Held money stays in the wallet,** and the user can't spend it.
+- **The ledger writes each movement twice:** where money leaves and where it arrives.
+- **It never edits what it wrote.** To fix a mistake, it adds new lines.
+- **It stores no names or emails.** The money records stay when a user deletes the login, or when we replace Keycloak.
 
 ## The earlier version
 
