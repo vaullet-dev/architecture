@@ -98,6 +98,6 @@ and is ready to implement.
 
 - [Open Items register](TODO.md) — everything unresolved, with IDs
 - [ADR Template](template.md)
-- [Architecture Overview](../../arch.md)
+- [Architecture Overview](../earlier-version.md)
 - [GitHub - ADR Tools](https://github.com/npryce/adr-tools)
 - [Thoughtworks - Documenting Architecture Decisions](https://www.thoughtworks.com/radar/techniques/lightweight-architecture-decision-records)
