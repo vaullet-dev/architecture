@@ -6,30 +6,20 @@ below zero.
 
 One core serves several domains. We start with iGaming.
 
-> **Status, December 2026:** we are redesigning Vaullet from the ground up, and we haven't built the design on this page
-> yet. The earlier version still runs at [vaullet.dev](https://vaullet.dev).
+> **Status, December 2026:** we are redesigning Vaullet from the ground up. The high-level design on this page is a draft,
+> and we haven't built it yet. The earlier version still runs at [vaullet.dev](https://vaullet.dev).
 
 ## The design
 
-```mermaid
-flowchart LR
-    user([End user]) -->|opens the app| web[Web app]
-    web -->|signs in, gets a token| keycloak[Keycloak]
-    web -->|request + token| gateway[API gateway]
-    gateway -->|gets public keys| keycloak
-    gateway -->|open, read wallet| ledger[Ledger service]
-    gateway -->|top up, pay, list| transaction[Transaction service]
-    transaction -->|hold, take or add money| ledger
-    provider([Game provider]) -->|bet, win, rollback| ledger
-    ledger --> ledgerdb[(Ledger)]
-    transaction --> transactiondb[(Transactions)]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/design/system-design-dark.svg">
+  <img alt="System design: end user, web app, Keycloak, API gateway, ledger service and transaction service, each service with its own database" src="docs/design/system-design-light.svg">
+</picture>
 
 - **Keycloak holds the users, roles and logins.** We build no account service.
 - **The ledger gives each owner its own ID** and links it to the Keycloak user. If we replace Keycloak, the money records
   stay as they are.
 - **Only the ledger changes balances.** The transaction service asks it to hold, take or add money.
-- **The ledger books a bet or a win in one step.** Game providers call it without going through the transaction service.
 
 [arch.md](arch.md#the-new-design) shows the steps of each action and the service that does them.
 
@@ -41,7 +31,7 @@ flowchart LR
 
 ## Open questions
 
-- Which part receives the game provider's calls and checks their signature?
+- Who does the end user pay?
 - Does a payment hold money first, or take it at once?
 - Where does top-up money come from?
 - Which technology goes in each box?

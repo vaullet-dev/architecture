@@ -2,7 +2,7 @@
 
 ## The new design
 
-We are redesigning Vaullet from the ground up, and we haven't built anything in this section yet.
+This is the high-level design of the new Vaullet. It is a draft, and we haven't built any of it yet.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/design/system-design-dark.svg">
