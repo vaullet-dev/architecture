@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 206" width="1300" height="206" role="img" aria-label="After registering or signing in through Keycloak, the web app asks for the account and the gateway checks the token. If the account is open, the user service returns it. If not, the user service creates the user, the ledger opens an empty wallet, and the user service returns the account." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#1f2328" stroke-width="1.8"/></marker></defs>
+<rect x="2" y="10" width="120" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="62" y="48" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Register</text>
+<rect x="2" y="130" width="120" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="62" y="168" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Sign in</text>
+<rect x="154" y="2" width="154" height="80" rx="8" fill="#c4c4c4"/>
+<text x="231" y="26" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Create login,</text>
+<text x="231" y="48" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">confirm email</text>
+<text x="231" y="70" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">(Keycloak)</text>
+<rect x="154" y="122" width="154" height="80" rx="8" fill="#c4c4c4"/>
+<text x="231" y="157" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Check login</text>
+<text x="231" y="179" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">(Keycloak)</text>
+<rect x="354" y="62" width="164" height="80" rx="8" fill="#c4c4c4"/>
+<text x="436" y="86" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Ask for</text>
+<text x="436" y="108" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">my account</text>
+<text x="436" y="130" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">(Web app)</text>
+<rect x="548" y="62" width="142" height="80" rx="8" fill="#c4c4c4"/>
+<text x="619" y="97" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Check the token</text>
+<text x="619" y="119" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">(API gateway)</text>
+<path d="M805 37L888 102L805 167L722 102z" fill="#7fb2f0"/>
+<text x="805" y="97" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Account</text>
+<text x="805" y="119" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">open?</text>
+<rect x="948" y="122" width="138" height="80" rx="8" fill="#7fb2f0"/>
+<text x="1017" y="168" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Create the user</text>
+<rect x="1126" y="122" width="172" height="80" rx="8" fill="#57c957"/>
+<text x="1212" y="157" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Open an empty</text>
+<text x="1212" y="179" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">wallet</text>
+<rect x="1126" y="2" width="172" height="80" rx="8" fill="#7fb2f0"/>
+<text x="1212" y="48" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Return the account</text>
+<path d="M122 42L152 42" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<path d="M122 162L152 162" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<path d="M308 42L318 42Q328 42 328 52L328 92Q328 102 338 102L352 102" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<path d="M308 162L318 162Q328 162 328 152L328 112Q328 102 338 102L352 102" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<path d="M518 102L546 102" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<path d="M690 102L720 102" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<path d="M888 102L906 102Q916 102 916 92L916 52Q916 42 926 42L1124 42" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="926" y="78" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">yes</text>
+<path d="M888 102L906 102Q916 102 916 112L916 152Q916 162 926 162L946 162" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="926" y="138" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">no</text>
+<path d="M1086 162L1124 162" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<path d="M1212 122L1212 84" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+</svg>

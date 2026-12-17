@@ -1,37 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 544" width="1300" height="544" role="img" aria-label="The end user opens the web app. The web app signs in through Keycloak, gets a token and sends it with each request to the API gateway. The gateway gets public keys from Keycloak. It calls the ledger service to open or read a wallet, and the transaction service to top up, pay or list. The transaction service asks the ledger service to hold, take or add money. Each service has its own database." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 528" width="1300" height="528" role="img" aria-label="The end user opens the web app. The web app signs in through Keycloak, gets a token and sends it with each request to the API gateway, which gets public keys from Keycloak. The gateway calls the user service to open or close an account, the ledger service to read a wallet, and the transaction service to top up, pay or list. The user service asks the ledger to open or close the wallet. The transaction service asks the ledger to hold, take or add money. Each service has its own database." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
 <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#1f2328" stroke-width="1.8"/></marker></defs>
 <text x="266" y="24" font-size="20" font-weight="400" fill="#59636e" text-anchor="start">Vaullet</text>
-<rect x="262" y="34" width="1036" height="508" rx="8" fill="none" stroke="#818b98" stroke-width="2"/>
-<rect x="2" y="244" width="130" height="72" rx="36.0" fill="none" stroke="#1f2328" stroke-width="2"/>
-<text x="67.0" y="286.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">End user</text>
+<rect x="262" y="34" width="1036" height="492" rx="8" fill="none" stroke="#818b98" stroke-width="2"/>
+<rect x="2" y="244" width="130" height="72" rx="36" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="67" y="286.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">End user</text>
 <rect x="286" y="232" width="160" height="96" rx="8" fill="#c4c4c4"/>
-<text x="366.0" y="275.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Web app</text>
-<text x="366.0" y="296.9" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Holds the token</text>
+<text x="366" y="275.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Web app</text>
+<text x="366" y="297" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Holds the token</text>
 <rect x="586" y="58" width="170" height="96" rx="8" fill="#c4c4c4"/>
-<text x="671.0" y="90.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Keycloak (IAM)</text>
-<text x="671.0" y="112.0" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Users, roles,</text>
-<text x="671.0" y="133.9" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">tokens</text>
+<text x="671" y="90.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Keycloak (IAM)</text>
+<text x="671" y="112" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Logins, roles,</text>
+<text x="671" y="134" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">tokens</text>
 <rect x="586" y="232" width="170" height="96" rx="8" fill="#c4c4c4"/>
-<text x="671.0" y="264.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">API gateway</text>
-<text x="671.0" y="285.9" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Checks the token,</text>
-<text x="671.0" y="307.9" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">picks the service</text>
+<text x="671" y="264.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">API gateway</text>
+<text x="671" y="286" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Checks the token,</text>
+<text x="671" y="308" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">picks the service</text>
+<rect x="906" y="58" width="204" height="96" rx="8" fill="#7fb2f0"/>
+<text x="1008" y="90.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">User service</text>
+<text x="1008" y="112" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Opens and closes</text>
+<text x="1008" y="134" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">accounts</text>
 <rect x="906" y="232" width="204" height="96" rx="8" fill="#57c957"/>
-<text x="1008.0" y="264.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Ledger service</text>
-<text x="1008.0" y="285.9" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Owners, wallets,</text>
-<text x="1008.0" y="307.9" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">holds, balances</text>
-<rect x="906" y="422" width="204" height="96" rx="8" fill="#f28c5c"/>
-<text x="1008.0" y="465.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Transaction service</text>
-<text x="1008.0" y="486.9" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Requests and results</text>
-<path d="M1146 245V315a65.0 13 0 0 0 130 0V245z" fill="#57c957"/>
-<ellipse cx="1211.0" cy="245" rx="65.0" ry="13" fill="#45a745"/>
-<text x="1211.0" y="292.4" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Ledger</text>
-<path d="M1146 435V505a65.0 13 0 0 0 130 0V435z" fill="#f28c5c"/>
-<ellipse cx="1211.0" cy="435" rx="65.0" ry="13" fill="#c9744c"/>
-<text x="1211.0" y="482.4" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Transactions</text>
-<text x="906" y="78" font-size="17" font-weight="400" fill="#1f2328" text-anchor="start">The ledger gives each owner its own ID</text>
-<text x="906" y="101" font-size="17" font-weight="400" fill="#1f2328" text-anchor="start">and links it to the Keycloak user ID. If we</text>
-<text x="906" y="124" font-size="17" font-weight="400" fill="#1f2328" text-anchor="start">ever replace Keycloak, the money</text>
-<text x="906" y="147" font-size="17" font-weight="400" fill="#1f2328" text-anchor="start">records stay as they are.</text>
+<text x="1008" y="264.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Ledger service</text>
+<text x="1008" y="286" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Owners, wallets,</text>
+<text x="1008" y="308" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">holds, balances</text>
+<rect x="906" y="406" width="204" height="96" rx="8" fill="#f28c5c"/>
+<text x="1008" y="449.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Transaction service</text>
+<text x="1008" y="471" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Requests and results</text>
+<path d="M1146 71V141a65 13 0 0 0 130 0V71z" fill="#7fb2f0"/>
+<ellipse cx="1211" cy="71" rx="65" ry="13" fill="#5f93d3"/>
+<text x="1211" y="118.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Users</text>
+<path d="M1146 245V315a65 13 0 0 0 130 0V245z" fill="#57c957"/>
+<ellipse cx="1211" cy="245" rx="65" ry="13" fill="#45a745"/>
+<text x="1211" y="292.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Ledger</text>
+<path d="M1146 419V489a65 13 0 0 0 130 0V419z" fill="#f28c5c"/>
+<ellipse cx="1211" cy="419" rx="65" ry="13" fill="#c9744c"/>
+<text x="1211" y="466.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Transactions</text>
 <path d="M132 280L284 280" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
 <text x="196" y="268" font-size="16" font-weight="400" fill="#1f2328" text-anchor="middle">opens the app</text>
 <path d="M366 232L366 116Q366 106 376 106L584 106" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
@@ -39,13 +42,20 @@
 <path d="M446 280L584 280" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
 <text x="515" y="268" font-size="16" font-weight="400" fill="#1f2328" text-anchor="middle">request + token</text>
 <path d="M671 232L671 156" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<text x="682" y="200" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">gets public keys</text>
+<text x="660" y="200" font-size="16" font-weight="400" fill="#1f2328" text-anchor="end">gets public keys</text>
 <path d="M756 280L904 280" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<text x="830" y="268" font-size="16" font-weight="400" fill="#1f2328" text-anchor="middle">open, read wallet</text>
-<path d="M671 328L671 460Q671 470 681 470L904 470" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<text x="786" y="458" font-size="16" font-weight="400" fill="#1f2328" text-anchor="middle">top up, pay, list</text>
-<path d="M1008 422L1008 330" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<text x="1019" y="381" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">hold, take or add money</text>
+<text x="853" y="268" font-size="16" font-weight="400" fill="#1f2328" text-anchor="middle">read wallet</text>
+<path d="M756 280L790 280Q800 280 800 270L800 116Q800 106 810 106L904 106" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="811" y="188" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">open, close</text>
+<text x="811" y="208" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">account</text>
+<path d="M756 280L790 280Q800 280 800 290L800 444Q800 454 810 454L904 454" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="811" y="362" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">top up,</text>
+<text x="811" y="382" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">pay, list</text>
+<path d="M1008 154L1008 230" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="1019" y="198" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">open, close wallet</text>
+<path d="M1008 406L1008 330" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="1019" y="373" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">hold, take or add money</text>
+<path d="M1110 106L1144 106" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
 <path d="M1110 280L1144 280" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<path d="M1110 470L1144 470" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<path d="M1110 454L1144 454" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
 </svg>

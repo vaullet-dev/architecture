@@ -1,66 +1,116 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 566" width="1300" height="566" role="img" aria-label="Register: create login in Keycloak, then the ledger opens a wallet. Top up: the transaction service checks the request, the ledger adds the money, the transaction service saves the result. Pay: the transaction service checks the request, the ledger holds the money or refuses, then takes it, and the transaction service saves the result. See balance and history: the ledger reads the balance, the transaction service lists the transactions." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 822" width="1300" height="822" role="img" aria-label="Register: Keycloak creates the login and confirms the email, the user service creates the user, the ledger opens the wallet. Sign in: Keycloak checks the login, the user service finds or creates the user, the ledger reads the wallet. Reset password or change details: Keycloak confirms the identity and saves the change. Close account: the user service checks the request, the ledger closes the wallet if it is empty, Keycloak deletes the login. Top up: the transaction service checks the request, the ledger adds the money, the transaction service saves the result. Pay: the transaction service checks the request, the ledger holds the money or refuses, then takes it, and the transaction service saves the result. See balance and history: the ledger reads the balance, the transaction service lists the transactions." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
 <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#1f2328" stroke-width="1.8"/></marker></defs>
 <text x="200" y="24" font-size="20" font-weight="400" fill="#59636e" text-anchor="start">Actions</text>
-<rect x="196" y="34" width="218" height="376" rx="8" fill="none" stroke="#818b98" stroke-width="2"/>
+<rect x="196" y="34" width="218" height="640" rx="8" fill="none" stroke="#818b98" stroke-width="2"/>
 <text x="466" y="24" font-size="20" font-weight="400" fill="#59636e" text-anchor="start">Action paths</text>
-<rect x="462" y="34" width="836" height="376" rx="8" fill="none" stroke="#818b98" stroke-width="2"/>
-<rect x="2" y="186" width="130" height="72" rx="36.0" fill="none" stroke="#1f2328" stroke-width="2"/>
-<text x="67.0" y="228.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">End user</text>
+<rect x="462" y="34" width="836" height="640" rx="8" fill="none" stroke="#818b98" stroke-width="2"/>
+<rect x="2" y="318" width="130" height="72" rx="36" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="67" y="360.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">End user</text>
+<path d="M132 354L154 354Q164 354 164 344L164 100Q164 90 174 90L218 90" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
 <rect x="220" y="58" width="170" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
-<text x="305.0" y="96.0" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Register</text>
-<path d="M132 222L154 222Q164 222 164 212L164 100Q164 90 174 90L218 90" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="305" y="96" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Register</text>
 <path d="M390 90L484 90" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
 <rect x="486" y="58" width="170" height="64" rx="8" fill="#c4c4c4"/>
-<text x="571.0" y="85.0" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Create login</text>
-<text x="571.0" y="107.0" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">(Keycloak)</text>
-<rect x="692" y="58" width="170" height="64" rx="8" fill="#57c957"/>
-<text x="777.0" y="96.0" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Open wallet</text>
+<text x="571" y="85" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Create login</text>
+<text x="571" y="107" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">(Keycloak)</text>
+<rect x="692" y="58" width="170" height="64" rx="8" fill="#c4c4c4"/>
+<text x="777" y="85" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Confirm email</text>
+<text x="777" y="107" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">(Keycloak)</text>
 <path d="M656 90L690 90" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="898" y="58" width="170" height="64" rx="8" fill="#7fb2f0"/>
+<text x="983" y="96" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Create user</text>
+<path d="M862 90L896 90" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="1104" y="58" width="170" height="64" rx="8" fill="#57c957"/>
+<text x="1189" y="96" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Open wallet</text>
+<path d="M1068 90L1102 90" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<path d="M132 354L154 354Q164 354 164 344L164 188Q164 178 174 178L218 178" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
 <rect x="220" y="146" width="170" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
-<text x="305.0" y="172.9" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Create transaction:</text>
-<text x="305.0" y="194.9" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">top up</text>
-<path d="M132 222L154 222Q164 222 164 212L164 188Q164 178 174 178L218 178" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="305" y="184" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Sign in</text>
 <path d="M390 178L484 178" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<rect x="486" y="146" width="170" height="64" rx="8" fill="#f28c5c"/>
-<text x="571.0" y="183.9" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Check request</text>
-<rect x="692" y="146" width="170" height="64" rx="8" fill="#57c957"/>
-<text x="777.0" y="183.9" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Add money</text>
+<rect x="486" y="146" width="170" height="64" rx="8" fill="#c4c4c4"/>
+<text x="571" y="173" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Check login</text>
+<text x="571" y="195" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">(Keycloak)</text>
+<rect x="692" y="146" width="170" height="64" rx="8" fill="#7fb2f0"/>
+<text x="777" y="173" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Find user,</text>
+<text x="777" y="195" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">or create it</text>
 <path d="M656 178L690 178" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<rect x="898" y="146" width="170" height="64" rx="8" fill="#f28c5c"/>
-<text x="983.0" y="183.9" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Save result</text>
+<rect x="898" y="146" width="170" height="64" rx="8" fill="#57c957"/>
+<text x="983" y="184" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Read wallet</text>
 <path d="M862 178L896 178" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<path d="M132 354L154 354Q164 354 164 344L164 276Q164 266 174 266L218 266" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
 <rect x="220" y="234" width="170" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
-<text x="305.0" y="260.9" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Create transaction:</text>
-<text x="305.0" y="282.9" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">pay</text>
-<path d="M132 222L154 222Q164 222 164 232L164 256Q164 266 174 266L218 266" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="305" y="261" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Reset password,</text>
+<text x="305" y="283" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">change details</text>
 <path d="M390 266L484 266" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<rect x="486" y="234" width="170" height="64" rx="8" fill="#f28c5c"/>
-<text x="571.0" y="271.9" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Check request</text>
-<rect x="692" y="234" width="170" height="64" rx="8" fill="#57c957"/>
-<text x="777.0" y="260.9" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Hold money,</text>
-<text x="777.0" y="282.9" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">or refuse</text>
+<rect x="486" y="234" width="170" height="64" rx="8" fill="#c4c4c4"/>
+<text x="571" y="261" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Confirm identity</text>
+<text x="571" y="283" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">(Keycloak)</text>
+<rect x="692" y="234" width="170" height="64" rx="8" fill="#c4c4c4"/>
+<text x="777" y="261" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Save change</text>
+<text x="777" y="283" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">(Keycloak)</text>
 <path d="M656 266L690 266" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<rect x="898" y="234" width="170" height="64" rx="8" fill="#57c957"/>
-<text x="983.0" y="271.9" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Take money</text>
-<path d="M862 266L896 266" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<rect x="1104" y="234" width="170" height="64" rx="8" fill="#f28c5c"/>
-<text x="1189.0" y="271.9" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Save result</text>
-<path d="M1068 266L1102 266" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<path d="M132 354L218 354" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
 <rect x="220" y="322" width="170" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
-<text x="305.0" y="348.9" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">See balance</text>
-<text x="305.0" y="370.9" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">and history</text>
-<path d="M132 222L154 222Q164 222 164 232L164 344Q164 354 174 354L218 354" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="305" y="360" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Close account</text>
 <path d="M390 354L484 354" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<rect x="486" y="322" width="170" height="64" rx="8" fill="#57c957"/>
-<text x="571.0" y="359.9" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Read balance</text>
-<rect x="692" y="322" width="170" height="64" rx="8" fill="#f28c5c"/>
-<text x="777.0" y="359.9" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">List transactions</text>
+<rect x="486" y="322" width="170" height="64" rx="8" fill="#7fb2f0"/>
+<text x="571" y="360" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Check request</text>
+<rect x="692" y="322" width="170" height="64" rx="8" fill="#57c957"/>
+<text x="777" y="349" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Close wallet,</text>
+<text x="777" y="371" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">if empty</text>
 <path d="M656 354L690 354" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<text x="4" y="452" font-size="20" font-weight="400" fill="#59636e" text-anchor="start">Microservices these paths give us</text>
-<rect x="2" y="468" width="636" height="88" rx="8" fill="#f28c5c"/>
-<text x="320.0" y="507.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Transaction service</text>
-<text x="320.0" y="529.0" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Requests and their results</text>
-<rect x="662" y="468" width="636" height="88" rx="8" fill="#57c957"/>
-<text x="980.0" y="507.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Ledger service</text>
-<text x="980.0" y="529.0" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Owners, wallets, holds and balances</text>
+<rect x="898" y="322" width="170" height="64" rx="8" fill="#c4c4c4"/>
+<text x="983" y="349" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Delete login</text>
+<text x="983" y="371" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">(Keycloak)</text>
+<path d="M862 354L896 354" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<path d="M132 354L154 354Q164 354 164 364L164 432Q164 442 174 442L218 442" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="220" y="410" width="170" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="305" y="437" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Create transaction:</text>
+<text x="305" y="459" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">top up</text>
+<path d="M390 442L484 442" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="486" y="410" width="170" height="64" rx="8" fill="#f28c5c"/>
+<text x="571" y="448" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Check request</text>
+<rect x="692" y="410" width="170" height="64" rx="8" fill="#57c957"/>
+<text x="777" y="448" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Add money</text>
+<path d="M656 442L690 442" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="898" y="410" width="170" height="64" rx="8" fill="#f28c5c"/>
+<text x="983" y="448" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Save result</text>
+<path d="M862 442L896 442" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<path d="M132 354L154 354Q164 354 164 364L164 520Q164 530 174 530L218 530" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="220" y="498" width="170" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="305" y="525" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Create transaction:</text>
+<text x="305" y="547" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">pay</text>
+<path d="M390 530L484 530" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="486" y="498" width="170" height="64" rx="8" fill="#f28c5c"/>
+<text x="571" y="536" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Check request</text>
+<rect x="692" y="498" width="170" height="64" rx="8" fill="#57c957"/>
+<text x="777" y="525" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Hold money,</text>
+<text x="777" y="547" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">or refuse</text>
+<path d="M656 530L690 530" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="898" y="498" width="170" height="64" rx="8" fill="#57c957"/>
+<text x="983" y="536" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Take money</text>
+<path d="M862 530L896 530" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="1104" y="498" width="170" height="64" rx="8" fill="#f28c5c"/>
+<text x="1189" y="536" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Save result</text>
+<path d="M1068 530L1102 530" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<path d="M132 354L154 354Q164 354 164 364L164 608Q164 618 174 618L218 618" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="220" y="586" width="170" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="305" y="613" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">See balance</text>
+<text x="305" y="635" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">and history</text>
+<path d="M390 618L484 618" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="486" y="586" width="170" height="64" rx="8" fill="#57c957"/>
+<text x="571" y="624" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Read balance</text>
+<rect x="692" y="586" width="170" height="64" rx="8" fill="#f28c5c"/>
+<text x="777" y="624" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">List transactions</text>
+<path d="M656 618L690 618" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="6" y="716" font-size="20" font-weight="400" fill="#59636e" text-anchor="start">Microservices these paths give us</text>
+<rect x="2" y="732" width="416" height="88" rx="8" fill="#7fb2f0"/>
+<text x="210" y="771.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">User service</text>
+<text x="210" y="793" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Opens and closes accounts</text>
+<rect x="442" y="732" width="416" height="88" rx="8" fill="#f28c5c"/>
+<text x="650" y="771.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Transaction service</text>
+<text x="650" y="793" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Requests and their results</text>
+<rect x="882" y="732" width="416" height="88" rx="8" fill="#57c957"/>
+<text x="1090" y="771.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Ledger service</text>
+<text x="1090" y="793" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Owners, wallets, holds and balances</text>
 </svg>
