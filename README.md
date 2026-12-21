@@ -1,10 +1,12 @@
 # Vaullet
 
-Vaullet is a wallet core that apps and game servers call directly. Every cent is a typed, double-entry posting: cash,
-bonus, or held. Retried calls never double-post. Rules decide spend order and when bonus becomes cash. No balance goes
-below zero.
+Vaullet is a wallet, promo, fidelity and referral system for betting platforms and online shops. Transactions are the
+source of truth. Each transaction is a state machine, and the Wallet, Promo, Fidelity and Referral parts follow its
+moves. The ledger records every cent as a double-entry posting, and no balance goes below zero. A retried
+call never posts twice.
 
-One core serves several domains. We start with iGaming.
+Many tenants share one platform, and each tenant sets its own configuration and transaction workflow. We start with
+betting platforms.
 
 > **Status, December 2026:** we are redesigning Vaullet from the ground up. The high-level design on this page is a draft,
 > and we haven't built it yet. The earlier version still runs at [vaullet.dev](https://vaullet.dev).
@@ -16,7 +18,8 @@ One core serves several domains. We start with iGaming.
   <img alt="System design: end user, web app, Keycloak, API gateway, and the user, ledger and transaction services, each with its own database" src="docs/design/system-design-light.svg">
 </picture>
 
-[The architecture page](arch.md) explains the picture and shows which service does each step.
+[The architecture page](arch.md) explains the picture and shows which service does each step. The
+[business rules](business-rules.md) say what each tenant runs and what it can set.
 
 ## The paths
 
@@ -25,7 +28,7 @@ We design Vaullet one path at a time, and each path has its own page.
 | Path | What it covers | State |
 |---|---|---|
 | [User](paths/user/README.md) | From registration to a closed account | Draft |
-| Transaction | Top up, pay, see the history | Next |
+| [Transaction](paths/transaction/README.md) | A transaction's states and moves, and what follows them | Draft |
 | Ledger | What a wallet holds and how money moves | Next |
 
 ## The earlier version
