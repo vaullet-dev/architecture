@@ -15,6 +15,21 @@ closes accounts, and only the ledger changes balances.
 **Later, tokens won't reach the browser.** In the first version the web app holds the token. After that, a Backend for
 Frontend keeps it on the server and gives the browser a session cookie.
 
+## Decisions
+
+We decided these on 21 December 2026:
+
+- **Product:** Vaullet is a wallet, promo, fidelity and referral system for betting platforms and online shops.
+- **Core:** transactions are the source of truth. Each transaction is a state machine, and the Wallet, Promo, Fidelity
+  and Referral parts follow its moves.
+- **Tenants:** one tenant per brand, a shop or a betting platform, in one of three
+  [setups](business-rules.md#tenants).
+- **Configuration:** each tenant keeps its own configuration and transaction workflow. We store each change as a
+  version, and a transaction finishes under the version it started with.
+- **Workflows:** a state has one of four kinds and a move one of five money effects, so any workflow runs on the same
+  core. The [transaction path](paths/transaction/README.md) shows an example.
+- **Money:** a user can hold several currencies, and cash pays before bonus money.
+
 ## Features per service
 
 Each action the end user takes follows a path of steps. Steps that do the same job belong to one service, and a service
@@ -25,8 +40,8 @@ has the same colour in each picture.
   <img alt="Features per service: the steps for register, sign in, reset password or change details, close account, top up, pay, and see balance and history, coloured by the service that does each step" src="docs/design/features-per-service-light.svg">
 </picture>
 
-In the first version the end user pays a shop or app. A payment holds the money first, and the ledger takes it when the
-shop confirms. Top-ups use test money.
+The first version serves betting platforms, and deposits use test money. The
+[transaction path](paths/transaction/README.md) shows how a transaction moves through its states.
 
 These actions have no steps yet: withdraw, ask for a refund, use a bonus, subscribe.
 
@@ -51,7 +66,5 @@ The [user path](paths/user/README.md) shows registration, sign-in and closing an
 
 ## Open questions
 
-- How does the shop confirm or cancel a payment, and when does a hold run out?
-- Which other actions does the end user need?
-- Do we need more than one currency?
-- Which technology goes in each box?
+- Other actions the end user needs.
+- The technology for each box.

@@ -1,0 +1,73 @@
+# Business rules
+
+These rules apply to all tenants and their users. This page is a draft, and we haven't built any of it yet.
+
+Vaullet has four parts: **Wallet** for money, **Promo** for bonuses, **Fidelity** for loyalty points and **Referral**
+for affiliates.
+
+## Tenants
+
+Vaullet is multi-tenant, with one tenant for each brand. A tenant is a shop or a betting platform. A company with both
+runs them as separate tenants. Each tenant owns its users, its money and its licences.
+
+| Setup | Who keeps the transactions | What Vaullet runs |
+|---|---|---|
+| Shop with its own history | The shop, which sends us a copy of each transaction | Fidelity, Promo and Referral |
+| Shop on our backend | Vaullet | The shop's whole backend, plus Fidelity, Promo and Referral. The shop chooses where its users sign in: with us, or with the shop. |
+| Betting platform | Vaullet | Everything, through our API. First we build a demo frontend where online game providers plug in. |
+
+## Tenant configuration
+
+Each tenant sets:
+
+- its setup, and for a shop on our backend, where users sign in;
+- the currencies its users can hold;
+- how long held money waits before it goes back;
+- its promo offers, fidelity rate and referral commission;
+- its game providers, and later its payment providers;
+- its transaction workflow, as the [transaction path](paths/transaction/README.md) describes.
+
+We store each change as a new version of the configuration. Vaullet runs each transaction to the end under the version
+it started with, so a tenant can change its rules without touching transactions in progress.
+
+All tenants share these rules: the kinds of state and the money effects, cash before bonus money, no balance below zero,
+and no names or emails in the ledger.
+
+## Users
+
+A user is a tenant's customer. The ledger stores only an ID for each user. If a tenant blocks a user, we refuse that
+user's new transactions.
+
+## Money
+
+- A user can hold several currencies, each with its own cash, bonus and held balances. Points sit in their own account.
+- Bets and payments use cash first, then bonus money.
+- The real money stays with the tenant and its payment provider. Vaullet keeps the record.
+
+## Promo
+
+The tenant defines offers, such as a deposit bonus or a free bet. Each bonus has an amount, a wagering target and an end
+date. Once the user meets the target, the bonus becomes cash. If the user withdraws before that, we cancel the bonus.
+
+## Fidelity
+
+Users earn points on completed transactions, at the tenant's rate. Points expire. Users spend them on bonuses, or as a
+discount in a shop. Tiers come later.
+
+## Referral
+
+An affiliate is a partner who brings users to a tenant. The tenant names the affiliate when the user signs up, and the
+link never changes. The affiliate earns a share of the tenant's revenue from that user, a fixed amount for the first
+deposit or purchase, or both, counted each month. Affiliates can also receive promo and fidelity awards.
+
+## Reports
+
+Each tenant sees its balances, the bonuses and points it still owes, and its affiliate commissions.
+
+## Open questions
+
+- Can a user move money between their own currencies? Proposal: not yet, and each transaction moves one currency.
+- Roles in the back office. Proposal: tenant staff set rules, approve withdrawals and correct balances, each
+  correction is a transaction, and our own staff only read.
+
+[All paths](README.md#the-paths)
