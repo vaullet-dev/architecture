@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 244" width="1300" height="244" role="img" aria-label="Our staff ask the tenant manager for a new tenant. It saves the tenant as setting up, creates its realm in Keycloak, and asks the user, transaction and ledger services to prepare their data. Then it saves the rules and workflow as version 1, creates API keys in OpenBao, checks the tenant and sets it active." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#f0f6fc" stroke-width="1.8"/></marker></defs>
+<rect x="2" y="90" width="112" height="64" rx="32" fill="none" stroke="#f0f6fc" stroke-width="2"/>
+<text x="58" y="128.3" font-size="18" font-weight="600" fill="#f0f6fc" text-anchor="middle">Our staff</text>
+<rect x="150" y="90" width="158" height="64" rx="8" fill="#a99bf0"/>
+<text x="229" y="117" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Save tenant</text>
+<text x="229" y="139" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">as "setting up"</text>
+<rect x="344" y="90" width="150" height="64" rx="8" fill="#c4c4c4"/>
+<text x="419" y="117" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Create realm</text>
+<text x="419" y="139" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">(Keycloak)</text>
+<rect x="530" y="2" width="180" height="64" rx="8" fill="#7fb2f0"/>
+<text x="620" y="29" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">3. Prepare data</text>
+<text x="620" y="51" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">(User service)</text>
+<rect x="530" y="90" width="180" height="64" rx="8" fill="#f28c5c"/>
+<text x="620" y="117" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">3. Prepare data</text>
+<text x="620" y="139" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">(Transaction service)</text>
+<rect x="530" y="178" width="180" height="64" rx="8" fill="#57c957"/>
+<text x="620" y="205" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">3. Prepare data</text>
+<text x="620" y="227" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">(Ledger service)</text>
+<rect x="746" y="90" width="168" height="64" rx="8" fill="#a99bf0"/>
+<text x="830" y="117" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">4. Save rules and</text>
+<text x="830" y="139" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">workflow, version 1</text>
+<rect x="950" y="90" width="158" height="64" rx="8" fill="#c4c4c4"/>
+<text x="1029" y="117" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">5. Create API keys</text>
+<text x="1029" y="139" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">(OpenBao)</text>
+<rect x="1144" y="90" width="154" height="64" rx="8" fill="#a99bf0"/>
+<text x="1221" y="117" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">6. Check, then</text>
+<text x="1221" y="139" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">set "active"</text>
+<path d="M114 122L148 122" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<path d="M308 122L342 122" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<path d="M494 122L528 122" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<path d="M710 122L744 122" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<path d="M494 122L501 122Q511 122 511 112L511 44Q511 34 521 34L528 34" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<path d="M710 34L717 34Q727 34 727 44L727 112Q727 122 737 122L744 122" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<path d="M494 122L501 122Q511 122 511 132L511 200Q511 210 521 210L528 210" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<path d="M710 210L717 210Q727 210 727 200L727 132Q727 122 737 122L744 122" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<path d="M914 122L948 122" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<path d="M1108 122L1142 122" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+</svg>

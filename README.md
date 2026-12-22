@@ -15,11 +15,12 @@ betting platforms.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/design/system-design-dark.svg">
-  <img alt="System design: end user, web app, Keycloak, API gateway, and the user, ledger and transaction services, each with its own database" src="docs/design/system-design-light.svg">
+  <img alt="System design: end user, web app, Keycloak, API gateway, tenant manager, and the user, ledger and transaction services, each service with its own database" src="docs/design/system-design-light.svg">
 </picture>
 
 [The architecture page](arch.md) explains the picture and shows which service does each step. The
-[business rules](business-rules.md) say what each tenant runs and what it can set.
+[business rules](business-rules.md) say what each tenant runs and what it can set. The [step 1 plan](step-1-plan.md)
+lists what we build first.
 
 ## The paths
 
@@ -27,6 +28,7 @@ We design Vaullet one path at a time, and each path has its own page.
 
 | Path | What it covers | State |
 |---|---|---|
+| [Tenant](paths/tenant/README.md) | How the tenant manager creates a tenant | Draft |
 | [User](paths/user/README.md) | From registration to a closed account | Draft |
 | [Transaction](paths/transaction/README.md) | A transaction's states and moves, and what follows them | Draft |
 | Ledger | What a wallet holds and how money moves | Next |
