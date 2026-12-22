@@ -1,43 +1,103 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 372" width="1300" height="372" role="img" aria-label="Register: first Keycloak creates the login and confirms the email, then the user service creates the user, then the ledger opens the wallet. Sign in: first Keycloak checks the login, then the user service finds or creates the user, then the ledger reads the wallet. Reset password or change details: Keycloak confirms the identity and saves the change. Close account: first the user service checks the request, then the ledger closes the wallet if it is empty, then Keycloak deletes the login." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 772" width="1300" height="772" role="img" aria-label="Seven user paths. Register: Keycloak creates the login and confirms the email, the user service creates the user, the ledger service opens the wallet. Sign in: Keycloak checks the login, the user service finds or creates the user, the ledger service reads the wallet. Add details: the user service saves the name and birth date. Reset password or change login: Keycloak confirms the identity, then saves the change. Close account: Keycloak asks for a new sign-in, the user service sets the account to closing, the transaction service stops new bets and settles open ones, then pays the money out, the ledger service closes the wallet if it is empty, Keycloak disables the login, the user service sets the account to closed. Reopen account, by staff: the user service checks that records still exist, the ledger service reopens the wallet, the transaction service allows new transactions, Keycloak enables the login. Block account, by staff: the user service sets the account to blocked, the transaction service refuses new transactions." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
 <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#1f2328" stroke-width="1.8"/></marker></defs>
-<text x="2" y="40.5" font-size="18" font-weight="600" fill="#1f2328" text-anchor="start">The user</text>
-<text x="2" y="142.5" font-size="18" font-weight="600" fill="#1f2328" text-anchor="start">Keycloak</text>
-<text x="2" y="240.5" font-size="18" font-weight="600" fill="#1f2328" text-anchor="start">User service</text>
-<text x="2" y="338.5" font-size="18" font-weight="600" fill="#1f2328" text-anchor="start">Ledger service</text>
-<path d="M2 82H1298" stroke="#818b98" stroke-width="1" stroke-opacity="0.6"/>
-<path d="M2 185H1298" stroke="#818b98" stroke-width="1" stroke-opacity="0.6"/>
-<path d="M2 283H1298" stroke="#818b98" stroke-width="1" stroke-opacity="0.6"/>
-<rect x="186" y="2" width="260" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
-<text x="316" y="40" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Register</text>
-<rect x="186" y="98" width="260" height="76" rx="8" fill="#c4c4c4"/>
-<text x="316" y="131" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Create login,</text>
-<text x="316" y="153" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">confirm email</text>
-<rect x="186" y="196" width="260" height="76" rx="8" fill="#7fb2f0"/>
-<text x="316" y="240" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Create user</text>
-<rect x="186" y="294" width="260" height="76" rx="8" fill="#57c957"/>
-<text x="316" y="338" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">3. Open wallet</text>
-<rect x="470" y="2" width="260" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
-<text x="600" y="40" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Sign in</text>
-<rect x="470" y="98" width="260" height="76" rx="8" fill="#c4c4c4"/>
-<text x="600" y="142" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Check login</text>
-<rect x="470" y="196" width="260" height="76" rx="8" fill="#7fb2f0"/>
-<text x="600" y="229" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Find user,</text>
-<text x="600" y="251" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">or create it</text>
-<rect x="470" y="294" width="260" height="76" rx="8" fill="#57c957"/>
-<text x="600" y="338" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">3. Read wallet</text>
-<rect x="754" y="2" width="260" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
-<text x="884" y="29" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Reset password,</text>
-<text x="884" y="51" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">change details</text>
-<rect x="754" y="98" width="260" height="76" rx="8" fill="#c4c4c4"/>
-<text x="884" y="131" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Confirm identity,</text>
-<text x="884" y="153" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">save change</text>
-<rect x="1038" y="2" width="260" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
-<text x="1168" y="40" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Close account</text>
-<rect x="1038" y="196" width="260" height="76" rx="8" fill="#7fb2f0"/>
-<text x="1168" y="240" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Check request</text>
-<rect x="1038" y="294" width="260" height="76" rx="8" fill="#57c957"/>
-<text x="1168" y="327" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Close wallet,</text>
-<text x="1168" y="349" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">if empty</text>
-<rect x="1038" y="98" width="260" height="76" rx="8" fill="#c4c4c4"/>
-<text x="1168" y="142" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">3. Delete login</text>
+<rect x="2" y="2" width="200" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="102" y="40" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Register</text>
+<path d="M202 34L250 34" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="252" y="2" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="362" y="29" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Create login,</text>
+<text x="362" y="51" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">confirm email</text>
+<rect x="512" y="2" width="220" height="64" rx="8" fill="#7fb2f0"/>
+<text x="622" y="40" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Create user</text>
+<path d="M472 34L510 34" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="772" y="2" width="220" height="64" rx="8" fill="#57c957"/>
+<text x="882" y="40" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">3. Open wallet</text>
+<path d="M732 34L770 34" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2" y="90" width="200" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="102" y="128" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Sign in</text>
+<path d="M202 122L250 122" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="252" y="90" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="362" y="128" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Check login</text>
+<rect x="512" y="90" width="220" height="64" rx="8" fill="#7fb2f0"/>
+<text x="622" y="117" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Find user,</text>
+<text x="622" y="139" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">or create it</text>
+<path d="M472 122L510 122" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="772" y="90" width="220" height="64" rx="8" fill="#57c957"/>
+<text x="882" y="128" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">3. Read wallet</text>
+<path d="M732 122L770 122" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2" y="178" width="200" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="102" y="216" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Add details</text>
+<path d="M202 210L250 210" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="252" y="178" width="220" height="64" rx="8" fill="#7fb2f0"/>
+<text x="362" y="205" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Save name</text>
+<text x="362" y="227" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">and birth date</text>
+<rect x="2" y="266" width="200" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="102" y="293" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Reset password,</text>
+<text x="102" y="315" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">change login</text>
+<path d="M202 298L250 298" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="252" y="266" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="362" y="304" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Confirm identity</text>
+<rect x="512" y="266" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="622" y="304" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Save change</text>
+<path d="M472 298L510 298" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2" y="354" width="200" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="102" y="392" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Close account</text>
+<path d="M202 386L250 386" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="252" y="354" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="362" y="392" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Sign in again</text>
+<rect x="512" y="354" width="220" height="64" rx="8" fill="#7fb2f0"/>
+<text x="622" y="392" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Set to closing</text>
+<path d="M472 386L510 386" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="772" y="354" width="220" height="64" rx="8" fill="#f28c5c"/>
+<text x="882" y="381" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">3. Stop new bets,</text>
+<text x="882" y="403" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">settle open ones</text>
+<path d="M732 386L770 386" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="1032" y="354" width="220" height="64" rx="8" fill="#f28c5c"/>
+<text x="1142" y="381" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">4. Pay the</text>
+<text x="1142" y="403" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">money out</text>
+<path d="M992 386L1030 386" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="252" y="458" width="220" height="64" rx="8" fill="#57c957"/>
+<text x="362" y="485" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">5. Close wallet,</text>
+<text x="362" y="507" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">if empty</text>
+<rect x="512" y="458" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="622" y="496" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">6. Disable login</text>
+<path d="M472 490L510 490" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="772" y="458" width="220" height="64" rx="8" fill="#7fb2f0"/>
+<text x="882" y="496" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">7. Set to closed</text>
+<path d="M732 490L770 490" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<path d="M1142 418L1142 428Q1142 438 1132 438L372 438Q362 438 362 448L362 456" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2" y="546" width="200" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="102" y="573" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Reopen account</text>
+<text x="102" y="595" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">(by staff)</text>
+<path d="M202 578L250 578" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="252" y="546" width="220" height="64" rx="8" fill="#7fb2f0"/>
+<text x="362" y="573" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Check records</text>
+<text x="362" y="595" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">still exist</text>
+<rect x="512" y="546" width="220" height="64" rx="8" fill="#57c957"/>
+<text x="622" y="584" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Reopen wallet</text>
+<path d="M472 578L510 578" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="772" y="546" width="220" height="64" rx="8" fill="#f28c5c"/>
+<text x="882" y="573" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">3. Allow new</text>
+<text x="882" y="595" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">transactions</text>
+<path d="M732 578L770 578" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="1032" y="546" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="1142" y="584" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">4. Enable login</text>
+<path d="M992 578L1030 578" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2" y="634" width="200" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="102" y="661" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Block account</text>
+<text x="102" y="683" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">(by staff)</text>
+<path d="M202 666L250 666" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="252" y="634" width="220" height="64" rx="8" fill="#7fb2f0"/>
+<text x="362" y="672" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Set to blocked</text>
+<rect x="512" y="634" width="220" height="64" rx="8" fill="#f28c5c"/>
+<text x="622" y="661" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Refuse new</text>
+<text x="622" y="683" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">transactions</text>
+<path d="M472 666L510 666" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2" y="730" width="200" height="40" rx="8" fill="#c4c4c4"/>
+<text x="102" y="756" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Keycloak</text>
+<rect x="222" y="730" width="200" height="40" rx="8" fill="#7fb2f0"/>
+<text x="322" y="756" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">User service</text>
+<rect x="442" y="730" width="200" height="40" rx="8" fill="#f28c5c"/>
+<text x="542" y="756" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Transaction service</text>
+<rect x="662" y="730" width="200" height="40" rx="8" fill="#57c957"/>
+<text x="762" y="756" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Ledger service</text>
 </svg>

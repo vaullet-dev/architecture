@@ -1,7 +1,7 @@
 # Tenant path
 
-The tenant manager creates tenants. Only our staff use it, and it has no public address. This page is a draft, and we
-haven't built any of it yet.
+The tenant manager creates tenants. Only our staff use it, and it has no public address. We agreed this path on
+22 December 2026, and we haven't built any of it yet.
 
 ## How a tenant is created
 
@@ -31,6 +31,7 @@ These rules hold while it works, and after:
 - **Logins:** one Keycloak server, with a realm for each tenant. The same email at two tenants gives two accounts.
 - **Data:** one PostgreSQL schema for each tenant, in each service's database. The token names the tenant, and the
   service picks the schema at the start of each database transaction. If the code forgets, the query fails.
+- **Sign-in at the shop:** the shop's login system connects to its realm through OpenID Connect or SAML.
 - **Addresses:** a subdomain for each tenant, such as `bet.vaullet.dev`, so the browser keeps the apps apart.
 
 A table change runs once for each tenant, so a check must confirm that all tenants are on the same version. We can

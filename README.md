@@ -28,8 +28,8 @@ We design Vaullet one path at a time, and each path has its own page.
 
 | Path | What it covers | State |
 |---|---|---|
-| [Tenant](paths/tenant/README.md) | How the tenant manager creates a tenant | Draft |
-| [User](paths/user/README.md) | From registration to a closed account | Draft |
+| [Tenant](paths/tenant/README.md) | How the tenant manager creates a tenant | Agreed |
+| [User](paths/user/README.md) | From registration to a closed account | Agreed |
 | [Transaction](paths/transaction/README.md) | A transaction's states and moves, and what follows them | Draft |
 | Ledger | What a wallet holds and how money moves | Next |
 

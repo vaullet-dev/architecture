@@ -10,7 +10,8 @@ This is the high-level design of the new Vaullet, on one page. It is a draft, an
 
 Each box is something you run, and a request goes left to right. The web app signs the user in through Keycloak, our IAM
 (identity and access management), and sends a token with each request. The gateway checks it. The user service opens and
-closes accounts, and only the ledger changes balances. The [tenant manager](paths/tenant/README.md) creates tenants.
+closes accounts and tells the transaction service each account's state. Only the ledger changes balances. The
+[tenant manager](paths/tenant/README.md) creates tenants.
 
 **Later, tokens won't reach the browser.** In the first version the web app holds the token. After that, a Backend for
 Frontend keeps it on the server and gives the browser a session cookie.
@@ -38,6 +39,9 @@ We decided these on 22 December 2026, for [step 1](step-1-plan.md):
 - **Backend:** Java and Spring Boot, with our own ledger on PostgreSQL.
 - **Frontends:** the user app in React, the back office in Angular.
 - **Calls between services:** REST. We also save each transaction move as an event, and Kafka comes later.
+- **Closing an account:** a "closing" state lets open bets settle, then we pay out the balance and close the wallet.
+- **After closing:** we disable the login and keep the records for a time the tenant sets. Staff can reopen the account.
+- **Personal details:** the user service keeps the legal name and birth date, and Keycloak keeps only the login.
 
 ## Features per service
 
@@ -46,7 +50,7 @@ has the same colour in each picture.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/design/features-per-service-dark.svg">
-  <img alt="Features per service: the steps for register, sign in, reset password or change details, close account, top up, pay, and see balance and history, coloured by the service that does each step" src="docs/design/features-per-service-light.svg">
+  <img alt="Features per service: the steps for register, sign in, reset password or change login, close account, top up, pay, and see balance and history, coloured by the service that does each step" src="docs/design/features-per-service-light.svg">
 </picture>
 
 The first version serves betting platforms, and deposits use test money. The
@@ -54,7 +58,7 @@ The first version serves betting platforms, and deposits use test money. The
 
 These actions have no steps yet: withdraw, ask for a refund, use a bonus, subscribe.
 
-The [user path](paths/user/README.md) shows registration, sign-in and closing an account in detail.
+The [user path](paths/user/README.md) shows each account step in detail.
 
 ## What a wallet holds
 

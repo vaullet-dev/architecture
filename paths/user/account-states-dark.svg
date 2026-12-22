@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 418" width="1000" height="418" role="img" aria-label="An account is open, closing, closed, blocked or deleted. Open goes to closing when the user asks to close, and back if they cancel; closing becomes closed at zero balance; staff can reopen a closed account, block and unblock an open one, or block a closing one, so its payout waits until they unblock it; a closed account is deleted when records expire." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#f0f6fc" stroke-width="1.8"/></marker></defs>
+<rect x="20" y="80" width="220" height="96" rx="8" fill="#7fb2f0"/>
+<text x="130" y="123.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Open</text>
+<text x="130" y="145" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Normal use</text>
+<rect x="390" y="80" width="220" height="96" rx="8" fill="#7fb2f0"/>
+<text x="500" y="123.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Closing</text>
+<text x="500" y="145" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">No new bets or deposits</text>
+<rect x="760" y="80" width="220" height="96" rx="8" fill="#7fb2f0"/>
+<text x="870" y="123.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Closed</text>
+<text x="870" y="145" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Login disabled</text>
+<rect x="20" y="320" width="220" height="96" rx="8" fill="#7fb2f0"/>
+<text x="130" y="363.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Blocked</text>
+<text x="130" y="385" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Can only look</text>
+<rect x="760" y="320" width="220" height="96" rx="8" fill="#c4c4c4"/>
+<text x="870" y="363.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Deleted</text>
+<text x="870" y="385" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Only the ledger's ID stays</text>
+<path d="M240 104L388 104" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<text x="315" y="94" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="middle">asks to close</text>
+<path d="M390 152L242 152" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<text x="315" y="174" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="middle">cancels</text>
+<path d="M610 128L758 128" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<text x="685" y="116" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="middle">balance is zero</text>
+<path d="M870 80L870 46Q870 36 860 36L140 36Q130 36 130 46L130 78" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<text x="500" y="24" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="middle">staff reopen it</text>
+<path d="M100 176L100 318" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<text x="90" y="254" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="end">staff block</text>
+<path d="M160 320L160 178" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<text x="170" y="254" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="start">staff unblock</text>
+<path d="M470 176L470 334Q470 344 460 344L242 344" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<text x="355" y="332" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="middle">staff block, payout waits</text>
+<path d="M240 392L530 392Q540 392 540 382L540 178" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<text x="390" y="412" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="middle">staff unblock, closing continues</text>
+<path d="M870 176L870 318" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<text x="882" y="254" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="start">records expire</text>
+</svg>

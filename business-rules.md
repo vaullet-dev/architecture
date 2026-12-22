@@ -23,6 +23,7 @@ Each tenant sets:
 - its setup, and for a shop on our backend, where users sign in;
 - the currencies its users can hold;
 - how long held money waits before it goes back;
+- how long we keep a closed account's records, 5 years if it sets nothing;
 - its promo offers, fidelity rate and referral commission;
 - its game providers, and later its payment providers;
 - its transaction workflow, as the [transaction path](paths/transaction/README.md) describes.
@@ -35,8 +36,11 @@ and no names or emails in the ledger.
 
 ## Users
 
-A user is a tenant's customer. The ledger stores only an ID for each user. If a tenant blocks a user, we refuse that
-user's new transactions.
+A user is a tenant's customer. The ledger stores only an ID for each user, and the user service keeps the legal name and
+birth date. If a tenant blocks a user, we refuse that user's new transactions, and open bets still settle.
+
+A user who closes an account gets the balance paid out. The [user path](paths/user/README.md#how-an-account-closes) shows
+the steps.
 
 ## Money
 
