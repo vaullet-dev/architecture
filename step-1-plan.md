@@ -11,7 +11,8 @@ paying tenant. This plan is a draft, and we haven't built any of it yet.
 - **A dice game** as a separate service. It signs its calls to the wallet API: balance, bet, win and cancel.
 - **A user app:** sign up, sign in, play, see balances per currency, add test money, withdraw, read the transaction
   history and close the account.
-- **A back office** for transactions, approvals, reversals and settings, with a visual editor for workflows.
+- **A back office** for transactions, approvals, reversals, users and settings, with a visual editor for workflows. Until
+  milestone 6, staff use the API.
 
 ## Milestones
 
@@ -21,10 +22,10 @@ We finish the user path before we start the others.
 |---|---|---|
 | 1 | **Decisions** | Done on 22 December 2026, see the [architecture page](arch.md#decisions) |
 | 2 | **Foundation:** repositories, build checks, local setup, deployment, monitoring, backups | An empty service reaches production from a merge, its traces show up, and a test restore works |
-| 3 | **User path:** a small [tenant manager](paths/tenant/README.md), sign up, sign in, wallet creation, balances, close the account | A new user in each tenant gets one empty wallet, a repeated request changes nothing, a closed account can't sign in, and no tenant sees another's users |
-| 4 | **State machine:** versioned workflows, moves, money effects, deposit and withdrawal | Three tenants run different workflows on the same code, and the money tests pass |
+| 3 | **User path:** a small [tenant manager](paths/tenant/README.md), sign up, sign in, personal details, wallet creation, balances, close and reopen an empty account | A new user in each tenant gets one empty wallet, a repeated request changes nothing, a closed account can't sign in, and no tenant sees another's users |
+| 4 | **State machine:** versioned workflows, moves, money effects, deposit and withdrawal, blocking an account, closing one that has money | Three tenants run different workflows on the same code, the money tests pass, and a closing account pays out once |
 | 5 | **Dice game** | A user plays in the app, and the load target holds |
-| 6 | **Back office**, with a screen for new tenants | Staff change a workflow on screen, and running transactions finish under the old version |
+| 6 | **Back office**, with screens for new tenants and for users | Staff change a workflow on screen, and running transactions finish under the old version |
 | 7 | **Demo ready** | Each target below has a passing test, and the old services are gone |
 
 ## Targets
