@@ -5,12 +5,12 @@ This is the high-level design of the new Vaullet, on one page. It is a draft, an
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/design/system-design-dark.svg">
-  <img alt="System design: end user, web app, Keycloak, API gateway, and the user, ledger and transaction services, each with its own database" src="docs/design/system-design-light.svg">
+  <img alt="System design: end user, web app, Keycloak, API gateway, tenant manager, and the user, ledger and transaction services, each service with its own database" src="docs/design/system-design-light.svg">
 </picture>
 
 Each box is something you run, and a request goes left to right. The web app signs the user in through Keycloak, our IAM
 (identity and access management), and sends a token with each request. The gateway checks it. The user service opens and
-closes accounts, and only the ledger changes balances.
+closes accounts, and only the ledger changes balances. The [tenant manager](paths/tenant/README.md) creates tenants.
 
 **Later, tokens won't reach the browser.** In the first version the web app holds the token. After that, a Backend for
 Frontend keeps it on the server and gives the browser a session cookie.
@@ -29,6 +29,15 @@ We decided these on 21 December 2026:
 - **Workflows:** a state has one of four kinds and a move one of five money effects, so any workflow runs on the same
   core. The [transaction path](paths/transaction/README.md) shows an example.
 - **Money:** a user can hold several currencies, and cash pays before bonus money.
+
+We decided these on 22 December 2026, for [step 1](step-1-plan.md):
+
+- **Tenant manager:** a service of its own creates tenants and keeps their configuration.
+- **Tenants apart:** each tenant has its own Keycloak realm, its own PostgreSQL schema in each service's database, and
+  its own subdomain. The same email at two tenants gives two accounts.
+- **Backend:** Java and Spring Boot, with our own ledger on PostgreSQL.
+- **Frontends:** the user app in React, the back office in Angular.
+- **Calls between services:** REST. We also save each transaction move as an event, and Kafka comes later.
 
 ## Features per service
 
@@ -67,4 +76,4 @@ The [user path](paths/user/README.md) shows registration, sign-in and closing an
 ## Open questions
 
 - Other actions the end user needs.
-- The technology for each box.
+- The list of transaction types.

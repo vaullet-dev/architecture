@@ -1,0 +1,56 @@
+# Step 1 plan
+
+Step 1 is a working demo of a betting platform on Vaullet. We build it to production standards, with test money and no
+paying tenant. This plan is a draft, and we haven't built any of it yet.
+
+## What it includes
+
+- **Wallet and transactions.** Promo, Fidelity and Referral come later.
+- **Three tenants**, one for each [setup](business-rules.md#tenants), each with a different transaction workflow. The
+  shop with its own history sends us completed transactions, and staff see them in the back office.
+- **A dice game** as a separate service. It signs its calls to the wallet API: balance, bet, win and cancel.
+- **A user app:** sign up, sign in, play, see balances per currency, add test money, withdraw, read the transaction
+  history and close the account.
+- **A back office** for transactions, approvals, reversals and settings, with a visual editor for workflows.
+
+## Milestones
+
+We finish the user path before we start the others.
+
+| # | Milestone | Done when |
+|---|---|---|
+| 1 | **Decisions** | Done on 22 December 2026, see the [architecture page](arch.md#decisions) |
+| 2 | **Foundation:** repositories, build checks, local setup, deployment, monitoring, backups | An empty service reaches production from a merge, its traces show up, and a test restore works |
+| 3 | **User path:** a small [tenant manager](paths/tenant/README.md), sign up, sign in, wallet creation, balances, close the account | A new user in each tenant gets one empty wallet, a repeated request changes nothing, a closed account can't sign in, and no tenant sees another's users |
+| 4 | **State machine:** versioned workflows, moves, money effects, deposit and withdrawal | Three tenants run different workflows on the same code, and the money tests pass |
+| 5 | **Dice game** | A user plays in the app, and the load target holds |
+| 6 | **Back office**, with a screen for new tenants | Staff change a workflow on screen, and running transactions finish under the old version |
+| 7 | **Demo ready** | Each target below has a passing test, and the old services are gone |
+
+## Targets
+
+We prove each one with tests:
+
+- **Money:** retries, crashes and parallel bets never lose or double money.
+- **Load:** 100 bets per second, with 95% answered within 200 ms.
+- **Recovery:** restore from a backup within 1 hour and lose at most 5 minutes of data. This needs continuous backup of
+  the database log.
+- **Security:** no tenant can reach another tenant's data, and we log each staff action.
+
+## Where it runs
+
+- **Server:** the existing Kubernetes cluster, deployed by Argo CD. Each old service stays until the new one replaces it.
+- **Environments:** local with Docker Compose, and production.
+- **Monitoring:** metrics, logs and traces.
+- **Backups:** Hetzner storage, away from the server.
+
+## Repositories
+
+- `infra` for the cluster basics and `platform` for Keycloak, databases, secrets and monitoring. They replace `gitops`.
+- One for each service: user, transaction, ledger, tenant manager and dice game.
+- One for each frontend: user app and back office.
+- A shared Java library, and this repository.
+
+## Open questions
+
+- The list of transaction types, before milestone 4.
