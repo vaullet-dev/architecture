@@ -2,7 +2,7 @@
 
 Vaullet is a wallet, promo, fidelity and referral system for betting platforms and online shops. Transactions are the
 source of truth. Each transaction is a state machine, and the Wallet, Promo, Fidelity and Referral parts follow its
-moves. The ledger records every cent as a double-entry posting, and no balance goes below zero. A retried
+moves. The wallet service writes down both sides of each movement, and no balance goes below zero. A retried
 call never posts twice.
 
 Many tenants share one platform, and each tenant sets its own configuration and transaction workflow. We start with
@@ -15,7 +15,7 @@ betting platforms.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/design/system-design-dark.svg">
-  <img alt="System design: end user, web app, Keycloak, API gateway, tenant manager, and the user, ledger and transaction services, each service with its own database" src="docs/design/system-design-light.svg">
+  <img alt="System design: end user, web app, Keycloak, API gateway, tenant manager, and the user, wallet and transaction services, each service with its own database" src="docs/design/system-design-light.svg">
 </picture>
 
 [The architecture page](arch.md) explains the picture and shows which service does each step. The
@@ -31,7 +31,7 @@ We design Vaullet one path at a time, and each path has its own page.
 | [Tenant](paths/tenant/README.md) | How the tenant manager creates a tenant | Agreed |
 | [User](paths/user/README.md) | From registration to a closed account | Agreed |
 | [Transaction](paths/transaction/README.md) | A transaction's states and moves, and what follows them | Draft |
-| Ledger | What a wallet holds and how money moves | Next |
+| [Wallet](paths/wallet/README.md) | What a wallet is and how money moves through it | Agreed |
 
 ## The earlier version
 

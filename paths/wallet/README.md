@@ -1,0 +1,85 @@
+# Wallet path
+
+What a wallet is, and how money moves through it. We agreed this path on 23 December 2026, and we haven't built any of
+it yet.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="wallet-path-dark.svg">
+  <img alt="The wallet paths, one per row: deposit, bet, cancelled bet, win, withdrawal, reversed deposit, correction and bonus, with the numbered steps that the transaction service, the wallet service and later Promo do" src="wallet-path-light.svg">
+</picture>
+
+Read each row from left to right. The transaction service decides what should happen. The wallet service decides one
+thing: is there enough money?
+
+## What a wallet is
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/design/wallet-dark.svg">
+  <img alt="A user with three wallets: euro cash, dinar cash and a euro bonus wallet made of two bonuses" src="../../docs/design/wallet-light.svg">
+</picture>
+
+A wallet is one row for a user, a currency and a type: cash or bonus. The database allows only one row for each
+combination, so two requests at the same moment can't create it twice.
+
+| Wallet | We create it |
+|---|---|
+| Cash, in the tenant's default currency | At sign-up |
+| Cash, in another currency | When the user first uses that currency |
+| Bonus | When the user gets the first bonus in that currency |
+
+- **A wallet has a balance and a held amount.** The user can spend the balance minus the held amount.
+- **A wallet is open or closed.** Blocking a user is the [user service's job](../user/README.md#account-states).
+- **It stores a user ID, and no names or emails.**
+
+## Where the money goes
+
+Each movement has two sides. We write both: where the money leaves and where it arrives. One side is the user's wallet,
+and the other belongs to the tenant:
+
+| Other side | Used for |
+|---|---|
+| Bank | Deposits and withdrawals |
+| House | Bets, wins and purchases |
+| Corrections | Changes that staff make |
+| Bonus budget, later | Bonuses the tenant gives |
+
+All sides together add up to zero. The tenant's sides have no balance row. We add them up from the entries, because all
+bets would queue for one house balance.
+
+## Rules
+
+- **We check and hold in one step,** with the user's wallets locked. Two bets at once can't spend the same money.
+- **No balance goes below zero.** If the money isn't there, the wallet refuses the whole request.
+- **A hold ends once.** We take all of it or release all of it. To charge less, take it all and refund the difference.
+- **A hold keeps its parts.** A €10 bet can use €6 cash and €4 bonus, and a cancelled bet returns exactly those.
+- **Each request has its own ID.** Sending it again returns the first answer. The same ID with other details is an
+  error.
+- **We never edit an entry.** To fix a mistake, we add new ones. A regular check confirms that balances match entries.
+- **Withdrawals use cash only.**
+
+## Reversals and corrections
+
+**A reversed deposit** takes the full amount from cash. If the user has spent the money, the wallet refuses, the
+reversal fails and the deposit stays completed. Staff see it in the back office and settle the difference with the bank.
+
+**A correction** needs a written reason, and the user sees it in their history. Each tenant sets a limit, and above it a
+second person must approve. A limit of zero means two people each time.
+
+## Bonuses
+
+Step 1 has no bonuses, but we store holds in parts from the start, so they fit in later.
+
+- **A user can have several bonuses at once.** The wallet service tracks what is left of each one and when it ends.
+  Promo tracks the wagering and decides when a bonus becomes cash.
+- **A bet uses cash first,** then the bonus that ends first. It skips a bonus that has ended.
+- **A win is split the way its bet was paid.** If that €10 bet wins €25, €15 goes to cash and €10 to the bonus. A
+  leftover cent goes to cash.
+- **A bonus can end while a bet is open.** The bet carries on. If it is then cancelled or wins, the bonus part goes to
+  the tenant. If the bonus became cash, that part goes to cash.
+
+## Before real money
+
+After a refused reversal, the user can still withdraw what is left. Staff can block the account by hand. Decide whether
+that should happen automatically.
+
+[All paths](../../README.md#the-paths)

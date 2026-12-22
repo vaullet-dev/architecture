@@ -4,22 +4,25 @@ From registration to a closed account. We agreed this path on 22 December 2026, 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="user-path-dark.svg">
-  <img alt="The user paths, one per row: register, sign in, add details, reset password or change login, close account, reopen account and block account, with the numbered steps that Keycloak and the user, transaction and ledger services do" src="user-path-light.svg">
+  <img alt="The user paths, one per row: register, sign in, add details, reset password or change login, close account, reopen account and block account, with the numbered steps that Keycloak and the user, transaction and wallet services do" src="user-path-light.svg">
 </picture>
 
-Read each row from left to right. The colour shows which service does the step. Keycloak does everything about the login,
-on its own pages. The user service opens and closes accounts, and has the ledger open and close the wallet.
+Read each row from left to right. The colour shows which service does the step. Keycloak does everything about the
+login, on its own pages. The user service opens and closes accounts, and has the wallet service open and close the
+wallets.
 
 ## How an account and its wallet open
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="wallet-creation-dark.svg">
-  <img alt="How an account and its wallet open: Keycloak, web app, API gateway, then the user service finds the account or creates the user and has the ledger open an empty wallet" src="wallet-creation-light.svg">
+  <img alt="How an account and its wallet open: Keycloak, web app, API gateway, then the user service finds the account or creates the user and has the wallet service open an empty wallet" src="wallet-creation-light.svg">
 </picture>
 
 - **Register and sign in end in the same request.** If a user leaves before the wallet opens, the next sign-in opens it.
+- **The first wallet holds cash in the tenant's default currency.** The [wallet
+  path](../wallet/README.md#what-a-wallet-is) shows when the others open.
 - **The user ID comes from the token.** Nobody can open or read a wallet for someone else.
-- **Each step is safe to repeat.** The ledger allows one owner for each user ID, so nobody gets two wallets.
+- **Each step is safe to repeat.** The database allows one cash wallet for each user and currency, so nobody gets two.
 
 ## Personal details
 
@@ -45,7 +48,7 @@ while the user service is down.
 2. The account is "closing". We refuse new bets and deposits. Open bets settle, and wins still arrive.
 3. After 24 hours with nothing held, we pay out the balance: one withdrawal for each currency, under the tenant's
    workflow. A win can arrive after its bet has settled, so we don't start sooner.
-4. The ledger closes the wallet. It refuses if any money is left or held.
+4. The wallet service closes all the user's wallets together. It refuses if any money is left or held.
 5. The user service disables the login, and the account is "closed".
 
 These rules hold while it runs:
@@ -61,12 +64,12 @@ These rules hold while it runs:
 
 - **Staff can reopen the account.** The user gets the same ID, history and verified name back. The email stays taken, so
   nobody opens a second account with it to collect another welcome bonus.
-- **We keep the records for 5 years,** unless the tenant sets another limit. The legal minimum differs by country, so each
-  tenant must check it with a lawyer.
-- **Then we delete the login and the personal details.** The ledger keeps its entries, which hold only an ID.
+- **We keep the records for 5 years,** unless the tenant sets another limit. The legal minimum differs by country, so
+  each tenant must check it with a lawyer.
+- **Then we delete the login and the personal details.** The wallet service keeps its entries, which hold only an ID.
 
-**To fix first:** a user can delete the login on Keycloak's page and leave the wallet open. We must switch that option off,
-so that an account closes only through the user service.
+**To fix first:** a user can delete the login on Keycloak's page and leave the wallet open. We must switch that option
+off, so that an account closes only through the user service.
 
 ## What this path still needs
 

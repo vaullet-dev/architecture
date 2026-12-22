@@ -67,7 +67,7 @@ function drawDesign() {
   }
 
   picture('system-design', 1300, 528,
-    'The end user opens the web app. The web app signs in through Keycloak, gets a token and sends it with each request to the API gateway, which gets public keys from Keycloak. The gateway calls the user service to open or close an account, the ledger service to read a wallet, and the transaction service to top up, pay or list. The user service asks the ledger to open or close the wallet. It also tells the transaction service each account\'s state and asks it for the payout when an account closes. The transaction service asks the ledger to hold, take or add money. The tenant manager creates tenants. Each service has its own database.',
+    'The end user opens the web app. The web app signs in through Keycloak, gets a token and sends it with each request to the API gateway, which gets public keys from Keycloak. The gateway calls the user service to open or close an account, the wallet service to read a wallet, and the transaction service to top up, pay or list. The user service asks the wallet service to open or close the wallet. It also tells the transaction service each account\'s state and asks it for the payout when an account closes. The transaction service asks the wallet service to hold, take or add money. The tenant manager creates tenants. Each service has its own database.',
     p => {
       p.section(262, 34, 1036, 492, 'Vaullet');
       p.pill(2, 244, 130, 72, 'End user');
@@ -75,13 +75,13 @@ function drawDesign() {
       p.box(586, 58, 170, 96, 'gray', 'Keycloak (IAM)', 'Logins, roles,', 'tokens');
       p.box(586, 232, 170, 96, 'gray', 'API gateway', 'Checks the token,', 'picks the service');
       p.box(906, 58, 204, 96, 'blue', 'User service', 'Opens and closes', 'accounts');
-      p.box(906, 232, 204, 96, 'green', 'Ledger service', 'Owners, wallets,', 'holds, balances');
+      p.box(906, 232, 204, 96, 'green', 'Wallet service', 'Wallets, holds,', 'balances');
       p.box(906, 406, 204, 96, 'orange', 'Transaction service', 'Requests and results');
       p.box(586, 406, 170, 96, 'purple', 'Tenant manager', 'Creates tenants');
       p.database(316, 406, 130, 96, 'purple', 'Tenants');
       p.arrow([586, 454], [448, 454]);
       p.database(1146, 58, 130, 96, 'blue', 'Users');
-      p.database(1146, 232, 130, 96, 'green', 'Ledger');
+      p.database(1146, 232, 130, 96, 'green', 'Wallets');
       p.database(1146, 406, 130, 96, 'orange', 'Transactions');
       p.arrow([132, 280], [284, 280]);
       p.text(196, 268, 'opens the app');
@@ -112,7 +112,7 @@ function drawDesign() {
     });
 
   picture('features-per-service', 1300, 822,
-    'Register: Keycloak creates the login and confirms the email, the user service creates the user, the ledger opens the wallet. Sign in: Keycloak checks the login, the user service finds or creates the user, the ledger reads the wallet. Reset password or change login: Keycloak confirms the identity and saves the change. Close account: the user service sets it to closing, the transaction service settles bets and pays out, the ledger closes the wallet if it is empty, Keycloak disables the login. Top up: the transaction service checks the request, the ledger adds the money, the transaction service saves the result. Pay: the transaction service checks the request, the ledger holds the money or refuses, then takes it, and the transaction service saves the result. See balance and history: the ledger reads the balance, the transaction service lists the transactions.',
+    'Register: Keycloak creates the login and confirms the email, the user service creates the user, the wallet service opens the wallet. Sign in: Keycloak checks the login, the user service finds or creates the user, the wallet service reads the wallet. Reset password or change login: Keycloak confirms the identity and saves the change. Close account: the user service sets it to closing, the transaction service settles bets and pays out, the wallet service closes the wallet if it is empty, Keycloak disables the login. Top up: the transaction service checks the request, the wallet service adds the money, the transaction service saves the result. Pay: the transaction service checks the request, the wallet service holds the money or refuses, then takes it, and the transaction service saves the result. See balance and history: the wallet service reads the balance, the transaction service lists the transactions.',
     p => {
       const KC = '(Keycloak)';
       const table = [
@@ -141,18 +141,18 @@ function drawDesign() {
       p.title(6, 716, 'Microservices these paths give us');
       p.box(2, 732, 416, 88, 'blue', 'User service', 'Opens and closes accounts');
       p.box(442, 732, 416, 88, 'orange', 'Transaction service', 'Requests and their results');
-      p.box(882, 732, 416, 88, 'green', 'Ledger service', 'Owners, wallets, holds and balances');
+      p.box(882, 732, 416, 88, 'green', 'Wallet service', 'Wallets, holds and balances');
     });
 
   picture('tenant-creation', 1300, 244,
-    'Our staff ask the tenant manager for a new tenant. It saves the tenant as setting up, creates its realm in Keycloak, and asks the user, transaction and ledger services to prepare their data. Then it saves the rules and workflow as version 1, creates API keys in OpenBao, checks the tenant and sets it active.',
+    'Our staff ask the tenant manager for a new tenant. It saves the tenant as setting up, creates its realm in Keycloak, and asks the user, transaction and wallet services to prepare their data. Then it saves the rules and workflow as version 1, creates API keys in OpenBao, checks the tenant and sets it active.',
     p => {
       p.pill(2, 90, 112, 64, 'Our staff');
       p.step(150, 90, 158, 64, 'purple', '1. Save tenant', 'as "setting up"');
       p.step(344, 90, 150, 64, 'gray', '2. Create realm', '(Keycloak)');
       p.step(530, 2, 180, 64, 'blue', '3. Prepare data', '(User service)');
       p.step(530, 90, 180, 64, 'orange', '3. Prepare data', '(Transaction service)');
-      p.step(530, 178, 180, 64, 'green', '3. Prepare data', '(Ledger service)');
+      p.step(530, 178, 180, 64, 'green', '3. Prepare data', '(Wallet service)');
       p.step(746, 90, 168, 64, 'purple', '4. Save rules and', 'workflow, version 1');
       p.step(950, 90, 158, 64, 'gray', '5. Create API keys', '(OpenBao)');
       p.step(1144, 90, 154, 64, 'purple', '6. Check, then', 'set "active"');
@@ -169,7 +169,7 @@ function drawDesign() {
     });
 
   picture('wallet-creation', 1300, 206,
-    'After registering or signing in through Keycloak, the web app asks for the account and the gateway checks the token. If the account is open, the user service returns it. If not, the user service creates the user, the ledger opens an empty wallet, and the user service returns the account.',
+    'After registering or signing in through Keycloak, the web app asks for the account and the gateway checks the token. If the account is open, the user service returns it. If not, the user service creates the user, the wallet service opens an empty wallet, and the user service returns the account.',
     p => {
       p.action(2, 10, 120, 64, 'Register');
       p.action(2, 130, 120, 64, 'Sign in');
@@ -195,22 +195,24 @@ function drawDesign() {
       p.arrow([1212, 122], [1212, 84]);
     });
 
-  picture('wallet', 718, 244,
-    'An owner has our own ID, linked to the Keycloak user ID. The owner has a wallet with one currency that is open, frozen or closed. The wallet holds cash that is ready to spend, held money kept for a payment, and later a bonus.',
+  picture('wallet', 1000, 414,
+    'A user has one wallet row for each currency and type. The example shows euro cash, dinar cash and a euro bonus wallet that is made of two bonuses with their own end dates.',
     p => {
-      p.box(2, 74, 210, 96, 'green', 'Owner', 'Our own ID, linked to', 'the Keycloak user ID');
-      p.box(264, 74, 200, 96, 'green', 'Wallet', 'One currency. Open,', 'frozen or closed');
-      p.box(516, 2, 200, 64, 'green', 'Cash', 'Ready to spend');
-      p.box(516, 90, 200, 64, 'green', 'Held', 'Kept for a payment');
-      p.box(516, 178, 200, 64, 'gray', 'Bonus', 'Later');
-      p.arrow([212, 122], [262, 122]);
-      p.arrow([464, 122], [490, 122], [490, 34], [514, 34]);
-      p.arrow([464, 122], [514, 122]);
-      p.arrow([464, 122], [490, 122], [490, 210], [514, 210]);
-    }, 0.75);
+      p.box(20, 130, 220, 96, 'blue', 'User', 'ID from the', 'user service');
+      p.box(380, 2, 240, 96, 'green', 'EUR cash', 'Balance 30, held 10');
+      p.box(380, 130, 240, 96, 'green', 'RSD cash', 'Balance 1,000, held 0');
+      p.box(380, 258, 240, 96, 'green', 'EUR bonus', 'Balance 30, held 0');
+      p.box(760, 200, 220, 96, 'green', 'Bonus 1', '10 left, ends first');
+      p.box(760, 316, 220, 96, 'green', 'Bonus 2', '20 left, ends later');
+      p.arrow([240, 178], [310, 178], [310, 50], [378, 50]);
+      p.arrow([240, 178], [378, 178]);
+      p.arrow([240, 178], [310, 178], [310, 306], [378, 306]);
+      p.arrow([620, 306], [690, 306], [690, 248], [758, 248]);
+      p.arrow([620, 306], [690, 306], [690, 364], [758, 364]);
+    });
 
   picture('user-path', 1300, 772,
-    'Seven user paths. Register: Keycloak creates the login and confirms the email, the user service creates the user, the ledger service opens the wallet. Sign in: Keycloak checks the login, the user service finds or creates the user, the ledger service reads the wallet. Add details: the user service saves the name and birth date. Reset password or change login: Keycloak confirms the identity, then saves the change. Close account: Keycloak asks for a new sign-in, the user service sets the account to closing, the transaction service stops new bets and settles open ones, then pays the money out, the ledger service closes the wallet if it is empty, Keycloak disables the login, the user service sets the account to closed. Reopen account, by staff: the user service checks that records still exist, the ledger service reopens the wallet, the transaction service allows new transactions, Keycloak enables the login. Block account, by staff: the user service sets the account to blocked, the transaction service refuses new transactions.',
+    'Seven user paths. Register: Keycloak creates the login and confirms the email, the user service creates the user, the wallet service opens the wallet. Sign in: Keycloak checks the login, the user service finds or creates the user, the wallet service reads the wallet. Add details: the user service saves the name and birth date. Reset password or change login: Keycloak confirms the identity, then saves the change. Close account: Keycloak asks for a new sign-in, the user service sets the account to closing, the transaction service stops new bets and settles open ones, then pays the money out, the wallet service closes the wallet if it is empty, Keycloak disables the login, the user service sets the account to closed. Reopen account, by staff: the user service checks that records still exist, the wallet service reopens the wallet, the transaction service allows new transactions, Keycloak enables the login. Block account, by staff: the user service sets the account to blocked, the transaction service refuses new transactions.',
     p => {
       const x = i => 252 + 260 * i;
       const row = (y, steps) => steps.forEach(([color, ...words], i) => {
@@ -231,7 +233,7 @@ function drawDesign() {
       p.arrow([x(3) + 110, 418], [x(3) + 110, 438], [x(0) + 110, 438], [x(0) + 110, 456]);
       path(546, ['Reopen account', '(by staff)'], ['blue', '1. Check records', 'still exist'], ['green', '2. Reopen wallet'], ['orange', '3. Allow new', 'transactions'], ['gray', '4. Enable login']);
       path(634, ['Block account', '(by staff)'], ['blue', '1. Set to blocked'], ['orange', '2. Refuse new', 'transactions']);
-      [['gray', 'Keycloak'], ['blue', 'User service'], ['orange', 'Transaction service'], ['green', 'Ledger service']]
+      [['gray', 'Keycloak'], ['blue', 'User service'], ['orange', 'Transaction service'], ['green', 'Wallet service']]
         .forEach(([color, name], i) => p.step(2 + 220 * i, 730, 200, 40, color, name));
     });
 
@@ -242,7 +244,7 @@ function drawDesign() {
       p.box(390, 80, 220, 96, 'blue', 'Closing', 'No new bets or deposits');
       p.box(760, 80, 220, 96, 'blue', 'Closed', 'Login disabled');
       p.box(20, 320, 220, 96, 'blue', 'Blocked', 'Can only look');
-      p.box(760, 320, 220, 96, 'gray', 'Deleted', 'Only the ledger\'s ID stays');
+      p.box(760, 320, 220, 96, 'gray', 'Deleted', 'Only the user ID stays');
       p.arrow([240, 104], [388, 104]);
       p.text(315, 94, 'asks to close');
       p.arrow([390, 152], [242, 152]);
@@ -261,6 +263,30 @@ function drawDesign() {
       p.text(390, 412, 'staff unblock, closing continues');
       p.arrow([870, 176], [870, 318]);
       p.text(882, 254, 'records expire', 16, 'start');
+    });
+
+  picture('wallet-path', 1300, 756,
+    'Eight wallet paths. Deposit: the transaction service saves the request, the wallet service adds the money to cash from the bank, the transaction service sets it to completed. Bet: the transaction service saves the bet, the wallet service holds cash then bonus, the transaction service waits for the result, the wallet service takes it all to the house. Cancelled bet: the transaction service saves the cancel, the wallet service releases each part back. Win: the transaction service links it to its bet, the wallet service adds it, split like the bet, the transaction service sets it to completed. Withdrawal: the transaction service saves the request, the wallet service holds cash only, the transaction service gets approval and pays the bank, the wallet service takes it all to the bank. Reversed deposit: the transaction service links it to its deposit, the wallet service takes it all from cash or refuses, the transaction service sets it to completed or failed. Correction, by staff: the transaction service saves the reason, then asks a second person above a limit, the wallet service adds to cash or takes from it. Bonus, later: Promo grants the bonus, the wallet service creates the bonus wallet if it is missing, then adds the bonus and its end date.',
+    p => {
+      const x = i => 252 + 260 * i;
+      const path = (y, action, ...steps) => {
+        p.action(2, y, 200, 64, ...action);
+        p.arrow([202, y + 32], [x(0) - 2, y + 32]);
+        steps.forEach(([color, ...words], i) => {
+          p.step(x(i), y, 220, 64, color, ...words);
+          if (i) p.arrow([x(i) - 40, y + 32], [x(i) - 2, y + 32]);
+        });
+      };
+      path(2, ['Deposit'], ['orange', '1. Save request'], ['green', '2. Add to cash,', 'from the bank'], ['orange', '3. Set to completed']);
+      path(90, ['Bet'], ['orange', '1. Save bet'], ['green', '2. Hold cash,', 'then bonus'], ['orange', '3. Wait for', 'the result'], ['green', '4. Take it all,', 'to the house']);
+      path(178, ['Cancelled bet'], ['orange', '1. Save the cancel'], ['green', '2. Release each', 'part back']);
+      path(266, ['Win'], ['orange', '1. Link it to', 'its bet'], ['green', '2. Add it, split', 'like the bet'], ['orange', '3. Set to completed']);
+      path(354, ['Withdrawal'], ['orange', '1. Save request'], ['green', '2. Hold cash only'], ['orange', '3. Get approval,', 'pay the bank'], ['green', '4. Take it all,', 'to the bank']);
+      path(442, ['Reversed', 'deposit'], ['orange', '1. Link it to', 'its deposit'], ['green', '2. Take it all from', 'cash, or refuse'], ['orange', '3. Set to completed', 'or failed']);
+      path(530, ['Correction', '(by staff)'], ['orange', '1. Save the reason'], ['orange', '2. Ask a second', 'person, above limit'], ['green', '3. Add to cash', 'or take from it']);
+      path(618, ['Bonus', '(later)'], ['gray', '1. Grant bonus'], ['green', '2. Create wallet,', 'if missing'], ['green', '3. Add the bonus', 'and its end date']);
+      [['orange', 'Transaction service'], ['green', 'Wallet service'], ['gray', 'Promo']]
+        .forEach(([color, name], i) => p.step(2 + 220 * i, 714, 200, 40, color, name));
     });
 
   return files;
