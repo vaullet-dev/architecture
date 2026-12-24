@@ -22,13 +22,11 @@ We decided these on 21 December 2026:
 
 - **Product:** Vaullet is a wallet, promo, fidelity and referral system for betting platforms and online shops.
 - **Core:** transactions are the source of truth. Each transaction is a state machine, and the Wallet, Promo, Fidelity
-  and Referral parts follow its moves.
+  and Referral parts follow its transitions.
 - **Tenants:** one tenant per brand, a shop or a betting platform, in one of three
   [setups](business-rules.md#tenants).
 - **Configuration:** each tenant keeps its own configuration and transaction workflow. We store each change as a
   version, and a transaction finishes under the version it started with.
-- **Workflows:** a state has one of four kinds and a move one of five money effects, so any workflow runs on the same
-  core. The [transaction path](paths/transaction/README.md) shows an example.
 - **Money:** a user can hold several currencies, and cash pays before bonus money.
 
 We decided these on 22 December 2026, for [step 1](step-1-plan.md):
@@ -38,7 +36,7 @@ We decided these on 22 December 2026, for [step 1](step-1-plan.md):
   its own subdomain. The same email at two tenants gives two accounts.
 - **Backend:** Java and Spring Boot, with our own wallet service on PostgreSQL.
 - **Frontends:** the user app in React, the back office in Angular.
-- **Calls between services:** REST. We also save each transaction move as an event, and Kafka comes later.
+- **Calls between services:** REST. We also save each transition as an event, and Kafka comes later.
 - **Closing an account:** a "closing" state lets open bets settle, then we pay out the balance and close the wallet.
 - **After closing:** we disable the login and keep the records for a time the tenant sets. Staff can reopen the account.
 - **Personal details:** the user service keeps the legal name and birth date, and Keycloak keeps only the login.
@@ -51,6 +49,14 @@ We decided these on 23 December 2026, for the [wallet](paths/wallet/README.md):
 - **A reversed deposit** is refused if the user has spent the money.
 - **A correction** needs a second person above the tenant's limit.
 
+We decided these on 24 December 2026, for [transactions](paths/transaction/README.md):
+
+- **Each tenant defines its own** types, statuses and transitions. Only the first status, "created", is ours.
+- **A type picks a money route** from our list, such as cash → bank, and the route's rules always apply.
+- **A transition** says what the wallet does and who can make it.
+- **We refuse a workflow** in which a user adds money to their own wallet, or a user or a timer ends a payout that is at
+  the bank.
+
 ## Features per service
 
 Each action the end user takes follows a path of steps. Steps that do the same job belong to one service, and a service
@@ -62,9 +68,9 @@ has the same colour in each picture.
 </picture>
 
 The first version serves betting platforms, and deposits use test money. The
-[transaction path](paths/transaction/README.md) shows how a transaction moves through its states.
+[transaction path](paths/transaction/README.md) shows a withdrawal from start to end.
 
-These actions have no steps yet: withdraw, ask for a refund, use a bonus, subscribe.
+These actions have no steps yet: ask for a refund, use a bonus, subscribe.
 
 The [user path](paths/user/README.md) shows each account step in detail.
 
@@ -86,4 +92,3 @@ moves and which rules protect it.
 ## Open questions
 
 - Other actions the end user needs.
-- The list of transaction types.

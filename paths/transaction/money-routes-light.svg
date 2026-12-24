@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" role="img" aria-label="Every way money can move between a user's two wallets and the tenant's side. From the start, cash goes to and from the bank, the house and corrections. Later, with bonuses, bonus money goes to and from the house, corrections and the bonus budget, the budget can pay a reward in cash, and a bonus becomes cash when its target is met. Bonus money never reaches the bank." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#1f2328" stroke-width="1.8"/></marker></defs>
+<rect x="20" y="2" width="960" height="84" rx="8" fill="#57c957"/>
+<text x="500" y="39.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Cash wallet</text>
+<text x="500" y="61" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">real money, can be withdrawn</text>
+<rect x="222" y="402" width="758" height="84" rx="8" fill="#57c957"/>
+<text x="601" y="439.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Bonus wallet</text>
+<text x="601" y="461" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">can be played, not withdrawn</text>
+<rect x="30" y="206" width="172" height="76" rx="8" fill="#c4c4c4"/>
+<text x="116" y="250.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Bank</text>
+<rect x="222" y="206" width="172" height="76" rx="8" fill="#c4c4c4"/>
+<text x="308" y="250.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">House</text>
+<rect x="414" y="206" width="172" height="76" rx="8" fill="#c4c4c4"/>
+<text x="500" y="250.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Corrections</text>
+<rect x="606" y="206" width="172" height="76" rx="8" fill="#c4c4c4"/>
+<text x="692" y="250.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Bonus budget</text>
+<path d="M104 88L104 204" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="92" y="151" font-size="16" font-weight="400" fill="#1f2328" text-anchor="end">withdraw</text>
+<path d="M128 204L128 88" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="140" y="149" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">deposit</text>
+<path d="M296 88L296 204" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="284" y="140" font-size="16" font-weight="400" fill="#1f2328" text-anchor="end">bet,</text>
+<text x="284" y="162" font-size="16" font-weight="400" fill="#1f2328" text-anchor="end">purchase</text>
+<path d="M320 204L320 88" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="332" y="138" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">win,</text>
+<text x="332" y="160" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">prize</text>
+<path d="M488 88L488 204" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="476" y="140" font-size="16" font-weight="400" fill="#1f2328" text-anchor="end">staff</text>
+<text x="476" y="162" font-size="16" font-weight="400" fill="#1f2328" text-anchor="end">take</text>
+<path d="M512 204L512 88" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="524" y="138" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">staff</text>
+<text x="524" y="160" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">add</text>
+<path d="M704 204L704 88" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
+<text x="716" y="138" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">reward</text>
+<text x="716" y="160" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">in cash</text>
+<path d="M296 284L296 400" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
+<text x="284" y="347" font-size="16" font-weight="400" fill="#1f2328" text-anchor="end">win</text>
+<path d="M320 400L320 284" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
+<text x="332" y="345" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">free bet</text>
+<path d="M488 284L488 400" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
+<text x="476" y="336" font-size="16" font-weight="400" fill="#1f2328" text-anchor="end">staff</text>
+<text x="476" y="358" font-size="16" font-weight="400" fill="#1f2328" text-anchor="end">add</text>
+<path d="M512 400L512 284" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
+<text x="524" y="334" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">staff</text>
+<text x="524" y="356" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">take</text>
+<path d="M680 284L680 400" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
+<text x="668" y="336" font-size="16" font-weight="400" fill="#1f2328" text-anchor="end">bonus</text>
+<text x="668" y="358" font-size="16" font-weight="400" fill="#1f2328" text-anchor="end">given</text>
+<path d="M704 400L704 284" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
+<text x="716" y="334" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">bonus</text>
+<text x="716" y="356" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">ended</text>
+<path d="M884 402L884 88" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
+<text x="896" y="238" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">target</text>
+<text x="896" y="260" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">met</text>
+<text x="116" y="438" font-size="16" font-weight="400" fill="#1f2328" text-anchor="middle">Bonus money never</text>
+<text x="116" y="460" font-size="16" font-weight="400" fill="#1f2328" text-anchor="middle">reaches the bank</text>
+<path d="M222 532L282 532" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="294" y="537" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">from the start</text>
+<path d="M462 532L522 532" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
+<text x="534" y="537" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">later, with bonuses</text>
+</svg>

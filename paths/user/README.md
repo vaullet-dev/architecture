@@ -45,9 +45,11 @@ while the user service is down.
 
 1. The user signs in again and sees where the money will go: their last withdrawal method, or another one they have used
    before. A thief with a stolen session can't add a new one.
-2. The account is "closing". We refuse new bets and deposits. Open bets settle, and wins still arrive.
-3. After 24 hours with nothing held, we pay out the balance: one withdrawal for each currency, under the tenant's
-   workflow. A win can arrive after its bet has settled, so we don't start sooner.
+2. The account is "closing". We refuse new money from the bank and new payments to the house. Open transactions finish,
+   and wins still arrive.
+3. After 24 hours with nothing held, we pay out the balance: one payout for each currency, with the [transaction
+   type](../transaction/README.md#what-a-tenant-defines) that the tenant picked for this. A win can arrive after its bet
+   has settled, so we don't start sooner.
 4. The wallet service closes all the user's wallets together. It refuses if any money is left or held.
 5. The user service disables the login, and the account is "closed".
 
