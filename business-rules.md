@@ -23,17 +23,18 @@ Each tenant sets:
 - its setup, and for a shop on our backend, where users sign in;
 - the currencies its users can hold, and the default one;
 - the amount above which a second person must approve a correction;
-- how long held money waits before it goes back;
 - how long we keep a closed account's records, 5 years if it sets nothing;
 - its promo offers, fidelity rate and referral commission;
 - its game providers, and later its payment providers;
-- its transaction workflow, as the [transaction path](paths/transaction/README.md) describes.
+- its transaction types, statuses, transitions and time limits, as the
+  [transaction path](paths/transaction/README.md) describes;
+- which of those types pays out a closing account.
 
 We store each change as a new version of the configuration. Vaullet runs each transaction to the end under the version
 it started with, so a tenant can change its rules without touching transactions in progress.
 
-All tenants share these rules: the kinds of state and the money effects, cash before bonus money, no balance below zero,
-and no names or emails in the wallet service.
+All tenants share these rules: the money routes, what the wallet can do, the checks before a workflow goes live, no
+balance below zero, and no names or emails in the wallet service.
 
 ## Users
 
@@ -47,7 +48,8 @@ shows the steps.
 
 - A user can hold several currencies, with a cash wallet and a bonus wallet for each. Points get their own type of
   wallet.
-- Bets and payments use cash first, then bonus money. A win is split the same way as its bet.
+- Bets and payments use cash first, then bonus money. A tenant can choose cash only or bonus only for a type. A win is
+  split the same way as its bet.
 - If a bank takes back a deposit that the user has spent, we refuse the reversal and staff settle it.
 - The real money stays with the tenant and its payment provider. Vaullet keeps the record.
 
@@ -74,7 +76,8 @@ Each tenant sees its balances, the bonuses and points it still owes, and its aff
 
 ## Open questions
 
-- Can a user move money between their own currencies? Proposal: not yet, and each transaction moves one currency.
+- Can a user move money between their own currencies, or send it to another user? Each needs a new money route.
+  Proposal: not yet, and each transaction moves one currency.
 - Roles in the back office. Proposal: tenant staff set rules, approve withdrawals and correct balances, and our own
   staff only read.
 

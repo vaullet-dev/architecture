@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 414" width="1000" height="414" role="img" aria-label="An example workflow that a tenant could make for a withdrawal. Ana starts it, and the wallet holds the money. If she does not have enough, it is refused. While it is in review, staff send it to the bank, Ana or staff can cancel it, and it expires after 7 days. Cancelling and expiring release the money. Once it is at the bank, the bank decides: the wallet takes the money and it is completed, or releases it and it has failed." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#1f2328" stroke-width="1.8"/></marker></defs>
+<rect x="20" y="2" width="162" height="84" rx="8" fill="#f28c5c"/>
+<text x="101" y="39.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Created</text>
+<text x="101" y="61" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Ana starts it</text>
+<rect x="286" y="2" width="162" height="84" rx="8" fill="#f28c5c"/>
+<text x="367" y="39.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">In review</text>
+<text x="367" y="61" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">staff decide</text>
+<path d="M182 44L284 44" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="552" y="2" width="162" height="84" rx="8" fill="#f28c5c"/>
+<text x="633" y="39.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Sent to bank</text>
+<text x="633" y="61" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">the bank decides</text>
+<path d="M448 44L550 44" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="818" y="2" width="162" height="84" rx="8" fill="#f28c5c"/>
+<text x="899" y="39.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Completed</text>
+<text x="899" y="61" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">closes as done</text>
+<path d="M714 44L816 44" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="204" y="29" width="56" height="30" rx="8" fill="#57c957"/>
+<text x="232" y="50" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">hold</text>
+<rect x="736" y="29" width="56" height="30" rx="8" fill="#57c957"/>
+<text x="764" y="50" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">take</text>
+<rect x="20" y="232" width="162" height="84" rx="8" fill="#c4c4c4"/>
+<text x="101" y="269.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Refused</text>
+<text x="101" y="291" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">not enough money</text>
+<rect x="196" y="232" width="162" height="84" rx="8" fill="#c4c4c4"/>
+<text x="277" y="269.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Cancelled</text>
+<text x="277" y="291" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">by Ana or staff</text>
+<rect x="374" y="232" width="162" height="84" rx="8" fill="#c4c4c4"/>
+<text x="455" y="269.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Expired</text>
+<text x="455" y="291" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">after 7 days</text>
+<rect x="552" y="232" width="162" height="84" rx="8" fill="#c4c4c4"/>
+<text x="633" y="269.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Failed</text>
+<text x="633" y="291" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">the bank said no</text>
+<path d="M101 86L101 230" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="61" y="137" width="80" height="30" rx="8" fill="#57c957"/>
+<text x="101" y="158" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">says no</text>
+<path d="M318 86L318 230" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="278" y="137" width="80" height="30" rx="8" fill="#57c957"/>
+<text x="318" y="158" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">release</text>
+<path d="M416 86L416 230" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="376" y="137" width="80" height="30" rx="8" fill="#57c957"/>
+<text x="416" y="158" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">release</text>
+<path d="M633 86L633 230" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="593" y="137" width="80" height="30" rx="8" fill="#57c957"/>
+<text x="633" y="158" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">release</text>
+<rect x="20" y="372" width="150" height="40" rx="8" fill="#f28c5c"/>
+<text x="95" y="398" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Open or done</text>
+<rect x="186" y="372" width="110" height="40" rx="8" fill="#c4c4c4"/>
+<text x="241" y="398" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Stopped</text>
+<rect x="312" y="372" width="120" height="40" rx="8" fill="#57c957"/>
+<text x="372" y="398" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">The wallet</text>
+<text x="980" y="398" font-size="17" font-weight="400" fill="#1f2328" text-anchor="end">Only Created is ours. The tenant defines the rest.</text>
+</svg>

@@ -43,6 +43,9 @@ and the other belongs to the tenant:
 | Corrections | Changes that staff make |
 | Bonus budget, later | Bonuses the tenant gives |
 
+Each transaction type picks a [money route](../transaction/README.md#money-routes) between the user's wallets and one of
+these sides.
+
 All sides together add up to zero. The tenant's sides have no balance row. We add them up from the entries, because all
 bets would queue for one house balance.
 
@@ -55,7 +58,7 @@ bets would queue for one house balance.
 - **Each request has its own ID.** Sending it again returns the first answer. The same ID with other details is an
   error.
 - **We never edit an entry.** To fix a mistake, we add new ones. A regular check confirms that balances match entries.
-- **Withdrawals use cash only.**
+- **Only cash goes to the bank.** Bonus money can't be withdrawn.
 
 ## Reversals and corrections
 
@@ -71,7 +74,8 @@ Step 1 has no bonuses, but we store holds in parts from the start, so they fit i
 
 - **A user can have several bonuses at once.** The wallet service tracks what is left of each one and when it ends.
   Promo tracks the wagering and decides when a bonus becomes cash.
-- **A bet uses cash first,** then the bonus that ends first. It skips a bonus that has ended.
+- **A payment uses cash first,** then the bonus that ends first. It skips a bonus that has ended. A tenant can choose
+  cash only or bonus only for a type.
 - **A win is split the way its bet was paid.** If that €10 bet wins €25, €15 goes to cash and €10 to the bonus. A
   leftover cent goes to cash.
 - **A bonus can end while a bet is open.** The bet carries on. If it is then cancelled or wins, the bonus part goes to
@@ -79,7 +83,8 @@ Step 1 has no bonuses, but we store holds in parts from the start, so they fit i
 
 ## Before real money
 
-After a refused reversal, the user can still withdraw what is left. Staff can block the account by hand. Decide whether
-that should happen automatically.
+- **Compare our records with the payment provider's.** Our own check only confirms that balances match our entries.
+- **Decide what a refused reversal does to the account.** The user can still withdraw what is left, and staff can block
+  the account by hand. Should that happen automatically?
 
 [All paths](../../README.md#the-paths)

@@ -57,6 +57,10 @@ function drawDesign() {
           }
           out.push(`<path d="${d}L${end[0]} ${end[1]}" ${outline} marker-end="url(#head)"/>`);
         },
+        later(...pts) {
+          p.arrow(...pts);
+          out.push(out.pop().replace(' marker-end', ' stroke-dasharray="7 6" marker-end'));
+        },
       };
       paint(p);
       files[`${name}-${theme}.svg`] = [
@@ -287,6 +291,56 @@ function drawDesign() {
       path(618, ['Bonus', '(later)'], ['gray', '1. Grant bonus'], ['green', '2. Create wallet,', 'if missing'], ['green', '3. Add the bonus', 'and its end date']);
       [['orange', 'Transaction service'], ['green', 'Wallet service'], ['gray', 'Promo']]
         .forEach(([color, name], i) => p.step(2 + 220 * i, 714, 200, 40, color, name));
+    });
+
+  picture('money-routes', 1000, 560,
+    'Every way money can move between a user\'s two wallets and the tenant\'s side. From the start, cash goes to and from the bank, the house and corrections. Later, with bonuses, bonus money goes to and from the house, corrections and the bonus budget, the budget can pay a reward in cash, and a bonus becomes cash when its target is met. Bonus money never reaches the bank.',
+    p => {
+      const cx = i => 116 + 192 * i;
+      p.box(20, 2, 960, 84, 'green', 'Cash wallet', 'real money, can be withdrawn');
+      p.box(222, 402, 758, 84, 'green', 'Bonus wallet', 'can be played, not withdrawn');
+      ['Bank', 'House', 'Corrections', 'Bonus budget'].forEach((name, i) => p.box(cx(i) - 86, 206, 172, 76, 'gray', name));
+      const label = (x, y, anchor, ...rows) => rows.forEach((s, i) => p.text(x, y - 11 * (rows.length - 1) + 22 * i + 5, s, 16, anchor));
+      const down = (i, top, line, ...rows) => { p[line]([cx(i) - 12, top], [cx(i) - 12, top + 116]); label(cx(i) - 24, top + 58, 'end', ...rows); };
+      const up = (i, top, line, ...rows) => { p[line]([cx(i) + 12, top + 118], [cx(i) + 12, top + 2]); label(cx(i) + 24, top + 58, 'start', ...rows); };
+      down(0, 88, 'arrow', 'withdraw');
+      up(0, 86, 'arrow', 'deposit');
+      down(1, 88, 'arrow', 'bet,', 'purchase');
+      up(1, 86, 'arrow', 'win,', 'prize');
+      down(2, 88, 'arrow', 'staff', 'take');
+      up(2, 86, 'arrow', 'staff', 'add');
+      up(3, 86, 'later', 'reward', 'in cash');
+      down(1, 284, 'later', 'win');
+      up(1, 282, 'later', 'free bet');
+      down(2, 284, 'later', 'staff', 'add');
+      up(2, 282, 'later', 'staff', 'take');
+      down(3, 284, 'later', 'bonus', 'given');
+      up(3, 282, 'later', 'bonus', 'ended');
+      p.later([cx(4), 402], [cx(4), 88]);
+      label(cx(4) + 12, 244, 'start', 'target', 'met');
+      label(cx(0), 444, 'middle', 'Bonus money never', 'reaches the bank');
+      p.arrow([222, 532], [282, 532]);
+      p.text(294, 537, 'from the start', 16, 'start');
+      p.later([462, 532], [522, 532]);
+      p.text(534, 537, 'later, with bonuses', 16, 'start');
+    });
+
+  picture('example-workflow', 1000, 414,
+    'An example workflow that a tenant could make for a withdrawal. Ana starts it, and the wallet holds the money. If she does not have enough, it is refused. While it is in review, staff send it to the bank, Ana or staff can cancel it, and it expires after 7 days. Cancelling and expiring release the money. Once it is at the bank, the bank decides: the wallet takes the money and it is completed, or releases it and it has failed.',
+    p => {
+      const x = i => 20 + 266 * i;
+      const tag = (cx, cy, w, s) => p.step(cx - w / 2, cy - 15, w, 30, 'green', s);
+      [['Created', 'Ana starts it'], ['In review', 'staff decide'], ['Sent to bank', 'the bank decides'], ['Completed', 'closes as done']]
+        .forEach((words, i) => { p.box(x(i), 2, 162, 84, 'orange', ...words); if (i) p.arrow([x(i - 1) + 162, 44], [x(i) - 2, 44]); });
+      tag(x(1) - 54, 44, 56, 'hold');
+      tag(x(3) - 54, 44, 56, 'take');
+      [[20, 'Refused', 'not enough money'], [196, 'Cancelled', 'by Ana or staff'], [374, 'Expired', 'after 7 days'], [552, 'Failed', 'the bank said no']]
+        .forEach(([left, ...words]) => p.box(left, 232, 162, 84, 'gray', ...words));
+      [[101, 'says no', 80], [318, 'release', 80], [416, 'release', 80], [633, 'release', 80]]
+        .forEach(([cx, s, w]) => { p.arrow([cx, 86], [cx, 230]); tag(cx, 152, w, s); });
+      [['orange', 'Open or done', 150], ['gray', 'Stopped', 110], ['green', 'The wallet', 120]]
+        .reduce((left, [color, s, w]) => { p.step(left, 372, w, 40, color, s); return left + w + 16; }, 20);
+      p.text(980, 398, 'Only Created is ours. The tenant defines the rest.', 17, 'end');
     });
 
   return files;
