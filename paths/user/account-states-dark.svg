@@ -14,7 +14,7 @@
 <text x="130" y="385" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Can only look</text>
 <rect x="760" y="320" width="220" height="96" rx="8" fill="#c4c4c4"/>
 <text x="870" y="363.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Deleted</text>
-<text x="870" y="385" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Only the ledger's ID stays</text>
+<text x="870" y="385" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Only the user ID stays</text>
 <path d="M240 104L388 104" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
 <text x="315" y="94" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="middle">asks to close</text>
 <path d="M390 152L242 152" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>

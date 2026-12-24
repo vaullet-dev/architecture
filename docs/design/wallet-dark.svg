@@ -1,24 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 718 244" width="539" height="183" role="img" aria-label="An owner has our own ID, linked to the Keycloak user ID. The owner has a wallet with one currency that is open, frozen or closed. The wallet holds cash that is ready to spend, held money kept for a payment, and later a bonus." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 414" width="1000" height="414" role="img" aria-label="A user has one wallet row for each currency and type. The example shows euro cash, dinar cash and a euro bonus wallet that is made of two bonuses with their own end dates." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
 <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#f0f6fc" stroke-width="1.8"/></marker></defs>
-<rect x="2" y="74" width="210" height="96" rx="8" fill="#57c957"/>
-<text x="107" y="106.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Owner</text>
-<text x="107" y="128" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Our own ID, linked to</text>
-<text x="107" y="150" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">the Keycloak user ID</text>
-<rect x="264" y="74" width="200" height="96" rx="8" fill="#57c957"/>
-<text x="364" y="106.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Wallet</text>
-<text x="364" y="128" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">One currency. Open,</text>
-<text x="364" y="150" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">frozen or closed</text>
-<rect x="516" y="2" width="200" height="64" rx="8" fill="#57c957"/>
-<text x="616" y="29.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Cash</text>
-<text x="616" y="51" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Ready to spend</text>
-<rect x="516" y="90" width="200" height="64" rx="8" fill="#57c957"/>
-<text x="616" y="117.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Held</text>
-<text x="616" y="139" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Kept for a payment</text>
-<rect x="516" y="178" width="200" height="64" rx="8" fill="#c4c4c4"/>
-<text x="616" y="205.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Bonus</text>
-<text x="616" y="227" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Later</text>
-<path d="M212 122L262 122" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
-<path d="M464 122L480 122Q490 122 490 112L490 44Q490 34 500 34L514 34" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
-<path d="M464 122L514 122" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
-<path d="M464 122L480 122Q490 122 490 132L490 200Q490 210 500 210L514 210" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="20" y="130" width="220" height="96" rx="8" fill="#7fb2f0"/>
+<text x="130" y="162.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">User</text>
+<text x="130" y="184" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">ID from the</text>
+<text x="130" y="206" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">user service</text>
+<rect x="380" y="2" width="240" height="96" rx="8" fill="#57c957"/>
+<text x="500" y="45.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">EUR cash</text>
+<text x="500" y="67" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Balance 30, held 10</text>
+<rect x="380" y="130" width="240" height="96" rx="8" fill="#57c957"/>
+<text x="500" y="173.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">RSD cash</text>
+<text x="500" y="195" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Balance 1,000, held 0</text>
+<rect x="380" y="258" width="240" height="96" rx="8" fill="#57c957"/>
+<text x="500" y="301.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">EUR bonus</text>
+<text x="500" y="323" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Balance 30, held 0</text>
+<rect x="760" y="200" width="220" height="96" rx="8" fill="#57c957"/>
+<text x="870" y="243.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Bonus 1</text>
+<text x="870" y="265" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">10 left, ends first</text>
+<rect x="760" y="316" width="220" height="96" rx="8" fill="#57c957"/>
+<text x="870" y="359.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Bonus 2</text>
+<text x="870" y="381" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">20 left, ends later</text>
+<path d="M240 178L300 178Q310 178 310 168L310 60Q310 50 320 50L378 50" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<path d="M240 178L378 178" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<path d="M240 178L300 178Q310 178 310 188L310 296Q310 306 320 306L378 306" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<path d="M620 306L680 306Q690 306 690 296L690 258Q690 248 700 248L758 248" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<path d="M620 306L680 306Q690 306 690 316L690 354Q690 364 700 364L758 364" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
 </svg>

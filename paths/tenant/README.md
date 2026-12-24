@@ -12,7 +12,7 @@ The tenant manager creates tenants. Only our staff use it, and it has no public 
 
 1. The tenant manager saves the tenant as "setting up".
 2. It creates the tenant's Keycloak realm from a template.
-3. It asks the user, transaction and ledger services to prepare their data. Each one creates a schema for the tenant in
+3. It asks the user, transaction and wallet services to prepare their data. Each one creates a schema for the tenant in
    its own database and runs its migrations there.
 4. It saves a starter configuration and workflow for the tenant's [setup](../../business-rules.md#tenants), as
    version 1.

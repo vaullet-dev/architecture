@@ -49,7 +49,7 @@ We prove each one with tests:
 
 - `gitops`, renamed and reorganized into three groups: infra for the cluster basics, platform for Keycloak, databases,
   secrets and monitoring, and apps for our services.
-- One for each service: user, transaction, ledger, tenant manager and dice game.
+- One for each service: user, transaction, wallet, tenant manager and dice game.
 - One for each frontend: user app and back office.
 - A shared Java library, and this repository.
 

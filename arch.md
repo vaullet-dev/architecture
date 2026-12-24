@@ -5,12 +5,12 @@ This is the high-level design of the new Vaullet, on one page. It is a draft, an
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/design/system-design-dark.svg">
-  <img alt="System design: end user, web app, Keycloak, API gateway, tenant manager, and the user, ledger and transaction services, each service with its own database" src="docs/design/system-design-light.svg">
+  <img alt="System design: end user, web app, Keycloak, API gateway, tenant manager, and the user, wallet and transaction services, each service with its own database" src="docs/design/system-design-light.svg">
 </picture>
 
 Each box is something you run, and a request goes left to right. The web app signs the user in through Keycloak, our IAM
 (identity and access management), and sends a token with each request. The gateway checks it. The user service opens and
-closes accounts and tells the transaction service each account's state. Only the ledger changes balances. The
+closes accounts and tells the transaction service each account's state. Only the wallet service changes balances. The
 [tenant manager](paths/tenant/README.md) creates tenants.
 
 **Later, tokens won't reach the browser.** In the first version the web app holds the token. After that, a Backend for
@@ -36,12 +36,20 @@ We decided these on 22 December 2026, for [step 1](step-1-plan.md):
 - **Tenant manager:** a service of its own creates tenants and keeps their configuration.
 - **Tenants apart:** each tenant has its own Keycloak realm, its own PostgreSQL schema in each service's database, and
   its own subdomain. The same email at two tenants gives two accounts.
-- **Backend:** Java and Spring Boot, with our own ledger on PostgreSQL.
+- **Backend:** Java and Spring Boot, with our own wallet service on PostgreSQL.
 - **Frontends:** the user app in React, the back office in Angular.
 - **Calls between services:** REST. We also save each transaction move as an event, and Kafka comes later.
 - **Closing an account:** a "closing" state lets open bets settle, then we pay out the balance and close the wallet.
 - **After closing:** we disable the login and keep the records for a time the tenant sets. Staff can reopen the account.
 - **Personal details:** the user service keeps the legal name and birth date, and Keycloak keeps only the login.
+
+We decided these on 23 December 2026, for the [wallet](paths/wallet/README.md):
+
+- **A wallet** is one row for a user, a currency and a type, cash or bonus.
+- **A hold** is taken in full or released in full.
+- **A win** is split the way its bet was paid.
+- **A reversed deposit** is refused if the user has spent the money.
+- **A correction** needs a second person above the tenant's limit.
 
 ## Features per service
 
@@ -60,17 +68,15 @@ These actions have no steps yet: withdraw, ask for a refund, use a bonus, subscr
 
 The [user path](paths/user/README.md) shows each account step in detail.
 
-## What a wallet holds
+## What a wallet is
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/design/wallet-dark.svg">
-  <img alt="An owner has a wallet, and the wallet holds cash, held money and later a bonus" src="docs/design/wallet-light.svg">
+  <img alt="A user with three wallets: euro cash, dinar cash and a euro bonus wallet made of two bonuses" src="docs/design/wallet-light.svg">
 </picture>
 
-- **Held money stays in the wallet,** and the user can't spend it.
-- **The ledger writes each movement twice:** where money leaves and where it arrives.
-- **It never edits what it wrote.** To fix a mistake, it adds new lines.
-- **It stores no names or emails.** The money records stay when a user deletes the login, or when we replace Keycloak.
+Held money stays in the wallet, and the user can't spend it. The [wallet path](paths/wallet/README.md) shows how money
+moves and which rules protect it.
 
 ## Planned after the first version
 
