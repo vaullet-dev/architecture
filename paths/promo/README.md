@@ -1,7 +1,7 @@
 # Promo path
 
-How a user gets promo money, and what happens to it. We agreed this on 25 December 2026, except for the
-[proposals](#proposals), and we haven't built any of it yet.
+How a user gets promo money, and what happens to it. We agreed this on 25 December 2026, and we haven't
+built any of it yet.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="promo-path-dark.svg">
@@ -29,7 +29,7 @@ rule has four parts:
 |---|---|---|
 | When | [What starts the rule](#what-can-start-a-rule) | The user has a birthday |
 | If | What has to be true | They made a deposit this year |
-| Then | The amount, who gets it, for how long and what cancels it. If the user must bet it before it becomes cash: how often, which bets count and how much can become cash | €10 for the user, for 7 days, to bet 5 times. Up to €30 can become cash |
+| Then | The amount, for how long and what cancels it. For a new referred user, also who gets it. If the user must bet it before it becomes cash: how often, which bets count and how much can become cash | €10 for 7 days, to bet 5 times. Up to €30 can become cash |
 | Limits | How often a user can get it, and how much the rule can give in total | Once a year, and €2,000 in total |
 
 **Which bets count.** The tenant has two choices:
@@ -52,13 +52,15 @@ user can win much more than that with them.
 |---|---|---|
 | A transaction reaches a status | One of its own types, and the status | Transaction service |
 | A user joins | | User service |
-| A referred user joins, or their transaction reaches a status | For a transaction, the type and the status | User service, transaction service |
+| A referred user joins | Who gets the promo: the referrer, the referred user or both | User service |
 | A user signs in | A date, or certain days | User service |
 | A user has a birthday | | User service |
 | A day comes | A date, or a day of each week or month | Promo's own clock, in the tenant's time zone |
 
 The news travels through the [message relay](../relay/README.md). The user service only says that it's a user's
 birthday, so Promo stores no birth dates. A user who hasn't entered one gets no birthday promo.
+
+**Only a real sign-in counts.** A user who stayed signed in overnight has to sign in again that day to get the promo.
 
 ## Rules
 
@@ -69,7 +71,7 @@ birthday, so Promo stores no birth dates. A user who hasn't entered one gets no 
   because one person can open several accounts.
 - **Promo counts each user's transactions from day one.** A rule made later still knows which deposit was the first.
 - **A rule keeps all its versions.** Promo uses the one that was valid when the transaction started, or on the day of
-  the birthday or sign-in.
+  the birthday, sign-in or set date.
 
 ## Money routes
 
@@ -81,14 +83,8 @@ The [picture on the transaction page](../transaction/README.md#money-routes) sho
 | promo wallet → cash | The user has bet the promo often enough |
 | promo wallet → promo budget | The promo runs out or is cancelled |
 
-## Proposals
+## Open questions
 
-We still have to agree on these:
-
-- **More ways to start a rule.** Two in the table are ours: "a day comes", and a referred user's transaction.
-- **Still signed in.** A user who stayed signed in overnight counts as signing in once they open the app that day.
-- **Two promos that end together.** A payment uses the older rule's promo first.
-- **A reward in cash.** The money routes picture has one, but no promo uses it. Referral could pay commission that way.
-- **Starting late.** The relay page says how Promo [learns the past](../relay/README.md#open-questions).
+- **Starting late.** The relay page says how Promo could [learn the past](../relay/README.md#open-questions).
 
 [All paths](../../README.md#the-paths)

@@ -65,8 +65,7 @@ A promo is promo money that the tenant gives a user, for a birthday, a deposit o
 tenant builds its own rules in a wizard, and we hard-code none. A user can have several promos at once.
 
 Once the user has bet a promo often enough, it becomes cash. The tenant picks how much can become cash, and what cancels
-a promo, such as a withdrawal. The [promo path](paths/promo/README.md) shows how a rule works and what we still have to
-agree on.
+a promo, such as a withdrawal. The [promo path](paths/promo/README.md) shows how a rule works.
 
 ## Fidelity
 
@@ -80,7 +79,8 @@ up with it. Both are normal users with their own wallets. The tenant's system ca
 transaction that creates the user. Who referred whom never changes.
 
 The referrer earns a share of the tenant's revenue from that user, a fixed amount for the first deposit or purchase, or
-both, counted each month. The tenant's promo rules can also give a promo to the referrer, the referred user or both.
+both, counted each month. When the referred user joins, a promo rule can also give a promo to the referrer, the referred
+user or both.
 
 ## Reports
 

@@ -74,8 +74,8 @@ Step 1 has no [promos](../promo/README.md), but we store holds in parts from the
 
 - **A user can have several promos at once.** The wallet service tracks what is left of each one and when it ends.
   Promo counts the bets and decides when a promo becomes cash.
-- **A payment uses cash first,** then the promo that ends first. It skips a promo that has ended. A tenant can choose
-  cash only or promo only for a type.
+- **A payment uses cash first,** then the promo that ends first. If two end together, the older rule's promo goes first,
+  and Promo sends that order. It skips a promo that has ended. A tenant can choose cash only or promo only for a type.
 - **A win is split the way its bet was paid.** If that €10 bet wins €25, €15 goes to cash and €10 to the promo. A
   leftover cent goes to cash.
 - **A promo can end while a bet is open.** The bet carries on. If it is then cancelled or wins, the promo part goes to

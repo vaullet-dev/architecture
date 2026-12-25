@@ -309,7 +309,7 @@ function drawDesign() {
     ]));
 
   picture('money-routes', 1000, 560,
-    'Every way money can move between a user\'s two wallets and the tenant\'s side. From the start, cash goes to and from the bank, the house and corrections. Later, with promos, promo money goes to and from the house, corrections and the promo budget, the budget can pay a reward in cash, and a promo becomes cash once the user has bet it often enough. Promo money never reaches the bank.',
+    'Every way money can move between a user\'s two wallets and the tenant\'s side. From the start, cash goes to and from the bank, the house and corrections. Later, with promos, promo money goes to and from the house, corrections and the promo budget, and a promo becomes cash once the user has bet it often enough. Promo money never reaches the bank.',
     p => {
       const cx = i => 116 + 192 * i;
       p.box(20, 2, 960, 84, 'green', 'Cash wallet', 'real money, can be withdrawn');
@@ -324,7 +324,6 @@ function drawDesign() {
       up(1, 86, 'arrow', 'win,', 'prize');
       down(2, 88, 'arrow', 'staff', 'take');
       up(2, 86, 'arrow', 'staff', 'add');
-      up(3, 86, 'later', 'reward', 'in cash');
       down(1, 284, 'later', 'win');
       up(1, 282, 'later', 'bet,', 'purchase');
       down(2, 284, 'later', 'staff', 'add');
