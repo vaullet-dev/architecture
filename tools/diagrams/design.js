@@ -271,7 +271,7 @@ function drawDesign() {
       p.text(882, 254, 'records expire', 16, 'start');
     });
 
-  function actionPaths(p, legendY, paths) {
+  function actionPaths(p, legendY, legend, paths) {
     const x = i => 252 + 260 * i;
     paths.forEach(([action, ...steps], row) => {
       const y = 2 + 88 * row;
@@ -282,13 +282,14 @@ function drawDesign() {
         if (i) p.arrow([x(i) - 40, y + 32], [x(i) - 2, y + 32]);
       });
     });
-    [['orange', 'Transaction service'], ['green', 'Wallet service'], ['gray', 'Promo']]
-      .forEach(([color, name], i) => p.step(2 + 220 * i, legendY, 200, 40, color, name));
+    legend.forEach(([color, name], i) => p.step(2 + 220 * i, legendY, 200, 40, color, name));
   }
+
+  const PROMO_LEGEND = [['orange', 'Transaction service'], ['green', 'Wallet service'], ['gray', 'Promo']];
 
   picture('wallet-path', 1300, 756,
     'Eight wallet paths. Deposit: the transaction service saves the request, the wallet service adds the money to cash from the bank, the transaction service sets it to completed. Bet: the transaction service saves the bet, the wallet service holds cash then promo money, the transaction service waits for the result, the wallet service takes it all to the house. Cancelled bet: the transaction service saves the cancel, the wallet service releases each part back. Win: the transaction service links it to its bet, the wallet service adds it, split like the bet, the transaction service sets it to completed. Withdrawal: the transaction service saves the request, the wallet service holds cash only, the transaction service gets approval and pays the bank, the wallet service takes it all to the bank. Reversed deposit: the transaction service links it to its deposit, the wallet service takes it all from cash or refuses, the transaction service sets it to completed or failed. Correction, by staff: the transaction service saves the reason, then asks a second person above a limit, the wallet service adds to cash or takes from it. Promo, later: Promo gives a promo, the transaction service saves it, the wallet service creates the promo wallet if it is missing, then adds the promo and its end date.',
-    p => actionPaths(p, 714, [
+    p => actionPaths(p, 714, PROMO_LEGEND, [
       [['Deposit'], ['orange', '1. Save request'], ['green', '2. Add to cash,', 'from the bank'], ['orange', '3. Set to completed']],
       [['Bet'], ['orange', '1. Save bet'], ['green', '2. Hold cash,', 'then promo'], ['orange', '3. Wait for', 'the result'], ['green', '4. Take it all,', 'to the house']],
       [['Cancelled bet'], ['orange', '1. Save the cancel'], ['green', '2. Release each', 'part back']],
@@ -301,11 +302,20 @@ function drawDesign() {
 
   picture('promo-path', 1300, 404,
     'Four promo paths. Something happens, such as a birthday: Promo finds the rules that match and checks their limits, the transaction service starts a transaction, the wallet service adds the money to the promo wallet. A user places a bet: the transaction service saves it, the wallet service takes cash, then promo money, and Promo counts the bet. The user has bet it often enough: Promo checks how much can become cash, the transaction service starts a transaction, the wallet service moves the money to cash. A promo runs out or is cancelled: Promo ends it, the transaction service starts a transaction, the wallet service returns the rest to the tenant.',
-    p => actionPaths(p, 362, [
+    p => actionPaths(p, 362, PROMO_LEGEND, [
       [['Something', 'happens'], ['gray', '1. Find the rules', 'that match'], ['gray', '2. Check the limits'], ['orange', '3. Start a', 'transaction'], ['green', '4. Add to the', 'promo wallet']],
       [['User places', 'a bet'], ['orange', '1. Save bet'], ['green', '2. Take cash,', 'then promo money'], ['gray', '3. Count the bet']],
       [['Bet often', 'enough'], ['gray', '1. Check how much', 'can become cash'], ['orange', '2. Start a', 'transaction'], ['green', '3. Move it', 'to cash']],
       [['Runs out or', 'is cancelled'], ['gray', '1. End the promo'], ['orange', '2. Start a', 'transaction'], ['green', '3. Return the rest', 'to the tenant']],
+    ]));
+
+  picture('referral-path', 1300, 404,
+    'Four referral paths. A user meets the tenant\'s condition: Referral makes a referral link and tells the user. A referred user signs up with the link: the user service saves who referred them, and Referral starts counting. The referred user makes a transaction: the transaction service closes it as done, and Referral adds it to the period. The period ends: Referral works out the percentage, the transaction service starts a transaction, and the wallet service adds the money to the referrer\'s promo wallet.',
+    p => actionPaths(p, 362, [['blue', 'User service'], ['orange', 'Transaction service'], ['green', 'Wallet service'], ['gray', 'Referral']], [
+      [['User meets', 'the condition'], ['gray', '1. Make a', 'referral link'], ['gray', '2. Tell the user']],
+      [['Referred user', 'signs up'], ['blue', '1. Save who', 'referred them'], ['gray', '2. Start counting']],
+      [['Referred user’s', 'transaction'], ['orange', '1. Close it', 'as done'], ['gray', '2. Add it', 'to the period']],
+      [['The period', 'ends'], ['gray', '1. Work out', 'the percentage'], ['orange', '2. Start a', 'transaction'], ['green', '3. Add it to the', 'promo wallet']],
     ]));
 
   picture('money-routes', 1000, 560,
@@ -379,8 +389,8 @@ function drawDesign() {
       p.step(330, 252, 180, 38, 'orange', 'Transaction service');
     });
 
-  picture('service-calls', 1000, 500,
-    'How the services talk. The user, transaction and wallet services call each other and wait for the answer. The transaction service asks the user service to create a new user, the user service tells it each account state and asks for the payout, the user service opens and closes wallets, and the transaction service has the wallet service hold, take, release or add money. The transaction service sends each transition to the message relay, and the user service sends new users with their referrer, sign-ins and birthdays. Referral, Fidelity and Promo read from the relay, and nobody waits for them. To give a promo, Promo starts a transaction.',
+  picture('service-calls', 1000, 524,
+    'How the services talk. The user, transaction and wallet services call each other and wait for the answer. The transaction service asks the user service to create a new user, the user service tells it each account state and asks for the payout, the user service opens and closes wallets, and the transaction service has the wallet service hold, take, release or add money. The transaction service sends each transition to the message relay, and the user service sends new users with their referrer, sign-ins and birthdays. Referral, Fidelity and Promo read from the relay, and nobody waits for them. To give promo money, Promo and Referral start a transaction.',
     p => {
       p.box(20, 62, 190, 84, 'blue', 'User service');
       p.box(405, 62, 200, 84, 'orange', 'Transaction service');
@@ -405,11 +415,12 @@ function drawDesign() {
         p.later([320 + i * 185, 304], [320 + i * 185, 382]);
       });
       p.arrow([770, 416], [830, 416], [830, 190], [570, 190], [570, 148]);
-      ['to give a promo,', 'Promo starts', 'a transaction'].forEach((row, i) => p.text(842, 290 + i * 21, row, 16, 'start'));
-      p.arrow([240, 482], [300, 482]);
-      p.text(312, 487, 'waits for the answer', 16, 'start');
-      p.later([530, 482], [590, 482]);
-      p.text(602, 487, 'news, nobody waits', 16, 'start');
+      p.arrow([320, 448], [320, 470], [830, 470], [830, 190], [570, 190], [570, 148]);
+      ['to give promo', 'money, Promo', 'and Referral start', 'a transaction'].forEach((row, i) => p.text(842, 279.5 + i * 21, row, 16, 'start'));
+      p.arrow([240, 506], [300, 506]);
+      p.text(312, 511, 'waits for the answer', 16, 'start');
+      p.later([530, 506], [590, 506]);
+      p.text(602, 511, 'news, nobody waits', 16, 'start');
     });
 
   picture('message-relay', 1000, 306,

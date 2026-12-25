@@ -22,7 +22,8 @@ wallets.
 - **Register and sign in end in the same request.** If a user leaves before the wallet opens, the next sign-in opens it.
 - **The first wallet holds cash in the tenant's default currency.** The [wallet
   path](../wallet/README.md#what-a-wallet-is) shows when the others open.
-- **A referral link names the referrer.** The user service saves it with the new user, and it never changes.
+- **A [referral link](../referral/README.md) names the referrer.** The user service saves it with the new user, and it
+  never changes.
 - **The user ID comes from the token.** Nobody can open or read a wallet for someone else. Only the tenant's own system
   can, for that tenant's users.
 - **Each step is safe to repeat.** The database allows one cash wallet for each user and currency, so nobody gets two.

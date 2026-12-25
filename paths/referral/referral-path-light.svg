@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 404" width="1300" height="404" role="img" aria-label="Four referral paths. A user meets the tenant's condition: Referral makes a referral link and tells the user. A referred user signs up with the link: the user service saves who referred them, and Referral starts counting. The referred user makes a transaction: the transaction service closes it as done, and Referral adds it to the period. The period ends: Referral works out the percentage, the transaction service starts a transaction, and the wallet service adds the money to the referrer's promo wallet." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#1f2328" stroke-width="1.8"/></marker></defs>
+<rect x="2" y="2" width="200" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="102" y="29" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">User meets</text>
+<text x="102" y="51" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">the condition</text>
+<path d="M202 34L250 34" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="252" y="2" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="362" y="29" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Make a</text>
+<text x="362" y="51" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">referral link</text>
+<rect x="512" y="2" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="622" y="40" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Tell the user</text>
+<path d="M472 34L510 34" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2" y="90" width="200" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="102" y="117" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Referred user</text>
+<text x="102" y="139" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">signs up</text>
+<path d="M202 122L250 122" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="252" y="90" width="220" height="64" rx="8" fill="#7fb2f0"/>
+<text x="362" y="117" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Save who</text>
+<text x="362" y="139" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">referred them</text>
+<rect x="512" y="90" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="622" y="128" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Start counting</text>
+<path d="M472 122L510 122" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2" y="178" width="200" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="102" y="205" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Referred user’s</text>
+<text x="102" y="227" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">transaction</text>
+<path d="M202 210L250 210" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="252" y="178" width="220" height="64" rx="8" fill="#f28c5c"/>
+<text x="362" y="205" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Close it</text>
+<text x="362" y="227" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">as done</text>
+<rect x="512" y="178" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="622" y="205" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Add it</text>
+<text x="622" y="227" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">to the period</text>
+<path d="M472 210L510 210" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2" y="266" width="200" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="102" y="293" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">The period</text>
+<text x="102" y="315" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">ends</text>
+<path d="M202 298L250 298" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="252" y="266" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="362" y="293" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Work out</text>
+<text x="362" y="315" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">the percentage</text>
+<rect x="512" y="266" width="220" height="64" rx="8" fill="#f28c5c"/>
+<text x="622" y="293" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Start a</text>
+<text x="622" y="315" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">transaction</text>
+<path d="M472 298L510 298" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="772" y="266" width="220" height="64" rx="8" fill="#57c957"/>
+<text x="882" y="293" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">3. Add it to the</text>
+<text x="882" y="315" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">promo wallet</text>
+<path d="M732 298L770 298" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2" y="362" width="200" height="40" rx="8" fill="#7fb2f0"/>
+<text x="102" y="388" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">User service</text>
+<rect x="222" y="362" width="200" height="40" rx="8" fill="#f28c5c"/>
+<text x="322" y="388" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Transaction service</text>
+<rect x="442" y="362" width="200" height="40" rx="8" fill="#57c957"/>
+<text x="542" y="388" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Wallet service</text>
+<rect x="662" y="362" width="200" height="40" rx="8" fill="#c4c4c4"/>
+<text x="762" y="388" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Referral</text>
+</svg>
