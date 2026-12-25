@@ -29,14 +29,22 @@ rule has four parts:
 |---|---|---|
 | When | [What starts the rule](#what-can-start-a-rule) | The user has a birthday |
 | If | What has to be true | They made a deposit this year |
-| Then | The amount, who gets it and for how long. If the user must bet it before it becomes cash, how often, and which bets count | €10 for the user, for 7 days, to bet 5 times |
+| Then | The amount, who gets it, for how long and what cancels it. If the user must bet it before it becomes cash: how often, which bets count and how much can become cash | €10 for the user, for 7 days, to bet 5 times. Up to €30 can become cash |
 | Limits | How often a user can get it, and how much the rule can give in total | Once a year, and €2,000 in total |
 
-The tenant has two choices for which bets count:
+**Which bets count.** The tenant has two choices:
 
 - **Only promo money,** which a new rule starts with. Each promo counts the part of the bet that it paid.
 - **The whole bet.** It counts toward one promo, the one that ends first. A user who bets only cash can then get the
   promo as cash too, so we warn the tenant if the user has to bet it only a few times.
+
+**What cancels a promo.** The tenant picks from its own types and statuses. A new rule starts with a withdrawal, and a
+reversal of the deposit that earned the promo. We find both by their [money
+route](../transaction/README.md#money-routes), because our code knows no type by name.
+
+**How much becomes cash.** The tenant picks everything, or up to a number of times the promo, and the rest goes back to
+the tenant. A new rule starts with 3 times. This matters because the limit in total counts only the promos given, and a
+user can win much more than that with them.
 
 ## What can start a rule
 
@@ -77,10 +85,6 @@ The [picture on the transaction page](../transaction/README.md#money-routes) sho
 
 We still have to agree on these:
 
-- **What cancels a promo.** The tenant picks it, from its own types and statuses. A new rule starts with a withdrawal,
-  and a reversal of the deposit that earned the promo.
-- **How much becomes cash.** The tenant picks everything, or up to a number of times the promo. A new rule starts with 3
-  times. The limit in total counts only the promos given, and a user can win much more than that with them.
 - **More ways to start a rule.** Two in the table are ours: "a day comes", and a referred user's transaction.
 - **Still signed in.** A user who stayed signed in overnight counts as signing in once they open the app that day.
 - **Two promos that end together.** A payment uses the older rule's promo first.

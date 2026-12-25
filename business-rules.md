@@ -64,8 +64,9 @@ shows the steps.
 A promo is promo money that the tenant gives a user, for a birthday, a deposit or a new referred user, for example. Each
 tenant builds its own rules in a wizard, and we hard-code none. A user can have several promos at once.
 
-Once the user has bet a promo often enough, it becomes cash. If the user withdraws before that, we cancel it. The
-[promo path](paths/promo/README.md) shows how a rule works and what we still have to agree on.
+Once the user has bet a promo often enough, it becomes cash. The tenant picks how much can become cash, and what cancels
+a promo, such as a withdrawal. The [promo path](paths/promo/README.md) shows how a rule works and what we still have to
+agree on.
 
 ## Fidelity
 
