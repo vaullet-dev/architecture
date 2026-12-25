@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 414" width="1000" height="414" role="img" aria-label="A user has one wallet row for each currency and type. The example shows euro cash, dinar cash and a euro bonus wallet that is made of two bonuses with their own end dates." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 414" width="1000" height="414" role="img" aria-label="A user has one wallet row for each currency and type. The example shows euro cash, dinar cash and a euro promo wallet that is made of two promos with their own end dates." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
 <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#1f2328" stroke-width="1.8"/></marker></defs>
 <rect x="20" y="130" width="220" height="96" rx="8" fill="#7fb2f0"/>
 <text x="130" y="162.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">User</text>
@@ -11,13 +11,13 @@
 <text x="500" y="173.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">RSD cash</text>
 <text x="500" y="195" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Balance 1,000, held 0</text>
 <rect x="380" y="258" width="240" height="96" rx="8" fill="#57c957"/>
-<text x="500" y="301.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">EUR bonus</text>
+<text x="500" y="301.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">EUR promo</text>
 <text x="500" y="323" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Balance 30, held 0</text>
 <rect x="760" y="200" width="220" height="96" rx="8" fill="#57c957"/>
-<text x="870" y="243.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Bonus 1</text>
+<text x="870" y="243.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Promo 1</text>
 <text x="870" y="265" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">10 left, ends first</text>
 <rect x="760" y="316" width="220" height="96" rx="8" fill="#57c957"/>
-<text x="870" y="359.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Bonus 2</text>
+<text x="870" y="359.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Promo 2</text>
 <text x="870" y="381" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">20 left, ends later</text>
 <path d="M240 178L300 178Q310 178 310 168L310 60Q310 50 320 50L378 50" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
 <path d="M240 178L378 178" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>

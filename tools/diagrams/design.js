@@ -202,14 +202,14 @@ function drawDesign() {
     });
 
   picture('wallet', 1000, 414,
-    'A user has one wallet row for each currency and type. The example shows euro cash, dinar cash and a euro bonus wallet that is made of two bonuses with their own end dates.',
+    'A user has one wallet row for each currency and type. The example shows euro cash, dinar cash and a euro promo wallet that is made of two promos with their own end dates.',
     p => {
       p.box(20, 130, 220, 96, 'blue', 'User', 'ID from the', 'user service');
       p.box(380, 2, 240, 96, 'green', 'EUR cash', 'Balance 30, held 10');
       p.box(380, 130, 240, 96, 'green', 'RSD cash', 'Balance 1,000, held 0');
-      p.box(380, 258, 240, 96, 'green', 'EUR bonus', 'Balance 30, held 0');
-      p.box(760, 200, 220, 96, 'green', 'Bonus 1', '10 left, ends first');
-      p.box(760, 316, 220, 96, 'green', 'Bonus 2', '20 left, ends later');
+      p.box(380, 258, 240, 96, 'green', 'EUR promo', 'Balance 30, held 0');
+      p.box(760, 200, 220, 96, 'green', 'Promo 1', '10 left, ends first');
+      p.box(760, 316, 220, 96, 'green', 'Promo 2', '20 left, ends later');
       p.arrow([240, 178], [310, 178], [310, 50], [378, 50]);
       p.arrow([240, 178], [378, 178]);
       p.arrow([240, 178], [310, 178], [310, 306], [378, 306]);
@@ -271,37 +271,50 @@ function drawDesign() {
       p.text(882, 254, 'records expire', 16, 'start');
     });
 
-  picture('wallet-path', 1300, 756,
-    'Eight wallet paths. Deposit: the transaction service saves the request, the wallet service adds the money to cash from the bank, the transaction service sets it to completed. Bet: the transaction service saves the bet, the wallet service holds cash then bonus, the transaction service waits for the result, the wallet service takes it all to the house. Cancelled bet: the transaction service saves the cancel, the wallet service releases each part back. Win: the transaction service links it to its bet, the wallet service adds it, split like the bet, the transaction service sets it to completed. Withdrawal: the transaction service saves the request, the wallet service holds cash only, the transaction service gets approval and pays the bank, the wallet service takes it all to the bank. Reversed deposit: the transaction service links it to its deposit, the wallet service takes it all from cash or refuses, the transaction service sets it to completed or failed. Correction, by staff: the transaction service saves the reason, then asks a second person above a limit, the wallet service adds to cash or takes from it. Bonus, later: Promo grants the bonus, the wallet service creates the bonus wallet if it is missing, then adds the bonus and its end date.',
-    p => {
-      const x = i => 252 + 260 * i;
-      const path = (y, action, ...steps) => {
-        p.action(2, y, 200, 64, ...action);
-        p.arrow([202, y + 32], [x(0) - 2, y + 32]);
-        steps.forEach(([color, ...words], i) => {
-          p.step(x(i), y, 220, 64, color, ...words);
-          if (i) p.arrow([x(i) - 40, y + 32], [x(i) - 2, y + 32]);
-        });
-      };
-      path(2, ['Deposit'], ['orange', '1. Save request'], ['green', '2. Add to cash,', 'from the bank'], ['orange', '3. Set to completed']);
-      path(90, ['Bet'], ['orange', '1. Save bet'], ['green', '2. Hold cash,', 'then bonus'], ['orange', '3. Wait for', 'the result'], ['green', '4. Take it all,', 'to the house']);
-      path(178, ['Cancelled bet'], ['orange', '1. Save the cancel'], ['green', '2. Release each', 'part back']);
-      path(266, ['Win'], ['orange', '1. Link it to', 'its bet'], ['green', '2. Add it, split', 'like the bet'], ['orange', '3. Set to completed']);
-      path(354, ['Withdrawal'], ['orange', '1. Save request'], ['green', '2. Hold cash only'], ['orange', '3. Get approval,', 'pay the bank'], ['green', '4. Take it all,', 'to the bank']);
-      path(442, ['Reversed', 'deposit'], ['orange', '1. Link it to', 'its deposit'], ['green', '2. Take it all from', 'cash, or refuse'], ['orange', '3. Set to completed', 'or failed']);
-      path(530, ['Correction', '(by staff)'], ['orange', '1. Save the reason'], ['orange', '2. Ask a second', 'person, above limit'], ['green', '3. Add to cash', 'or take from it']);
-      path(618, ['Bonus', '(later)'], ['gray', '1. Grant bonus'], ['green', '2. Create wallet,', 'if missing'], ['green', '3. Add the bonus', 'and its end date']);
-      [['orange', 'Transaction service'], ['green', 'Wallet service'], ['gray', 'Promo']]
-        .forEach(([color, name], i) => p.step(2 + 220 * i, 714, 200, 40, color, name));
+  function actionPaths(p, legendY, paths) {
+    const x = i => 252 + 260 * i;
+    paths.forEach(([action, ...steps], row) => {
+      const y = 2 + 88 * row;
+      p.action(2, y, 200, 64, ...action);
+      p.arrow([202, y + 32], [x(0) - 2, y + 32]);
+      steps.forEach(([color, ...words], i) => {
+        p.step(x(i), y, 220, 64, color, ...words);
+        if (i) p.arrow([x(i) - 40, y + 32], [x(i) - 2, y + 32]);
+      });
     });
+    [['orange', 'Transaction service'], ['green', 'Wallet service'], ['gray', 'Promo']]
+      .forEach(([color, name], i) => p.step(2 + 220 * i, legendY, 200, 40, color, name));
+  }
+
+  picture('wallet-path', 1300, 756,
+    'Eight wallet paths. Deposit: the transaction service saves the request, the wallet service adds the money to cash from the bank, the transaction service sets it to completed. Bet: the transaction service saves the bet, the wallet service holds cash then promo money, the transaction service waits for the result, the wallet service takes it all to the house. Cancelled bet: the transaction service saves the cancel, the wallet service releases each part back. Win: the transaction service links it to its bet, the wallet service adds it, split like the bet, the transaction service sets it to completed. Withdrawal: the transaction service saves the request, the wallet service holds cash only, the transaction service gets approval and pays the bank, the wallet service takes it all to the bank. Reversed deposit: the transaction service links it to its deposit, the wallet service takes it all from cash or refuses, the transaction service sets it to completed or failed. Correction, by staff: the transaction service saves the reason, then asks a second person above a limit, the wallet service adds to cash or takes from it. Promo, later: Promo gives a promo, the transaction service saves it, the wallet service creates the promo wallet if it is missing, then adds the promo and its end date.',
+    p => actionPaths(p, 714, [
+      [['Deposit'], ['orange', '1. Save request'], ['green', '2. Add to cash,', 'from the bank'], ['orange', '3. Set to completed']],
+      [['Bet'], ['orange', '1. Save bet'], ['green', '2. Hold cash,', 'then promo'], ['orange', '3. Wait for', 'the result'], ['green', '4. Take it all,', 'to the house']],
+      [['Cancelled bet'], ['orange', '1. Save the cancel'], ['green', '2. Release each', 'part back']],
+      [['Win'], ['orange', '1. Link it to', 'its bet'], ['green', '2. Add it, split', 'like the bet'], ['orange', '3. Set to completed']],
+      [['Withdrawal'], ['orange', '1. Save request'], ['green', '2. Hold cash only'], ['orange', '3. Get approval,', 'pay the bank'], ['green', '4. Take it all,', 'to the bank']],
+      [['Reversed', 'deposit'], ['orange', '1. Link it to', 'its deposit'], ['green', '2. Take it all from', 'cash, or refuse'], ['orange', '3. Set to completed', 'or failed']],
+      [['Correction', '(by staff)'], ['orange', '1. Save the reason'], ['orange', '2. Ask a second', 'person, above limit'], ['green', '3. Add to cash', 'or take from it']],
+      [['Promo', '(later)'], ['gray', '1. Give a promo'], ['orange', '2. Save it'], ['green', '3. Create wallet,', 'if missing'], ['green', '4. Add the promo', 'and its end date']],
+    ]));
+
+  picture('promo-path', 1300, 404,
+    'Four promo paths. Something happens, such as a birthday: Promo finds the rules that match and checks their limits, the transaction service starts a transaction, the wallet service adds the money to the promo wallet. A user places a bet: the transaction service saves it, the wallet service takes cash, then promo money, and Promo counts the bet. The user has bet it often enough: Promo checks how much can become cash, the transaction service starts a transaction, the wallet service moves the money to cash. A promo runs out or is cancelled: Promo ends it, the transaction service starts a transaction, the wallet service returns the rest to the tenant.',
+    p => actionPaths(p, 362, [
+      [['Something', 'happens'], ['gray', '1. Find the rules', 'that match'], ['gray', '2. Check the limits'], ['orange', '3. Start a', 'transaction'], ['green', '4. Add to the', 'promo wallet']],
+      [['User places', 'a bet'], ['orange', '1. Save bet'], ['green', '2. Take cash,', 'then promo money'], ['gray', '3. Count the bet']],
+      [['Bet often', 'enough'], ['gray', '1. Check how much', 'can become cash'], ['orange', '2. Start a', 'transaction'], ['green', '3. Move it', 'to cash']],
+      [['Runs out or', 'is cancelled'], ['gray', '1. End the promo'], ['orange', '2. Start a', 'transaction'], ['green', '3. Return the rest', 'to the tenant']],
+    ]));
 
   picture('money-routes', 1000, 560,
-    'Every way money can move between a user\'s two wallets and the tenant\'s side. From the start, cash goes to and from the bank, the house and corrections. Later, with bonuses, bonus money goes to and from the house, corrections and the bonus budget, the budget can pay a reward in cash, and a bonus becomes cash when its target is met. Bonus money never reaches the bank.',
+    'Every way money can move between a user\'s two wallets and the tenant\'s side. From the start, cash goes to and from the bank, the house and corrections. Later, with promos, promo money goes to and from the house, corrections and the promo budget, and a promo becomes cash once the user has bet it often enough. Promo money never reaches the bank.',
     p => {
       const cx = i => 116 + 192 * i;
       p.box(20, 2, 960, 84, 'green', 'Cash wallet', 'real money, can be withdrawn');
-      p.box(222, 402, 758, 84, 'green', 'Bonus wallet', 'can be played, not withdrawn');
-      ['Bank', 'House', 'Corrections', 'Bonus budget'].forEach((name, i) => p.box(cx(i) - 86, 206, 172, 76, 'gray', name));
+      p.box(222, 402, 758, 84, 'green', 'Promo wallet', 'can be spent, not withdrawn');
+      ['Bank', 'House', 'Corrections', 'Promo budget'].forEach((name, i) => p.box(cx(i) - 86, 206, 172, 76, 'gray', name));
       const label = (x, y, anchor, ...rows) => rows.forEach((s, i) => p.text(x, y - 11 * (rows.length - 1) + 22 * i + 5, s, 16, anchor));
       const down = (i, top, line, ...rows) => { p[line]([cx(i) - 12, top], [cx(i) - 12, top + 116]); label(cx(i) - 24, top + 58, 'end', ...rows); };
       const up = (i, top, line, ...rows) => { p[line]([cx(i) + 12, top + 118], [cx(i) + 12, top + 2]); label(cx(i) + 24, top + 58, 'start', ...rows); };
@@ -311,20 +324,19 @@ function drawDesign() {
       up(1, 86, 'arrow', 'win,', 'prize');
       down(2, 88, 'arrow', 'staff', 'take');
       up(2, 86, 'arrow', 'staff', 'add');
-      up(3, 86, 'later', 'reward', 'in cash');
       down(1, 284, 'later', 'win');
-      up(1, 282, 'later', 'free bet');
+      up(1, 282, 'later', 'bet,', 'purchase');
       down(2, 284, 'later', 'staff', 'add');
       up(2, 282, 'later', 'staff', 'take');
-      down(3, 284, 'later', 'bonus', 'given');
-      up(3, 282, 'later', 'bonus', 'ended');
+      down(3, 284, 'later', 'promo', 'given');
+      up(3, 282, 'later', 'promo', 'ended');
       p.later([cx(4), 402], [cx(4), 88]);
-      label(cx(4) + 12, 244, 'start', 'target', 'met');
-      label(cx(0), 444, 'middle', 'Bonus money never', 'reaches the bank');
+      label(cx(4) + 12, 244, 'start', 'bet often', 'enough');
+      label(cx(0), 444, 'middle', 'Promo money never', 'reaches the bank');
       p.arrow([222, 532], [282, 532]);
       p.text(294, 537, 'from the start', 16, 'start');
       p.later([462, 532], [522, 532]);
-      p.text(534, 537, 'later, with bonuses', 16, 'start');
+      p.text(534, 537, 'later, with promos', 16, 'start');
     });
 
   picture('example-workflow', 1000, 414,
@@ -368,7 +380,7 @@ function drawDesign() {
     });
 
   picture('service-calls', 1000, 500,
-    'How the services talk. The user, transaction and wallet services call each other and wait for the answer. The transaction service asks the user service to create a new user, the user service tells it each account state and asks for the payout, the user service opens and closes wallets, and the transaction service has the wallet service hold, take, release or add money. The transaction service sends each transition to the message relay, and the user service sends new users with their affiliate. Referral, Fidelity and Promo read from the relay, and nobody waits for them. To give a bonus, Promo starts a transaction.',
+    'How the services talk. The user, transaction and wallet services call each other and wait for the answer. The transaction service asks the user service to create a new user, the user service tells it each account state and asks for the payout, the user service opens and closes wallets, and the transaction service has the wallet service hold, take, release or add money. The transaction service sends each transition to the message relay, and the user service sends new users with their referrer, sign-ins and birthdays. Referral, Fidelity and Promo read from the relay, and nobody waits for them. To give a promo, Promo starts a transaction.',
     p => {
       p.box(20, 62, 190, 84, 'blue', 'User service');
       p.box(405, 62, 200, 84, 'orange', 'Transaction service');
@@ -386,14 +398,14 @@ function drawDesign() {
       p.later([505, 146], [505, 230]);
       p.text(493, 194, 'each transition', 16, 'end');
       p.later([115, 146], [115, 268], [238, 268]);
-      p.text(127, 194, 'new user,', 16, 'start');
-      p.text(127, 214, 'affiliate', 16, 'start');
+      p.text(127, 194, 'new user, referrer,', 16, 'start');
+      p.text(127, 214, 'sign-in, birthday', 16, 'start');
       ['Referral', 'Fidelity', 'Promo'].forEach((n, i) => {
         p.box(240 + i * 185, 384, 160, 64, 'gray', n);
         p.later([320 + i * 185, 304], [320 + i * 185, 382]);
       });
       p.arrow([770, 416], [830, 416], [830, 190], [570, 190], [570, 148]);
-      ['to give a bonus,', 'Promo starts', 'a transaction'].forEach((row, i) => p.text(842, 290 + i * 21, row, 16, 'start'));
+      ['to give a promo,', 'Promo starts', 'a transaction'].forEach((row, i) => p.text(842, 290 + i * 21, row, 16, 'start'));
       p.arrow([240, 482], [300, 482]);
       p.text(312, 487, 'waits for the answer', 16, 'start');
       p.later([530, 482], [590, 482]);
@@ -401,7 +413,7 @@ function drawDesign() {
     });
 
   picture('message-relay', 1000, 306,
-    'The transaction service sends each transition to the message relay, and the user service sends each new user. The relay keeps one list of news for each tenant. Each piece of news carries a number for its user, such as Ana 1 and Ana 2. Promo, Fidelity and Referral each ask the relay what is new, and remember the last number they handled for each user.',
+    'The transaction service sends each transition to the message relay, and the user service sends each new user, sign-in and birthday. The relay keeps one list of news for each tenant. Each piece of news carries a number for its user, such as Ana 1 and Ana 2. Promo, Fidelity and Referral each ask the relay what is new, and remember the last number they handled for each user.',
     p => {
       p.box(2, 46, 190, 76, 'orange', 'Transaction service');
       p.box(2, 178, 190, 76, 'blue', 'User service');
@@ -409,6 +421,8 @@ function drawDesign() {
       p.text(244, 72, 'transitions');
       p.later([192, 216], [298, 216]);
       p.text(244, 204, 'new users');
+      p.text(244, 238, 'sign-ins,');
+      p.text(244, 258, 'birthdays');
       p.section(300, 34, 400, 232, 'Message relay');
       [['One tenant’s list', [['blue', 'Ana 1'], ['orange', 'Ana 1'], ['orange', 'Marko 8'], ['orange', 'Ana 2']]],
         ['Another tenant’s list', [['orange', 'Iva 3'], ['blue', 'Luka 1'], ['orange', 'Iva 4']]]].forEach(([name, news], r) => {
@@ -424,9 +438,9 @@ function drawDesign() {
     });
 
   picture('office', 1000, 538,
-    'One back office, as three people could see it. Support opens users and transactions. Marketing opens promo, fidelity, affiliates and reports. The owner opens these, workflows and settings. All of them go through one office backend, which answers 401 to someone who is not signed in and 403 to someone whose role does not allow the action. It calls the user, transaction, wallet, Promo, Fidelity and Referral services and the tenant manager, and each of them keeps its own settings and rules.',
+    'One back office, as three people could see it. Support opens users and transactions. Marketing opens promo, fidelity, referral and reports. The owner opens these, workflows and settings. All of them go through one office backend, which answers 401 to someone who is not signed in and 403 to someone whose role does not allow the action. It calls the user, transaction, wallet, Promo, Fidelity and Referral services and the tenant manager, and each of them keeps its own settings and rules.',
     p => {
-      const pages = [['Users', 'blue'], ['Transactions', 'orange'], ['Workflows', 'orange'], ['Settings', 'purple'], ['Promo', 'gray'], ['Fidelity', 'gray'], ['Affiliates', 'gray'], ['Reports', 'gray']];
+      const pages = [['Users', 'blue'], ['Transactions', 'orange'], ['Workflows', 'orange'], ['Settings', 'purple'], ['Promo', 'gray'], ['Fidelity', 'gray'], ['Referral', 'gray'], ['Reports', 'gray']];
       p.title(4, 24, 'One back office, as three people could see it');
       [['Support', pages.slice(0, 2)], ['Marketing', pages.slice(4)], ['Owner', pages]].forEach(([who, menu], w) => {
         const x = 2 + w * 340;
@@ -444,7 +458,7 @@ function drawDesign() {
     });
 
   picture('reports', 1000, 340,
-    'Staff open a report in the back office. The office backend uses the answers it has cached and asks the services for the rest. Each service calculates its own part: the transaction service each type and status, the wallet service what users hold, the user service new users, Promo the cost of each rule, Fidelity the points owed, and Referral the numbers for each affiliate. The office backend keeps finished days for good and today for a minute.',
+    'Staff open a report in the back office. The office backend uses the answers it has cached and asks the services for the rest. Each service calculates its own part: the transaction service each type and status, the wallet service what users hold, the user service new users, Promo the cost of each rule, Fidelity the points owed, and Referral the numbers for each referrer. The office backend keeps finished days for good and today for a minute.',
     p => {
       p.box(2, 142, 150, 76, 'gray', 'Reports page');
       p.arrow([152, 180], [284, 180]);
@@ -457,7 +471,7 @@ function drawDesign() {
       p.arrow([462, 180], [652, 180]);
       p.text(556, 168, 'asks for what’s missing');
       p.section(654, 34, 344, 292, 'Each service calculates its part');
-      [['Transaction', 'orange', 'each type and status'], ['Wallet', 'green', 'what users hold'], ['User', 'blue', 'new users'], ['Promo', 'gray', 'cost of each rule'], ['Fidelity', 'gray', 'points owed'], ['Referral', 'gray', 'each affiliate’s users']].forEach(([n, c, what], i) => {
+      [['Transaction', 'orange', 'each type and status'], ['Wallet', 'green', 'what users hold'], ['User', 'blue', 'new users'], ['Promo', 'gray', 'cost of each rule'], ['Fidelity', 'gray', 'points owed'], ['Referral', 'gray', 'each referrer’s users']].forEach(([n, c, what], i) => {
         p.step(668, 47 + 46 * i, 126, 38, c, n);
         p.text(810, 72 + 46 * i, what, 16, 'start');
       });

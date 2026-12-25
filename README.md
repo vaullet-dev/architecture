@@ -32,6 +32,7 @@ We design Vaullet one path at a time, and each path has its own page.
 | [User](paths/user/README.md) | From registration to a closed account | Agreed |
 | [Transaction](paths/transaction/README.md) | How a tenant defines its transactions, and what follows them | State machine agreed, API later |
 | [Wallet](paths/wallet/README.md) | What a wallet is and how money moves through it | Agreed |
+| [Promo](paths/promo/README.md) | How a user gets promo money, and what happens to it | Agreed |
 | [Message relay](paths/relay/README.md) | How Promo, Fidelity and Referral hear what happened | Agreed |
 | [Back office](paths/back-office/README.md) | What a tenant's staff see and set, and how reports work | Agreed, roles open |
 

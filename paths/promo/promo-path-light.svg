@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 404" width="1300" height="404" role="img" aria-label="Four promo paths. Something happens, such as a birthday: Promo finds the rules that match and checks their limits, the transaction service starts a transaction, the wallet service adds the money to the promo wallet. A user places a bet: the transaction service saves it, the wallet service takes cash, then promo money, and Promo counts the bet. The user has bet it often enough: Promo checks how much can become cash, the transaction service starts a transaction, the wallet service moves the money to cash. A promo runs out or is cancelled: Promo ends it, the transaction service starts a transaction, the wallet service returns the rest to the tenant." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#1f2328" stroke-width="1.8"/></marker></defs>
+<rect x="2" y="2" width="200" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="102" y="29" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Something</text>
+<text x="102" y="51" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">happens</text>
+<path d="M202 34L250 34" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="252" y="2" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="362" y="29" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Find the rules</text>
+<text x="362" y="51" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">that match</text>
+<rect x="512" y="2" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="622" y="40" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Check the limits</text>
+<path d="M472 34L510 34" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="772" y="2" width="220" height="64" rx="8" fill="#f28c5c"/>
+<text x="882" y="29" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">3. Start a</text>
+<text x="882" y="51" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">transaction</text>
+<path d="M732 34L770 34" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="1032" y="2" width="220" height="64" rx="8" fill="#57c957"/>
+<text x="1142" y="29" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">4. Add to the</text>
+<text x="1142" y="51" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">promo wallet</text>
+<path d="M992 34L1030 34" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2" y="90" width="200" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="102" y="117" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">User places</text>
+<text x="102" y="139" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">a bet</text>
+<path d="M202 122L250 122" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="252" y="90" width="220" height="64" rx="8" fill="#f28c5c"/>
+<text x="362" y="128" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Save bet</text>
+<rect x="512" y="90" width="220" height="64" rx="8" fill="#57c957"/>
+<text x="622" y="117" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Take cash,</text>
+<text x="622" y="139" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">then promo money</text>
+<path d="M472 122L510 122" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="772" y="90" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="882" y="128" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">3. Count the bet</text>
+<path d="M732 122L770 122" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2" y="178" width="200" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="102" y="205" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Bet often</text>
+<text x="102" y="227" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">enough</text>
+<path d="M202 210L250 210" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="252" y="178" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="362" y="205" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Check how much</text>
+<text x="362" y="227" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">can become cash</text>
+<rect x="512" y="178" width="220" height="64" rx="8" fill="#f28c5c"/>
+<text x="622" y="205" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Start a</text>
+<text x="622" y="227" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">transaction</text>
+<path d="M472 210L510 210" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="772" y="178" width="220" height="64" rx="8" fill="#57c957"/>
+<text x="882" y="205" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">3. Move it</text>
+<text x="882" y="227" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">to cash</text>
+<path d="M732 210L770 210" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2" y="266" width="200" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="102" y="293" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Runs out or</text>
+<text x="102" y="315" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">is cancelled</text>
+<path d="M202 298L250 298" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="252" y="266" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="362" y="304" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. End the promo</text>
+<rect x="512" y="266" width="220" height="64" rx="8" fill="#f28c5c"/>
+<text x="622" y="293" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Start a</text>
+<text x="622" y="315" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">transaction</text>
+<path d="M472 298L510 298" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="772" y="266" width="220" height="64" rx="8" fill="#57c957"/>
+<text x="882" y="293" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">3. Return the rest</text>
+<text x="882" y="315" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">to the tenant</text>
+<path d="M732 298L770 298" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2" y="362" width="200" height="40" rx="8" fill="#f28c5c"/>
+<text x="102" y="388" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Transaction service</text>
+<rect x="222" y="362" width="200" height="40" rx="8" fill="#57c957"/>
+<text x="322" y="388" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Wallet service</text>
+<rect x="442" y="362" width="200" height="40" rx="8" fill="#c4c4c4"/>
+<text x="542" y="388" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Promo</text>
+</svg>

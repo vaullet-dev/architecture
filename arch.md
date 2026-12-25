@@ -37,7 +37,7 @@ We decided these on 21 December 2026:
   [setups](business-rules.md#tenants).
 - **Configuration:** each tenant keeps its own configuration and transaction workflow. We store each change as a
   version, and a transaction finishes under the version it started with.
-- **Money:** a user can hold several currencies, and cash pays before bonus money.
+- **Money:** a user can hold several currencies, and cash pays before promo money.
 
 We decided these on 22 December 2026, for [step 1](step-1-plan.md):
 
@@ -53,7 +53,7 @@ We decided these on 22 December 2026, for [step 1](step-1-plan.md):
 
 We decided these on 23 December 2026, for the [wallet](paths/wallet/README.md):
 
-- **A wallet** is one row for a user, a currency and a type, cash or bonus.
+- **A wallet** is one row for a user, a currency and a type, cash or promo.
 - **A hold** is taken in full or released in full.
 - **A win** is split the way its bet was paid.
 - **A reversed deposit** is refused if the user has spent the money.
@@ -74,9 +74,15 @@ And on the same day, for the parts around them:
 - **Message relay:** a service of ours carries the news. Kafka replaces it later.
 - **Promo, Fidelity and Referral** are three services. None of them touches a wallet or calls another one.
 - **Settings:** a tenant sets everything itself, and each service keeps its own settings.
-- **Promo rules:** a tenant builds them from [four parts](business-rules.md#promo): when, if, then and limits.
 - **[Back office](paths/back-office/README.md):** one app with a page for each area, and one backend.
 - **Reports:** each service calculates its part, and the office backend caches the answers.
+
+We decided these on 25 December 2026, for [promo](paths/promo/README.md):
+
+- **A promo** is promo money in the user's promo wallet.
+- **Promo rules:** a tenant builds them in a wizard, from four parts: when, if, then and limits. We hard-code none.
+- **Each active rule** that matches gives its own promo.
+- **Referral:** a referrer brings a referred user with a link, and both are normal users.
 
 ## Features per service
 
@@ -91,17 +97,7 @@ has the same colour in each picture.
 The first version serves betting platforms, and deposits use test money. The
 [transaction path](paths/transaction/README.md) shows a withdrawal from start to end.
 
-These actions have no steps yet: ask for a refund, use a bonus, subscribe.
-
-## What a wallet is
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/design/wallet-dark.svg">
-  <img alt="A user with three wallets: euro cash, dinar cash and a euro bonus wallet made of two bonuses" src="docs/design/wallet-light.svg">
-</picture>
-
-Held money stays in the wallet, and the user can't spend it. The [wallet path](paths/wallet/README.md) shows how money
-moves and which rules protect it.
+These actions have no steps yet: ask for a refund, use promo money, subscribe.
 
 ## Planned after the first version
 

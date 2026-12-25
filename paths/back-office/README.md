@@ -26,10 +26,10 @@ All pages share one backend, because few people use a back office at the same ti
 |---|---|---|
 | Transactions | See all of the tenant's transactions, approve, reverse and correct | Transaction service |
 | Workflows | Build types, statuses and transitions | Transaction service |
-| Users | See an account with its wallets, bonuses and points, block it or reopen it | User service, and the others for their part |
-| Promo | Build [promo rules](../../business-rules.md#promo), see the running bonuses and what each rule has cost | Promo |
+| Users | See an account with its wallets, promos and points, block it or reopen it | User service, and the others for their part |
+| Promo | Build [promo rules](../promo/README.md#the-wizard) in a wizard, see the running promos and what each rule has cost | Promo |
 | Fidelity | Set the rate and when points expire, see the points that users still have | Fidelity |
-| Affiliates | Set the commission, see each affiliate's users and what they earned | Referral |
+| Referral | Set the commission, see each referrer's users and what they earned | Referral |
 | Reports | Pick what to count and how to split it | All of them |
 | Settings | Set the currencies, the time zone and how long we keep records | Tenant manager |
 
@@ -42,7 +42,7 @@ A tenant does all of this without us. Our own staff create tenants in a [separat
   <img alt="The reports page asks the office backend. It uses its cached answers and asks the six services for what's missing" src="reports-light.svg">
 </picture>
 
-A report counts the types and statuses that the tenant picks, and splits them by day, promo rule or affiliate. Each
+A report counts the types and statuses that the tenant picks, and splits them by day, promo rule or referrer. Each
 service calculates its part. The office backend puts the parts together and caches them.
 
 - **A day starts in the tenant's time zone.** If the tenant changes it, we calculate the days again.
@@ -60,7 +60,7 @@ service calculates its part. The office backend puts the parts together and cach
 
 ## Later
 
-A small app for affiliates, where each one sees only its own users and commission.
+A page in the user app, where each referrer sees the users they brought and their commission.
 
 ## Open questions
 
