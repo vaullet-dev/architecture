@@ -26,7 +26,7 @@ Our staff pick a tenant's setup when they create it. The tenant sets the rest it
 - its time zone, which decides when a day starts in reports and promo rules;
 - the amount above which a second person must approve a correction;
 - how long we keep a closed account's records, 5 years if it sets nothing;
-- its promo rules, fidelity rate and referral definitions;
+- its promo rules, fidelity rate and referral definition;
 - its game providers, and later its payment providers;
 - its transaction types, statuses, transitions and time limits, as the
   [transaction path](paths/transaction/README.md) describes;
@@ -79,7 +79,8 @@ up with it. Both are normal users with their own wallets. The tenant's system ca
 transaction that creates the user. Who referred whom never changes.
 
 The referrer is paid in promo money, not in cash: once when the referred user joins, a percentage of that user's
-transactions, or both. The tenant sets this up, and the [referral path](paths/referral/README.md) shows how it works.
+transactions, or both. The tenant sets this up in a wizard, and the [referral path](paths/referral/README.md) shows how
+it works.
 
 ## Reports
 

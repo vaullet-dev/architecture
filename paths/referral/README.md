@@ -1,7 +1,7 @@
 # Referral path
 
-How a user earns promo money by bringing other users. We agreed this on 25 December 2026, except for the
-[proposals](#proposals), and we haven't built any of it yet.
+How a user earns promo money by bringing other users. We agreed this on 25 December 2026, and we
+haven't built any of it yet.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="referral-path-dark.svg">
@@ -18,17 +18,32 @@ tenant, with their own wallets.
 - **A user has one referrer,** and that never changes.
 - **Only one level counts.** If Ana brings Marko and Marko brings Iva, Ana earns nothing for Iva.
 
+## The referral wizard
+
+The tenant builds one referral definition in a wizard in the [back office](../back-office/README.md). Only one is active
+at a time.
+
+| What the tenant sets | Example |
+|---|---|
+| The condition a user has to meet before they can invite others | A completed deposit |
+| How many days a link counts after someone opens it. A new definition starts with 30 | 30 days |
+| Which of its own transaction types count, and the percentage for each | 2% of bets |
+| The period | A month |
+| How long the referrer earns from each referred user. A new definition starts with 12 months | 12 months |
+| The end date, bets and limit on cash, as in a [promo rule](../promo/README.md#the-wizard) | It ends after 30 days, and the user must bet it 5 times |
+
 ## The referral link
 
-The tenant has two settings for all its links:
+- **We tell a user when they meet the condition,** and what they can earn. They can then send their link to friends.
+  Users who met it before the tenant built the definition hear about it too.
+- **The first link counts.** If Marko opens Ana's link and then Iva's, he is Ana's referred user, unless Ana's link has
+  run out.
+- **The browser remembers the link,** so Marko has to sign up in the same one.
+- **Each link carries a key that Referral signs.** The user service checks it by itself, so signing up works while
+  Referral is down.
 
-- **When a user gets a link.** The user has to meet a condition first.
-- **How many days a link counts** after someone opens it. We start with 30. The browser remembers the link, so the
-  person has to sign up in the same one.
-
-Referral signs each link, and the user service checks the signature by itself. So signing up works while Referral is
-down. A tenant's system can also name the referrer in the [transaction that creates the
-user](../user/README.md#a-user-who-arrives-with-a-transaction), without a link.
+A tenant's system can also name the referrer without a link, in the [transaction that creates the
+user](../user/README.md#a-user-who-arrives-with-a-transaction).
 
 ## What a referrer earns
 
@@ -36,18 +51,11 @@ A referrer is paid in promo money, not in cash:
 
 - **Once,** when the referred user joins, if the tenant has a [promo rule](../promo/README.md#what-can-start-a-rule) for
   it.
-- **A percentage of the referred user's transactions,** if the tenant has a referral definition.
+- **A percentage of the referred user's transactions,** from the referral definition. If Marko bets €1,000 in a month,
+  2% gives Ana €20.
 
-The tenant builds a referral definition in the [back office](../back-office/README.md):
-
-| What the tenant sets | Example |
-|---|---|
-| Which of its own transaction types count, and the percentage | 2% of bets |
-| The period | A month |
-| How long the referrer earns from each referred user. A new definition starts with 12 months | 12 months |
-| The end date, bets and limit on cash, as in a [promo rule](../promo/README.md#the-wizard) | It ends after 30 days, and the user must bet it 5 times |
-
-If Marko bets €1,000 in a month, Ana gets €20.
+Only cash counts toward the percentage. If Marko pays a €10 bet with €6 cash and €4 promo money, Ana earns from the €6.
+The promos that Marko gets don't count.
 
 ## How we pay it
 
@@ -59,23 +67,14 @@ If Marko bets €1,000 in a month, Ana gets €20.
 
 These rules hold:
 
-- **We pay once for each referrer, definition and period.** A retry pays nothing twice.
-- **A definition keeps all its versions.** Referral uses the one that was valid when the transaction started.
+- **We pay once for each referrer and period.** A retry pays nothing twice.
+- **The definition keeps all its versions.** Referral uses the one that was valid when the transaction started.
 - **Referral never touches a wallet or calls Promo.** Its transaction carries the end date and the betting settings, and
   Promo reads them there.
 
-## Proposals
-
-We still have to agree on these:
-
-- **The condition for a link** is a transaction of a type and status that the tenant picks, such as a completed deposit.
-- **The last link counts,** if someone opened links from two users.
-- **A tenant can have several definitions,** and each one pays separately.
-- **Promo money doesn't count.** We leave out the promos that the referred user gets, and the part of a bet that promo
-  money paid.
-
 ## Open questions
 
+- **How we tell the user** that they can invite others.
 - **Misuse, in the risk module.** Marko can deposit and withdraw the same €100 many times, and Ana earns a percentage of
   each deposit. One person can also be both of them.
 - **A percentage that costs too much, also in the risk module.** In a game that pays back 96%, the tenant keeps 4% of

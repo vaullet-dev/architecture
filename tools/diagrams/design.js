@@ -310,9 +310,9 @@ function drawDesign() {
     ]));
 
   picture('referral-path', 1300, 404,
-    'Four referral paths. A user meets the tenant\'s condition: Referral makes a referral link. A referred user signs up with the link: the user service saves who referred them, and Referral starts counting. The referred user makes a transaction: the transaction service closes it as done, and Referral adds it to the period. The period ends: Referral works out the percentage, the transaction service starts a transaction, and the wallet service adds the money to the referrer\'s promo wallet.',
+    'Four referral paths. A user meets the tenant\'s condition: Referral makes a referral link and tells the user. A referred user signs up with the link: the user service saves who referred them, and Referral starts counting. The referred user makes a transaction: the transaction service closes it as done, and Referral adds it to the period. The period ends: Referral works out the percentage, the transaction service starts a transaction, and the wallet service adds the money to the referrer\'s promo wallet.',
     p => actionPaths(p, 362, [['blue', 'User service'], ['orange', 'Transaction service'], ['green', 'Wallet service'], ['gray', 'Referral']], [
-      [['User meets', 'the condition'], ['gray', '1. Make a', 'referral link']],
+      [['User meets', 'the condition'], ['gray', '1. Make a', 'referral link'], ['gray', '2. Tell the user']],
       [['Referred user', 'signs up'], ['blue', '1. Save who', 'referred them'], ['gray', '2. Start counting']],
       [['Referred user’s', 'transaction'], ['orange', '1. Close it', 'as done'], ['gray', '2. Add it', 'to the period']],
       [['The period', 'ends'], ['gray', '1. Work out', 'the percentage'], ['orange', '2. Start a', 'transaction'], ['green', '3. Add it to the', 'promo wallet']],
