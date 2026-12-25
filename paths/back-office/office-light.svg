@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 538" width="1000" height="538" role="img" aria-label="One back office, as three people could see it. Support opens users and transactions. Marketing opens promo, fidelity, affiliates and reports. The owner opens these, workflows and settings. All of them go through one office backend, which answers 401 to someone who is not signed in and 403 to someone whose role does not allow the action. It calls the user, transaction, wallet, Promo, Fidelity and Referral services and the tenant manager, and each of them keeps its own settings and rules." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 538" width="1000" height="538" role="img" aria-label="One back office, as three people could see it. Support opens users and transactions. Marketing opens promo, fidelity, referral and reports. The owner opens these, workflows and settings. All of them go through one office backend, which answers 401 to someone who is not signed in and 403 to someone whose role does not allow the action. It calls the user, transaction, wallet, Promo, Fidelity and Referral services and the tenant manager, and each of them keeps its own settings and rules." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
 <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#1f2328" stroke-width="1.8"/></marker></defs>
 <text x="4" y="24" font-size="20" font-weight="400" fill="#59636e" text-anchor="start">One back office, as three people could see it</text>
 <rect x="2" y="40" width="316" height="218" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
@@ -17,7 +17,7 @@
 <rect x="504" y="82" width="142" height="36" rx="8" fill="#c4c4c4"/>
 <text x="575" y="106" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Fidelity</text>
 <rect x="354" y="124" width="142" height="36" rx="8" fill="#c4c4c4"/>
-<text x="425" y="148" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Affiliates</text>
+<text x="425" y="148" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Referral</text>
 <rect x="504" y="124" width="142" height="36" rx="8" fill="#c4c4c4"/>
 <text x="575" y="148" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Reports</text>
 <path d="M500 258L500 306" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
@@ -37,7 +37,7 @@
 <rect x="844" y="166" width="142" height="36" rx="8" fill="#c4c4c4"/>
 <text x="915" y="190" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Fidelity</text>
 <rect x="694" y="208" width="142" height="36" rx="8" fill="#c4c4c4"/>
-<text x="765" y="232" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Affiliates</text>
+<text x="765" y="232" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Referral</text>
 <rect x="844" y="208" width="142" height="36" rx="8" fill="#c4c4c4"/>
 <text x="915" y="232" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Reports</text>
 <path d="M840 258L840 306" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>

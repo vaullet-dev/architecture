@@ -2,8 +2,8 @@
 
 These rules apply to all tenants and their users. This page is a draft, and we haven't built any of it yet.
 
-Vaullet has four parts: **Wallet** for money, **Promo** for bonuses, **Fidelity** for loyalty points and **Referral**
-for affiliates.
+Vaullet has four parts: **Wallet** for money, **Promo** for promo money, **Fidelity** for loyalty points and
+**Referral** for users who bring other users.
 
 ## Tenants
 
@@ -32,7 +32,7 @@ Our staff pick a tenant's setup when they create it. The tenant sets the rest it
   [transaction path](paths/transaction/README.md) describes;
 - which of those types pays out a closing account.
 
-We store each change as a new version. A transaction runs to the end under the version it started with, and its bonus,
+We store each change as a new version. A transaction runs to the end under the version it started with, and its promos,
 points and commission follow the rules of that same moment. So a tenant can change its rules without touching
 transactions in progress.
 
@@ -52,47 +52,38 @@ shows the steps.
 
 ## Money
 
-- A user can hold several currencies, with a cash wallet and a bonus wallet for each. Points get their own type of
+- A user can hold several currencies, with a cash wallet and a promo wallet for each. Points get their own type of
   wallet.
-- Bets and payments use cash first, then bonus money. A tenant can choose cash only or bonus only for a type. A win is
+- Bets and payments use cash first, then promo money. A tenant can choose cash only or promo only for a type. A win is
   split the same way as its bet.
 - If a bank takes back a deposit that the user has spent, we refuse the reversal and staff settle it.
 - The real money stays with the tenant and its payment provider. Vaullet keeps the record.
 
 ## Promo
 
-Each tenant builds its own promo rules, and we hard-code none. A rule has four parts:
+A promo is promo money that the tenant gives a user, for a birthday, a deposit or a new referred user, for example. Each
+tenant builds its own rules in a wizard, and we hard-code none. A user can have several promos at once.
 
-| Part | What it says | Example: a welcome bonus |
-|---|---|---|
-| When | A transaction reaches a status, or a user joins | A deposit is completed |
-| If | What has to be true | It's the user's first, and at least €20 |
-| Then | The bonus, how long it lasts, and how often the user must bet it, if at all | 100% of the amount, up to €100, for 30 days, to bet 10 times |
-| Limits | How often a user can get it, and how much it can give in total | Once, and €5,000 in total |
-
-- **We refuse a rule that reacts to bonuses,** because each bonus would trigger the next one.
-- **Each rule needs a limit in total,** so a typing mistake can't cost more than that.
-- **If a rule looks risky, we warn,** and the tenant decides.
-- **Promo counts each user's transactions from day one.** A rule made later still knows which deposit was the first.
-
-A user can have several bonuses at once. Once the user has bet a bonus often enough, it becomes cash. If the user
-withdraws before that, we cancel it.
+Once the user has bet a promo often enough, it becomes cash. If the user withdraws before that, we cancel it. The
+[promo path](paths/promo/README.md) shows how a rule works and what we still have to agree on.
 
 ## Fidelity
 
-Users earn points on completed transactions, at the tenant's rate. Points expire. Users spend them on bonuses, or as a
+Users earn points on completed transactions, at the tenant's rate. Points expire. Users spend them on promos, or as a
 discount in a shop. Tiers come later.
 
 ## Referral
 
-An affiliate is a partner who brings users to a tenant. The tenant names the affiliate when the user signs up, or in the
-transaction that creates the user, and the link never changes. The affiliate earns a share of the tenant's revenue from
-that user, a fixed amount for the first deposit or purchase, or both, counted each month. Affiliates can also receive
-promo and fidelity awards.
+A user can bring other users to the same tenant. The **referrer** sends a referral link, and the **referred user** signs
+up with it. Both are normal users with their own wallets. The tenant's system can also name the referrer, in the
+transaction that creates the user. Who referred whom never changes.
+
+The referrer earns a share of the tenant's revenue from that user, a fixed amount for the first deposit or purchase, or
+both, counted each month. The tenant's promo rules can also give a promo to the referrer, the referred user or both.
 
 ## Reports
 
-Each tenant sees all its transactions, its balances, the bonuses and points it still owes, and its affiliate
+Each tenant sees all its transactions, its balances, the promos and points it still owes, and its referral
 commissions. The [back office](paths/back-office/README.md#reports) shows how reports work.
 
 ## Open questions

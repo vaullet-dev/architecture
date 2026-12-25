@@ -5,7 +5,7 @@ yet.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="message-relay-dark.svg">
-  <img alt="The transaction service sends transitions and the user service sends new users to the message relay, which keeps one list for each tenant. Promo, Fidelity and Referral ask it what's new" src="message-relay-light.svg">
+  <img alt="The transaction service sends transitions and the user service sends new users, sign-ins and birthdays to the message relay, which keeps one list for each tenant. Promo, Fidelity and Referral ask it what's new" src="message-relay-light.svg">
 </picture>
 
 The relay is a small service of ours with its own database. It does a part of what Kafka does, and Kafka replaces it
@@ -14,7 +14,7 @@ later. The names in the picture stand in for user IDs.
 ## How news travels
 
 1. The transaction service saves a transition and the news about it in the same database transaction. The user service
-   does the same for a new user and their affiliate.
+   does the same for a new user and their referrer, a sign-in and a birthday.
 2. It sends the news to the relay, and tries again until the relay answers. A bet doesn't wait for this.
 3. The relay adds the news to the tenant's list.
 4. Promo, Fidelity and Referral each ask what's new, and work at their own speed.
@@ -34,8 +34,9 @@ later. The names in the picture stand in for user IDs.
 
 ## What the three services do
 
-- **Promo** grants bonuses and counts wagering, **Fidelity** adds points, and **Referral** counts commission.
-- **They never touch a wallet.** To give a bonus, Promo starts a transaction with a type that the tenant picked, and
+- **[Promo](../promo/README.md)** gives promos and counts bets, **Fidelity** adds points, and **Referral** counts
+  commission.
+- **They never touch a wallet.** To give a promo, Promo starts a transaction with a type that the tenant picked, and
   waits for the answer.
 - **They never call each other.**
 - **They use the rule that was valid when the transaction started.** Each one keeps the tenant's rules for its part, in

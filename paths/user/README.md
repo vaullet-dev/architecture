@@ -1,6 +1,6 @@
 # User path
 
-From registration to a closed account. We agreed this path on 22 December 2026 and updated it on 24 December. We haven't
+From registration to a closed account. We agreed this path on 22 December 2026 and updated it on 25 December. We haven't
 built any of it yet.
 
 <picture>
@@ -22,6 +22,7 @@ wallets.
 - **Register and sign in end in the same request.** If a user leaves before the wallet opens, the next sign-in opens it.
 - **The first wallet holds cash in the tenant's default currency.** The [wallet
   path](../wallet/README.md#what-a-wallet-is) shows when the others open.
+- **A referral link names the referrer.** The user service saves it with the new user, and it never changes.
 - **The user ID comes from the token.** Nobody can open or read a wallet for someone else. Only the tenant's own system
   can, for that tenant's users.
 - **Each step is safe to repeat.** The database allows one cash wallet for each user and currency, so nobody gets two.
@@ -42,7 +43,7 @@ rules hold:
   so that a later sign-in finds this account.
 - **We refuse a blocked or closed user,** who gets no second account.
 - **A deposit still needs the personal details.** Without them we refuse it, and the user stays.
-- **The transaction can name the user's affiliate,** because this user never signs up with us.
+- **The transaction can name the referrer,** because this user never signs up with us.
 
 ## Personal details
 
@@ -85,7 +86,7 @@ These rules hold while it runs:
 ## After closing
 
 - **Staff can reopen the account.** The user gets the same ID, history and verified name back. The email stays taken, so
-  nobody opens a second account with it to collect another welcome bonus.
+  nobody opens a second account with it to collect another welcome promo.
 - **We keep the records for 5 years,** unless the tenant sets another limit. The legal minimum differs by country, so
   each tenant must check it with a lawyer.
 - **Then we delete the login and the personal details.** The wallet service keeps its entries, which hold only an ID.

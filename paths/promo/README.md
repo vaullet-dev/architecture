@@ -1,0 +1,90 @@
+# Promo path
+
+How a user gets promo money, and what happens to it. We agreed this on 25 December 2026, except for the
+[proposals](#proposals), and we haven't built any of it yet.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="promo-path-dark.svg">
+  <img alt="The promo paths, one per row: something happens, a user places a bet, a promo is bet often enough, and a promo runs out or is cancelled, with the numbered steps that Promo and the transaction and wallet services do" src="promo-path-light.svg">
+</picture>
+
+Read each row from left to right. The colour shows which service does the step.
+
+## What a promo is
+
+A promo is promo money in the user's promo wallet, and the user spends it in the platform. Nobody has to accept it
+first.
+
+- **Each promo has its own amount and end date.** A user can have several at once, and a payment uses [the one that ends
+  first](../wallet/README.md#promo-money).
+- **Every active rule that matches gives its own promo.** With two birthday rules, a user gets two promos.
+- **What's left goes back to the tenant** when a promo runs out or is cancelled.
+
+## The wizard
+
+We hard-code no promo. Each tenant builds its own rules in a wizard in the [back office](../back-office/README.md). A
+rule has four parts:
+
+| Part | What the tenant picks | Example |
+|---|---|---|
+| When | [What starts the rule](#what-can-start-a-rule) | The user has a birthday |
+| If | What has to be true | They made a deposit this year |
+| Then | The amount, who gets it and for how long. If the user must bet it before it becomes cash, how often, and which bets count | €10 for the user, for 7 days, to bet 5 times |
+| Limits | How often a user can get it, and how much the rule can give in total | Once a year, and €2,000 in total |
+
+The tenant has two choices for which bets count:
+
+- **Only promo money,** which a new rule starts with. Each promo counts the part of the bet that it paid.
+- **The whole bet.** It counts toward one promo, the one that ends first. A user who bets only cash can then get the
+  promo as cash too, so we warn the tenant if the user has to bet it only a few times.
+
+## What can start a rule
+
+| What happens | The tenant picks | Who tells Promo |
+|---|---|---|
+| A transaction reaches a status | One of its own types, and the status | Transaction service |
+| A user joins | | User service |
+| A referred user joins, or their transaction reaches a status | For a transaction, the type and the status | User service, transaction service |
+| A user signs in | A date, or certain days | User service |
+| A user has a birthday | | User service |
+| A day comes | A date, or a day of each week or month | Promo's own clock, in the tenant's time zone |
+
+The news travels through the [message relay](../relay/README.md). The user service only says that it's a user's
+birthday, so Promo stores no birth dates. A user who hasn't entered one gets no birthday promo.
+
+## Rules
+
+- **Promo never touches a wallet.** It starts a transaction with a type that the tenant picked.
+- **We refuse a rule that reacts to promos,** because each promo would trigger the next one.
+- **Each rule needs a limit in total,** so a typing mistake can't cost more than that.
+- **If a rule looks risky, we warn,** and the tenant decides. One example is a promo for each referred user who joins,
+  because one person can open several accounts.
+- **Promo counts each user's transactions from day one.** A rule made later still knows which deposit was the first.
+- **A rule keeps all its versions.** Promo uses the one that was valid when the transaction started, or on the day of
+  the birthday or sign-in.
+
+## Money routes
+
+The [picture on the transaction page](../transaction/README.md#money-routes) shows these too. Only Promo starts them:
+
+| Route | When |
+|---|---|
+| promo budget → promo wallet | Promo gives a promo |
+| promo wallet → cash | The user has bet the promo often enough |
+| promo wallet → promo budget | The promo runs out or is cancelled |
+
+## Proposals
+
+We still have to agree on these:
+
+- **What cancels a promo.** The tenant picks it, from its own types and statuses. A new rule starts with a withdrawal,
+  and a reversal of the deposit that earned the promo.
+- **How much becomes cash.** The tenant picks everything, or up to a number of times the promo. A new rule starts with 3
+  times. The limit in total counts only the promos given, and a user can win much more than that with them.
+- **More ways to start a rule.** Two in the table are ours: "a day comes", and a referred user's transaction.
+- **Still signed in.** A user who stayed signed in overnight counts as signing in once they open the app that day.
+- **Two promos that end together.** A payment uses the older rule's promo first.
+- **A reward in cash.** The money routes picture has one, but no promo uses it. Referral could pay commission that way.
+- **Starting late.** The relay page says how Promo [learns the past](../relay/README.md#open-questions).
+
+[All paths](../../README.md#the-paths)

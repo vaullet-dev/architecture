@@ -35,7 +35,7 @@ holds or takes money, it also names the status for "not enough money".
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="money-routes-dark.svg">
-  <img alt="Money routes between the cash wallet, the bonus wallet and the tenant's bank, house, corrections and bonus budget. Bonus money never reaches the bank" src="money-routes-light.svg">
+  <img alt="Money routes between the cash wallet, the promo wallet and the tenant's bank, house, corrections and promo budget. Promo money never reaches the bank" src="money-routes-light.svg">
 </picture>
 
 Each type picks one route from our list, and the route's rules always apply.
@@ -43,14 +43,15 @@ Each type picks one route from our list, and the route's rules always apply.
 | Route | Example | Rule |
 |---|---|---|
 | bank → cash | Deposit | We need the user's personal details before the first one |
-| cash → bank | Withdrawal, reversed deposit | Never bonus money |
-| wallet → house | Bet, purchase | Cash first, then bonus. The tenant can choose cash only or bonus only |
+| cash → bank | Withdrawal, reversed deposit | Never promo money |
+| wallet → house | Bet, purchase | Cash first, then promo. The tenant can choose cash only or promo only |
 | house → wallet | Win | It names the type it pays back, and is split the same way |
 | house → cash | Prize | It belongs to no earlier payment |
 | corrections → cash, cash → corrections | Correction | Only staff start it, with a written reason. Above the tenant's limit, a second person approves |
 | record only | Purchase copied from a shop with its own history | The wallet does nothing |
 
-We left out the routes that would pay out bonus money, or lock a user's real money in a bonus.
+Promo adds [three more](../promo/README.md#money-routes). None of them pays out promo money, or locks a user's real
+money in a promo.
 
 ## Example types
 
