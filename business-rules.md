@@ -26,14 +26,14 @@ Our staff pick a tenant's setup when they create it. The tenant sets the rest it
 - its time zone, which decides when a day starts in reports and promo rules;
 - the amount above which a second person must approve a correction;
 - how long we keep a closed account's records, 5 years if it sets nothing;
-- its promo rules, fidelity rate and referral commission;
+- its promo rules, fidelity rate and referral definitions;
 - its game providers, and later its payment providers;
 - its transaction types, statuses, transitions and time limits, as the
   [transaction path](paths/transaction/README.md) describes;
 - which of those types pays out a closing account.
 
 We store each change as a new version. A transaction runs to the end under the version it started with, and its promos,
-points and commission follow the rules of that same moment. So a tenant can change its rules without touching
+points and referral percentage follow the rules of that same moment. So a tenant can change its rules without touching
 transactions in progress.
 
 All tenants share these rules: the money routes, what the wallet can do, the checks before a workflow goes live, no
@@ -78,14 +78,13 @@ A user can bring other users to the same tenant. The **referrer** sends a referr
 up with it. Both are normal users with their own wallets. The tenant's system can also name the referrer, in the
 transaction that creates the user. Who referred whom never changes.
 
-The referrer earns a share of the tenant's revenue from that user, a fixed amount for the first deposit or purchase, or
-both, counted each month. When the referred user joins, a promo rule can also give a promo to the referrer, the referred
-user or both.
+The referrer is paid in promo money, not in cash: once when the referred user joins, a percentage of that user's
+transactions, or both. The tenant sets this up, and the [referral path](paths/referral/README.md) shows how it works.
 
 ## Reports
 
-Each tenant sees all its transactions, its balances, the promos and points it still owes, and its referral
-commissions. The [back office](paths/back-office/README.md#reports) shows how reports work.
+Each tenant sees all its transactions, its balances, the promos and points it still owes, and what its
+referrers earned. The [back office](paths/back-office/README.md#reports) shows how reports work.
 
 ## Open questions
 

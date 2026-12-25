@@ -28,16 +28,16 @@ later. The names in the picture stand in for user IDs.
 - **One copy of a service sends at a time.** Two copies could send one user's news in the wrong order.
 - **The relay saves news before it gives it a place in the list.** A slow save can't slip in behind a reader.
 - **News stays for 7 days,** which is Kafka's default. After an outage, each service catches up by itself.
-- **News holds IDs, amounts and statuses,** and no names or emails. Each tenant has its own schema, and the relay has no
-  public address.
+- **News holds IDs, amounts, statuses and the terms of a promo,** and no names or emails. Each tenant has its own
+  schema, and the relay has no public address.
 - **The relay does less than Kafka, never more.** It can't search, and it carries no replies.
 
 ## What the three services do
 
-- **[Promo](../promo/README.md)** gives promos and counts bets, **Fidelity** adds points, and **Referral** counts
-  commission.
-- **They never touch a wallet.** To give a promo, Promo starts a transaction with a type that the tenant picked, and
-  waits for the answer.
+- **[Promo](../promo/README.md)** gives promos and counts bets, **Fidelity** adds points, and
+  **[Referral](../referral/README.md)** adds up what referrers earn.
+- **They never touch a wallet.** To give promo money, Promo and Referral start a transaction with a type that the
+  tenant picked, and wait for the answer.
 - **They never call each other.**
 - **They use the rule that was valid when the transaction started.** Each one keeps the tenant's rules for its part, in
   all versions.

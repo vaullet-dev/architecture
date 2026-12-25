@@ -95,8 +95,8 @@ We also refuse two choices that lose money:
 The wallet does its part during the transition, and refuses if there isn't enough money. Promo, Fidelity and Referral
 hear about it afterwards, through the [message relay](../relay/README.md), so no transaction waits for them.
 
-Promo runs a rule when a type reaches the status that the rule names. Fidelity and Referral read the type's route, and
-whether the transaction closed as done or stopped. A new type needs no new code.
+Promo runs a rule when a type reaches the status that the rule names. Fidelity reads the type's route, and
+Referral the types that the tenant picked. Both check whether the transaction closed as done or stopped.
 
 ## Open questions
 

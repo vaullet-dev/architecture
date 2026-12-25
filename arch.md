@@ -77,12 +77,11 @@ And on the same day, for the parts around them:
 - **[Back office](paths/back-office/README.md):** one app with a page for each area, and one backend.
 - **Reports:** each service calculates its part, and the office backend caches the answers.
 
-We decided these on 25 December 2026, for [promo](paths/promo/README.md):
+We decided these on 25 December 2026, for [promo](paths/promo/README.md) and [referral](paths/referral/README.md):
 
 - **A promo** is promo money in the user's promo wallet.
 - **Promo rules:** a tenant builds them in a wizard, from four parts: when, if, then and limits. We hard-code none.
-- **Each active rule** that matches gives its own promo.
-- **Referral:** a referrer brings a referred user with a link, and both are normal users.
+- **Referral:** a user brings another user with a link, and earns a percentage of their transactions in promo money.
 
 ## Features per service
 
