@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 292" width="1000" height="292" role="img" aria-label="A tenant sends a transaction. If we know the user, the transaction service creates the transaction straight away. If not, the user service creates the user, then the wallet service opens the wallet, and only then the transaction service creates the transaction. The tenant gets one answer, when all of it is done." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#1f2328" stroke-width="1.8"/></marker></defs>
+<rect x="2" y="84" width="160" height="80" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="82" y="119" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Tenant sends</text>
+<text x="82" y="141" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">a transaction</text>
+<path d="M302 54L392 124L302 194L212 124z" fill="#f28c5c"/>
+<text x="302" y="119" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Do we know</text>
+<text x="302" y="141" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">the user?</text>
+<rect x="470" y="84" width="150" height="80" rx="8" fill="#7fb2f0"/>
+<text x="545" y="119" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Create</text>
+<text x="545" y="141" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">the user</text>
+<rect x="660" y="84" width="150" height="80" rx="8" fill="#57c957"/>
+<text x="735" y="119" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Open</text>
+<text x="735" y="141" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">the wallet</text>
+<rect x="850" y="84" width="148" height="80" rx="8" fill="#f28c5c"/>
+<text x="924" y="119" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">3. Create</text>
+<text x="924" y="141" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">the transaction</text>
+<path d="M162 124L210 124" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<path d="M392 124L468 124" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="428" y="112" font-size="16" font-weight="400" fill="#1f2328" text-anchor="middle">no</text>
+<path d="M620 124L658 124" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<path d="M810 124L848 124" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<path d="M302 54L302 32Q302 22 312 22L914 22Q924 22 924 32L924 82" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="316" y="46" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">yes, straight to step 3</text>
+<path d="M924 164L924 212Q924 222 914 222L92 222Q82 222 82 212L82 166" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="503" y="212" font-size="16" font-weight="400" fill="#1f2328" text-anchor="middle">one answer, when all of it is done</text>
+<rect x="2" y="252" width="150" height="38" rx="8" fill="#7fb2f0"/>
+<text x="77" y="277" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">User service</text>
+<rect x="166" y="252" width="150" height="38" rx="8" fill="#57c957"/>
+<text x="241" y="277" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Wallet service</text>
+<rect x="330" y="252" width="180" height="38" rx="8" fill="#f28c5c"/>
+<text x="420" y="277" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Transaction service</text>
+</svg>

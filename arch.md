@@ -11,10 +11,20 @@ This is the high-level design of the new Vaullet, on one page. It is a draft, an
 Each box is something you run, and a request goes left to right. The web app signs the user in through Keycloak, our IAM
 (identity and access management), and sends a token with each request. The gateway checks it. The user service opens and
 closes accounts and tells the transaction service each account's state. Only the wallet service changes balances. The
-[tenant manager](paths/tenant/README.md) creates tenants.
+[tenant manager](paths/tenant/README.md) creates tenants and keeps their basics, such as the currencies.
 
 **Later, tokens won't reach the browser.** In the first version the web app holds the token. After that, a Backend for
 Frontend keeps it on the server and gives the browser a session cookie.
+
+## How the services talk
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/design/service-calls-dark.svg">
+  <img alt="How the user, transaction and wallet services call each other, and how Referral, Fidelity and Promo read news from the message relay" src="docs/design/service-calls-light.svg">
+</picture>
+
+The user, wallet and transaction services call each other over REST and wait, because each step needs the one before.
+Promo, Fidelity and Referral read the news from the [message relay](paths/relay/README.md), so nobody waits for them.
 
 ## Decisions
 
@@ -31,12 +41,12 @@ We decided these on 21 December 2026:
 
 We decided these on 22 December 2026, for [step 1](step-1-plan.md):
 
-- **Tenant manager:** a service of its own creates tenants and keeps their configuration.
+- **Tenant manager:** a service of its own creates tenants.
 - **Tenants apart:** each tenant has its own Keycloak realm, its own PostgreSQL schema in each service's database, and
   its own subdomain. The same email at two tenants gives two accounts.
 - **Backend:** Java and Spring Boot, with our own wallet service on PostgreSQL.
 - **Frontends:** the user app in React, the back office in Angular.
-- **Calls between services:** REST. We also save each transition as an event, and Kafka comes later.
+- **Calls between services:** REST.
 - **Closing an account:** a "closing" state lets open bets settle, then we pay out the balance and close the wallet.
 - **After closing:** we disable the login and keep the records for a time the tenant sets. Staff can reopen the account.
 - **Personal details:** the user service keeps the legal name and birth date, and Keycloak keeps only the login.
@@ -57,6 +67,17 @@ We decided these on 24 December 2026, for [transactions](paths/transaction/READM
 - **We refuse a workflow** in which a user adds money to their own wallet, or a user or a timer ends a payout that is at
   the bank.
 
+And on the same day, for the parts around them:
+
+- **Unknown user:** a transaction for a user we don't know creates the
+  [user and the wallet](paths/user/README.md#a-user-who-arrives-with-a-transaction) first.
+- **Message relay:** a service of ours carries the news. Kafka replaces it later.
+- **Promo, Fidelity and Referral** are three services. None of them touches a wallet or calls another one.
+- **Settings:** a tenant sets everything itself, and each service keeps its own settings.
+- **Promo rules:** a tenant builds them from [four parts](business-rules.md#promo): when, if, then and limits.
+- **[Back office](paths/back-office/README.md):** one app with a page for each area, and one backend.
+- **Reports:** each service calculates its part, and the office backend caches the answers.
+
 ## Features per service
 
 Each action the end user takes follows a path of steps. Steps that do the same job belong to one service, and a service
@@ -72,8 +93,6 @@ The first version serves betting platforms, and deposits use test money. The
 
 These actions have no steps yet: ask for a refund, use a bonus, subscribe.
 
-The [user path](paths/user/README.md) shows each account step in detail.
-
 ## What a wallet is
 
 <picture>
@@ -87,8 +106,9 @@ moves and which rules protect it.
 ## Planned after the first version
 
 - **A payment provider** for top-ups with real money.
-- **A data warehouse** for reports across all services.
+- **The message relay and Promo,** then Fidelity and Referral.
 
 ## Open questions
 
 - Other actions the end user needs.
+- How the services prove to each other who they are, and how many copies of each one run.

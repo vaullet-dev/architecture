@@ -1,0 +1,69 @@
+# Back office
+
+Where a tenant's staff follow everything and set their own rules. We agreed this on 24 December 2026, and we haven't
+built any of it yet.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="office-dark.svg">
+  <img alt="One back office, as support, marketing and the owner could see it. All of them go through one office backend, which checks the role and calls the services" src="office-light.svg">
+</picture>
+
+It is one app with a page for each area, and it loads a page when someone opens it.
+
+## One backend
+
+All pages share one backend, because few people use a back office at the same time.
+
+- **It signs staff in and checks the role for each action.** Someone who isn't signed in gets a 401, and a role that
+  doesn't allow the action gets a 403. The app hides the pages that a role can't open, but the backend decides.
+- **It logs each action** and tells the service who did it. That's how the transaction service knows that a second
+  person approved.
+- **It keeps no settings.** Each service keeps its own, next to the code that uses them.
+
+## Pages
+
+| Page | What staff do there | Service behind it |
+|---|---|---|
+| Transactions | See all of the tenant's transactions, approve, reverse and correct | Transaction service |
+| Workflows | Build types, statuses and transitions | Transaction service |
+| Users | See an account with its wallets, bonuses and points, block it or reopen it | User service, and the others for their part |
+| Promo | Build [promo rules](../../business-rules.md#promo), see the running bonuses and what each rule has cost | Promo |
+| Fidelity | Set the rate and when points expire, see the points that users still have | Fidelity |
+| Affiliates | Set the commission, see each affiliate's users and what they earned | Referral |
+| Reports | Pick what to count and how to split it | All of them |
+| Settings | Set the currencies, the time zone and how long we keep records | Tenant manager |
+
+A tenant does all of this without us. Our own staff create tenants in a [separate tool](../tenant/README.md).
+
+## Reports
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="reports-dark.svg">
+  <img alt="The reports page asks the office backend. It uses its cached answers and asks the six services for what's missing" src="reports-light.svg">
+</picture>
+
+A report counts the types and statuses that the tenant picks, and splits them by day, promo rule or affiliate. Each
+service calculates its part. The office backend puts the parts together and caches them.
+
+- **A day starts in the tenant's time zone.** If the tenant changes it, we calculate the days again.
+- **A finished day stays in the cache for good,** and today's numbers for a minute. So a report over a month only has to
+  calculate today.
+- **A transaction counts on the day it reached the status.** A withdrawal made on Monday and completed on Wednesday
+  leaves Monday's numbers as they were.
+- **A day is finished when the counts match.** Promo, Fidelity and Referral hear about a transition later, and one that
+  was down at midnight is still behind. Each one says how many transitions it has counted, and we compare that with the
+  transaction service.
+- **We never add up users from days.** Someone who plays on three days is one user, so the service counts users for the
+  whole period.
+- **Each cached number belongs to one tenant,** and we check the role before we show it.
+- **If a service is down,** staff see its last numbers, with the time.
+
+## Later
+
+A small app for affiliates, where each one sees only its own users and commission.
+
+## Open questions
+
+- [Which roles there are](../../business-rules.md#open-questions), and where staff sign in.
+
+[All paths](../../README.md#the-paths)

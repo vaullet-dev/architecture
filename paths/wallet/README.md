@@ -23,7 +23,7 @@ combination, so two requests at the same moment can't create it twice.
 
 | Wallet | We create it |
 |---|---|
-| Cash, in the tenant's default currency | At sign-up |
+| Cash, in the tenant's default currency | With the account: at sign-up, or with the user's [first transaction](../user/README.md#a-user-who-arrives-with-a-transaction) |
 | Cash, in another currency | When the user first uses that currency |
 | Bonus | When the user gets the first bonus in that currency |
 

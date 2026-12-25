@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 340" width="1000" height="340" role="img" aria-label="Staff open a report in the back office. The office backend uses the answers it has cached and asks the services for the rest. Each service calculates its own part: the transaction service each type and status, the wallet service what users hold, the user service new users, Promo the cost of each rule, Fidelity the points owed, and Referral the numbers for each affiliate. The office backend keeps finished days for good and today for a minute." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#f0f6fc" stroke-width="1.8"/></marker></defs>
+<rect x="2" y="142" width="150" height="76" rx="8" fill="#c4c4c4"/>
+<text x="77" y="186.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Reports page</text>
+<path d="M152 180L284 180" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<text x="217" y="168" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="middle">opens a report</text>
+<rect x="286" y="142" width="176" height="76" rx="8" fill="#c4c4c4"/>
+<text x="374" y="186.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Office backend</text>
+<path d="M374 218L374 246" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<path d="M286 261V323a88 13 0 0 0 176 0V261z" fill="#c4c4c4"/>
+<ellipse cx="374" cy="261" rx="88" ry="13" fill="#a3a3a3"/>
+<text x="374" y="304.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Cached answers</text>
+<text x="274" y="288" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="end">finished days for good,</text>
+<text x="274" y="310" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="end">today for a minute</text>
+<path d="M462 180L652 180" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<text x="556" y="168" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="middle">asks for what’s missing</text>
+<text x="658" y="24" font-size="20" font-weight="400" fill="#9198a1" text-anchor="start">Each service calculates its part</text>
+<rect x="654" y="34" width="344" height="292" rx="8" fill="none" stroke="#656c76" stroke-width="2"/>
+<rect x="668" y="47" width="126" height="38" rx="8" fill="#f28c5c"/>
+<text x="731" y="72" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Transaction</text>
+<text x="810" y="72" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="start">each type and status</text>
+<rect x="668" y="93" width="126" height="38" rx="8" fill="#57c957"/>
+<text x="731" y="118" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Wallet</text>
+<text x="810" y="118" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="start">what users hold</text>
+<rect x="668" y="139" width="126" height="38" rx="8" fill="#7fb2f0"/>
+<text x="731" y="164" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">User</text>
+<text x="810" y="164" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="start">new users</text>
+<rect x="668" y="185" width="126" height="38" rx="8" fill="#c4c4c4"/>
+<text x="731" y="210" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Promo</text>
+<text x="810" y="210" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="start">cost of each rule</text>
+<rect x="668" y="231" width="126" height="38" rx="8" fill="#c4c4c4"/>
+<text x="731" y="256" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Fidelity</text>
+<text x="810" y="256" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="start">points owed</text>
+<rect x="668" y="277" width="126" height="38" rx="8" fill="#c4c4c4"/>
+<text x="731" y="302" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Referral</text>
+<text x="810" y="302" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="start">each affiliate’s users</text>
+</svg>
