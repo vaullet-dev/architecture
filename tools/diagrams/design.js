@@ -1,7 +1,7 @@
 function drawDesign() {
   const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
   const FILL = { gray: '#c4c4c4', green: '#57c957', orange: '#f28c5c', blue: '#7fb2f0', purple: '#a99bf0' };
-  const LID = { green: '#45a745', orange: '#c9744c', blue: '#5f93d3', purple: '#8678cf' };
+  const LID = { gray: '#a3a3a3', green: '#45a745', orange: '#c9744c', blue: '#5f93d3', purple: '#8678cf' };
   const THEMES = { light: { ink: '#1f2328', muted: '#59636e', line: '#818b98' }, dark: { ink: '#f0f6fc', muted: '#9198a1', line: '#656c76' } };
   const ON_FILL = '#1f2328';
   const files = {};
@@ -71,7 +71,7 @@ function drawDesign() {
   }
 
   picture('system-design', 1300, 528,
-    'The end user opens the web app. The web app signs in through Keycloak, gets a token and sends it with each request to the API gateway, which gets public keys from Keycloak. The gateway calls the user service to open or close an account, the wallet service to read a wallet, and the transaction service to top up, pay or list. The user service asks the wallet service to open or close the wallet. It also tells the transaction service each account\'s state and asks it for the payout when an account closes. The transaction service asks the wallet service to hold, take or add money. The tenant manager creates tenants. Each service has its own database.',
+    'The end user opens the web app. The web app signs in through Keycloak, gets a token and sends it with each request to the API gateway, which gets public keys from Keycloak. The gateway calls the user service to open or close an account, the wallet service to read a wallet, and the transaction service to top up, pay or list. The user service asks the wallet service to open or close the wallet. It also tells the transaction service each account\'s state and asks it for the payout when an account closes. The transaction service asks it to create a user it does not know yet. The transaction service asks the wallet service to hold, take or add money. The tenant manager creates tenants. Each service has its own database.',
     p => {
       p.section(262, 34, 1036, 492, 'Vaullet');
       p.pill(2, 244, 130, 72, 'End user');
@@ -112,6 +112,8 @@ function drawDesign() {
       p.arrow([1110, 134], [1132, 134], [1132, 430], [1112, 430]);
       p.text(1142, 188, 'account state,', 16, 'start');
       p.text(1142, 208, 'payout', 16, 'start');
+      p.arrow([1110, 430], [1132, 430], [1132, 134], [1112, 134]);
+      p.text(1142, 372, 'new user', 16, 'start');
       for (const y of [106, 280, 454]) p.arrow([1110, y], [1144, y]);
     });
 
@@ -149,7 +151,7 @@ function drawDesign() {
     });
 
   picture('tenant-creation', 1300, 244,
-    'Our staff ask the tenant manager for a new tenant. It saves the tenant as setting up, creates its realm in Keycloak, and asks the user, transaction and wallet services to prepare their data. Then it saves the rules and workflow as version 1, creates API keys in OpenBao, checks the tenant and sets it active.',
+    'Our staff ask the tenant manager for a new tenant. It saves the tenant as setting up, creates its realm in Keycloak, and asks the user, transaction and wallet services to prepare their data. Then it saves the basics as version 1, creates API keys in OpenBao, checks the tenant and sets it active.',
     p => {
       p.pill(2, 90, 112, 64, 'Our staff');
       p.step(150, 90, 158, 64, 'purple', '1. Save tenant', 'as "setting up"');
@@ -157,7 +159,7 @@ function drawDesign() {
       p.step(530, 2, 180, 64, 'blue', '3. Prepare data', '(User service)');
       p.step(530, 90, 180, 64, 'orange', '3. Prepare data', '(Transaction service)');
       p.step(530, 178, 180, 64, 'green', '3. Prepare data', '(Wallet service)');
-      p.step(746, 90, 168, 64, 'purple', '4. Save rules and', 'workflow, version 1');
+      p.step(746, 90, 168, 64, 'purple', '4. Save the basics,', 'version 1');
       p.step(950, 90, 158, 64, 'gray', '5. Create API keys', '(OpenBao)');
       p.step(1144, 90, 154, 64, 'purple', '6. Check, then', 'set "active"');
       p.arrow([114, 122], [148, 122]);
@@ -341,6 +343,124 @@ function drawDesign() {
       [['orange', 'Open or done', 150], ['gray', 'Stopped', 110], ['green', 'The wallet', 120]]
         .reduce((left, [color, s, w]) => { p.step(left, 372, w, 40, color, s); return left + w + 16; }, 20);
       p.text(980, 398, 'Only Created is ours. The tenant defines the rest.', 17, 'end');
+    });
+
+  picture('first-transaction', 1000, 292,
+    'A tenant sends a transaction. If we know the user, the transaction service creates the transaction straight away. If not, the user service creates the user, then the wallet service opens the wallet, and only then the transaction service creates the transaction. The tenant gets one answer, when all of it is done.',
+    p => {
+      p.action(2, 84, 160, 80, 'Tenant sends', 'a transaction');
+      p.diamond(212, 54, 180, 140, 'orange', 'Do we know', 'the user?');
+      p.step(470, 84, 150, 80, 'blue', '1. Create', 'the user');
+      p.step(660, 84, 150, 80, 'green', '2. Open', 'the wallet');
+      p.step(850, 84, 148, 80, 'orange', '3. Create', 'the transaction');
+      p.arrow([162, 124], [210, 124]);
+      p.arrow([392, 124], [468, 124]);
+      p.text(428, 112, 'no');
+      p.arrow([620, 124], [658, 124]);
+      p.arrow([810, 124], [848, 124]);
+      p.arrow([302, 54], [302, 22], [924, 22], [924, 82]);
+      p.text(316, 46, 'yes, straight to step 3', 16, 'start');
+      p.arrow([924, 164], [924, 222], [82, 222], [82, 166]);
+      p.text(503, 212, 'one answer, when all of it is done');
+      p.step(2, 252, 150, 38, 'blue', 'User service');
+      p.step(166, 252, 150, 38, 'green', 'Wallet service');
+      p.step(330, 252, 180, 38, 'orange', 'Transaction service');
+    });
+
+  picture('service-calls', 1000, 500,
+    'How the services talk. The user, transaction and wallet services call each other and wait for the answer. The transaction service asks the user service to create a new user, the user service tells it each account state and asks for the payout, the user service opens and closes wallets, and the transaction service has the wallet service hold, take, release or add money. The transaction service sends each transition to the message relay, and the user service sends new users with their affiliate. Referral, Fidelity and Promo read from the relay, and nobody waits for them. To give a bonus, Promo starts a transaction.',
+    p => {
+      p.box(20, 62, 190, 84, 'blue', 'User service');
+      p.box(405, 62, 200, 84, 'orange', 'Transaction service');
+      p.box(790, 62, 190, 84, 'green', 'Wallet service');
+      p.arrow([115, 62], [115, 24], [885, 24], [885, 60]);
+      p.text(505, 46, 'open and close wallets');
+      p.arrow([405, 88], [212, 88]);
+      p.text(308, 78, 'create a new user');
+      p.arrow([210, 122], [403, 122]);
+      p.text(306, 142, 'account state, payout');
+      p.arrow([605, 104], [788, 104]);
+      p.text(695, 94, 'hold, take, release');
+      p.text(695, 126, 'or add money');
+      p.box(240, 232, 530, 72, 'gray', 'Message relay', 'one list for each tenant, Kafka later');
+      p.later([505, 146], [505, 230]);
+      p.text(493, 194, 'each transition', 16, 'end');
+      p.later([115, 146], [115, 268], [238, 268]);
+      p.text(127, 194, 'new user,', 16, 'start');
+      p.text(127, 214, 'affiliate', 16, 'start');
+      ['Referral', 'Fidelity', 'Promo'].forEach((n, i) => {
+        p.box(240 + i * 185, 384, 160, 64, 'gray', n);
+        p.later([320 + i * 185, 304], [320 + i * 185, 382]);
+      });
+      p.arrow([770, 416], [830, 416], [830, 190], [570, 190], [570, 148]);
+      ['to give a bonus,', 'Promo starts', 'a transaction'].forEach((row, i) => p.text(842, 290 + i * 21, row, 16, 'start'));
+      p.arrow([240, 482], [300, 482]);
+      p.text(312, 487, 'waits for the answer', 16, 'start');
+      p.later([530, 482], [590, 482]);
+      p.text(602, 487, 'news, nobody waits', 16, 'start');
+    });
+
+  picture('message-relay', 1000, 306,
+    'The transaction service sends each transition to the message relay, and the user service sends each new user. The relay keeps one list of news for each tenant. Each piece of news carries a number for its user, such as Ana 1 and Ana 2. Promo, Fidelity and Referral each ask the relay what is new, and remember the last number they handled for each user.',
+    p => {
+      p.box(2, 46, 190, 76, 'orange', 'Transaction service');
+      p.box(2, 178, 190, 76, 'blue', 'User service');
+      p.later([192, 84], [298, 84]);
+      p.text(244, 72, 'transitions');
+      p.later([192, 216], [298, 216]);
+      p.text(244, 204, 'new users');
+      p.section(300, 34, 400, 232, 'Message relay');
+      [['One tenant’s list', [['blue', 'Ana 1'], ['orange', 'Ana 1'], ['orange', 'Marko 8'], ['orange', 'Ana 2']]],
+        ['Another tenant’s list', [['orange', 'Iva 3'], ['blue', 'Luka 1'], ['orange', 'Iva 4']]]].forEach(([name, news], r) => {
+        p.text(316, 66 + 112 * r, name, 16, 'start');
+        news.forEach(([color, s], i) => p.step(316 + 94 * i, 78 + 112 * r, 86, 44, color, s));
+      });
+      ['Promo', 'Fidelity', 'Referral'].forEach((n, i) => {
+        p.box(850, 34 + 84 * i, 148, 64, 'gray', n);
+        p.arrow([850, 66 + 84 * i], [702, 66 + 84 * i]);
+      });
+      p.text(776, 54, 'what’s new?');
+      p.text(500, 296, 'Each of the three remembers the last number it handled for each user.');
+    });
+
+  picture('office', 1000, 538,
+    'One back office, as three people could see it. Support opens users and transactions. Marketing opens promo, fidelity, affiliates and reports. The owner opens these, workflows and settings. All of them go through one office backend, which answers 401 to someone who is not signed in and 403 to someone whose role does not allow the action. It calls the user, transaction, wallet, Promo, Fidelity and Referral services and the tenant manager, and each of them keeps its own settings and rules.',
+    p => {
+      const pages = [['Users', 'blue'], ['Transactions', 'orange'], ['Workflows', 'orange'], ['Settings', 'purple'], ['Promo', 'gray'], ['Fidelity', 'gray'], ['Affiliates', 'gray'], ['Reports', 'gray']];
+      p.title(4, 24, 'One back office, as three people could see it');
+      [['Support', pages.slice(0, 2)], ['Marketing', pages.slice(4)], ['Owner', pages]].forEach(([who, menu], w) => {
+        const x = 2 + w * 340;
+        p.action(x, 40, 316, 218, '');
+        p.text(x + 158, 68, who, 18, 'middle', undefined, 600);
+        menu.forEach(([name, color], i) => p.step(x + 12 + (i % 2) * 150, 82 + Math.floor(i / 2) * 42, 142, 36, color, name));
+        p.arrow([x + 158, 258], [x + 158, 306]);
+      });
+      p.box(2, 308, 996, 74, 'gray', 'One office backend', 'not signed in: 401, your role does not allow it: 403');
+      [['User', 'blue'], ['Transaction', 'orange'], ['Wallet', 'green'], ['Tenant manager', 'purple'], ['Promo', 'gray'], ['Fidelity', 'gray'], ['Referral', 'gray']].forEach(([name, color], i) => {
+        p.arrow([68 + i * 144, 382], [68 + i * 144, 430]);
+        p.step(2 + i * 144, 432, 132, 58, color, name);
+      });
+      p.text(500, 526, 'Each service keeps its own settings and rules.');
+    });
+
+  picture('reports', 1000, 340,
+    'Staff open a report in the back office. The office backend uses the answers it has cached and asks the services for the rest. Each service calculates its own part: the transaction service each type and status, the wallet service what users hold, the user service new users, Promo the cost of each rule, Fidelity the points owed, and Referral the numbers for each affiliate. The office backend keeps finished days for good and today for a minute.',
+    p => {
+      p.box(2, 142, 150, 76, 'gray', 'Reports page');
+      p.arrow([152, 180], [284, 180]);
+      p.text(217, 168, 'opens a report');
+      p.box(286, 142, 176, 76, 'gray', 'Office backend');
+      p.arrow([374, 218], [374, 246]);
+      p.database(286, 248, 176, 88, 'gray', 'Cached answers');
+      p.text(274, 288, 'finished days for good,', 16, 'end');
+      p.text(274, 310, 'today for a minute', 16, 'end');
+      p.arrow([462, 180], [652, 180]);
+      p.text(556, 168, 'asks for what’s missing');
+      p.section(654, 34, 344, 292, 'Each service calculates its part');
+      [['Transaction', 'orange', 'each type and status'], ['Wallet', 'green', 'what users hold'], ['User', 'blue', 'new users'], ['Promo', 'gray', 'cost of each rule'], ['Fidelity', 'gray', 'points owed'], ['Referral', 'gray', 'each affiliate’s users']].forEach(([n, c, what], i) => {
+        p.step(668, 47 + 46 * i, 126, 38, c, n);
+        p.text(810, 72 + 46 * i, what, 16, 'start');
+      });
     });
 
   return files;

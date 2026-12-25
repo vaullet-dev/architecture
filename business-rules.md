@@ -18,20 +18,23 @@ runs them as separate tenants. Each tenant owns its users, its money and its lic
 
 ## Tenant configuration
 
-Each tenant sets:
+Our staff pick a tenant's setup when they create it. The tenant sets the rest itself, in the
+[back office](paths/back-office/README.md):
 
-- its setup, and for a shop on our backend, where users sign in;
+- where its users sign in, for a shop on our backend;
 - the currencies its users can hold, and the default one;
+- its time zone, which decides when a day starts in reports and promo rules;
 - the amount above which a second person must approve a correction;
 - how long we keep a closed account's records, 5 years if it sets nothing;
-- its promo offers, fidelity rate and referral commission;
+- its promo rules, fidelity rate and referral commission;
 - its game providers, and later its payment providers;
 - its transaction types, statuses, transitions and time limits, as the
   [transaction path](paths/transaction/README.md) describes;
 - which of those types pays out a closing account.
 
-We store each change as a new version of the configuration. Vaullet runs each transaction to the end under the version
-it started with, so a tenant can change its rules without touching transactions in progress.
+We store each change as a new version. A transaction runs to the end under the version it started with, and its bonus,
+points and commission follow the rules of that same moment. So a tenant can change its rules without touching
+transactions in progress.
 
 All tenants share these rules: the money routes, what the wallet can do, the checks before a workflow goes live, no
 balance below zero, and no names or emails in the wallet service.
@@ -40,6 +43,9 @@ balance below zero, and no names or emails in the wallet service.
 
 A user is a tenant's customer. The wallet service stores only an ID for each user, and the user service keeps the legal
 name and birth date. If a tenant blocks a user, we refuse that user's new transactions, and open bets still settle.
+
+A tenant can send a transaction for a user we don't know. We [create the
+user](paths/user/README.md#a-user-who-arrives-with-a-transaction) first, with a wallet.
 
 A user who closes an account gets the balance paid out. The [user path](paths/user/README.md#how-an-account-closes)
 shows the steps.
@@ -55,9 +61,22 @@ shows the steps.
 
 ## Promo
 
-The tenant defines offers, such as a deposit bonus or a free bet. Each bonus has an amount, a wagering target and an end
-date. A user can have several at once. Once the user meets the target, the bonus becomes cash. If the user withdraws
-before that, we cancel the bonus.
+Each tenant builds its own promo rules, and we hard-code none. A rule has four parts:
+
+| Part | What it says | Example: a welcome bonus |
+|---|---|---|
+| When | A transaction reaches a status, or a user joins | A deposit is completed |
+| If | What has to be true | It's the user's first, and at least €20 |
+| Then | The bonus, how long it lasts, and how often the user must bet it, if at all | 100% of the amount, up to €100, for 30 days, to bet 10 times |
+| Limits | How often a user can get it, and how much it can give in total | Once, and €5,000 in total |
+
+- **We refuse a rule that reacts to bonuses,** because each bonus would trigger the next one.
+- **Each rule needs a limit in total,** so a typing mistake can't cost more than that.
+- **If a rule looks risky, we warn,** and the tenant decides.
+- **Promo counts each user's transactions from day one.** A rule made later still knows which deposit was the first.
+
+A user can have several bonuses at once. Once the user has bet a bonus often enough, it becomes cash. If the user
+withdraws before that, we cancel it.
 
 ## Fidelity
 
@@ -66,13 +85,15 @@ discount in a shop. Tiers come later.
 
 ## Referral
 
-An affiliate is a partner who brings users to a tenant. The tenant names the affiliate when the user signs up, and the
-link never changes. The affiliate earns a share of the tenant's revenue from that user, a fixed amount for the first
-deposit or purchase, or both, counted each month. Affiliates can also receive promo and fidelity awards.
+An affiliate is a partner who brings users to a tenant. The tenant names the affiliate when the user signs up, or in the
+transaction that creates the user, and the link never changes. The affiliate earns a share of the tenant's revenue from
+that user, a fixed amount for the first deposit or purchase, or both, counted each month. Affiliates can also receive
+promo and fidelity awards.
 
 ## Reports
 
-Each tenant sees its balances, the bonuses and points it still owes, and its affiliate commissions.
+Each tenant sees all its transactions, its balances, the bonuses and points it still owes, and its affiliate
+commissions. The [back office](paths/back-office/README.md#reports) shows how reports work.
 
 ## Open questions
 

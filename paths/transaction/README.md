@@ -5,7 +5,7 @@ How a tenant defines its own transactions, and what happens when one moves on. W
 
 Transactions are the source of truth. Each one is a state machine, and the Wallet, Promo, Fidelity and Referral parts
 follow it. Our code knows no transaction type by name. Each tenant creates its own, such as a deposit, a bet or an
-order.
+order, and the transaction service keeps them.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="example-workflow-dark.svg">
@@ -50,8 +50,7 @@ Each type picks one route from our list, and the route's rules always apply.
 | corrections → cash, cash → corrections | Correction | Only staff start it, with a written reason. Above the tenant's limit, a second person approves |
 | record only | Purchase copied from a shop with its own history | The wallet does nothing |
 
-We left out four routes. Bonus → bank would pay out bonus money, bank → bonus and cash → bonus would lock a user's real
-money, and a correction already covers cash → bonus budget.
+We left out the routes that would pay out bonus money, or lock a user's real money in a bonus.
 
 ## Example types
 
@@ -81,8 +80,10 @@ We also refuse two choices that lose money:
 
 ## Rules for every tenant
 
-- **The first transition wins.** If staff approve just before the user cancels, the status before no longer matches. We
-  refuse the cancel and show the current status.
+- **A user we don't know** gets an [account and a wallet](../user/README.md#a-user-who-arrives-with-a-transaction)
+  first.
+- **The first transition wins.** If staff approve just before the user cancels, we refuse the cancel and show the
+  current status.
 - **The amount and currency never change** after the start.
 - **Each change to a workflow is a new version.** A transaction finishes under the version it started with.
 - **A crash never moves money twice.** The transaction service saves a transition with an ID, then asks the wallet
@@ -90,16 +91,17 @@ We also refuse two choices that lose money:
 
 ## Who follows a transition
 
-The wallet does its part during the transition, and refuses if there isn't enough money. After it, Promo grants offers
-and counts wagering, Fidelity adds and spends points, and Referral counts commission for the user's affiliate.
+The wallet does its part during the transition, and refuses if there isn't enough money. Promo, Fidelity and Referral
+hear about it afterwards, through the [message relay](../relay/README.md), so no transaction waits for them.
 
-These three read the type's route, and whether the transaction closed as done or stopped. A new type needs no new code.
+Promo runs a rule when a type reaches the status that the rule names. Fidelity and Referral read the type's route, and
+whether the transaction closed as done or stopped. A new type needs no new code.
 
 ## Open questions
 
-- **The API,** which we design next.
+- **The API,** which we design after the other architecture decisions.
 - **Refunds,** for the whole amount or a part, and what the first transaction shows after a refund or a reversal.
-- **The calls a game provider makes** in each round: check the balance, place a bet, pay a win, cancel a bet.
+- **The calls a game provider makes** in each round.
 - **The format** a tenant uses to write its workflow.
 - **Before real money:** what happens when the bank confirms a deposit that has already expired.
 

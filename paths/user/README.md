@@ -1,6 +1,7 @@
 # User path
 
-From registration to a closed account. We agreed this path on 22 December 2026, and we haven't built any of it yet.
+From registration to a closed account. We agreed this path on 22 December 2026 and updated it on 24 December. We haven't
+built any of it yet.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="user-path-dark.svg">
@@ -21,8 +22,27 @@ wallets.
 - **Register and sign in end in the same request.** If a user leaves before the wallet opens, the next sign-in opens it.
 - **The first wallet holds cash in the tenant's default currency.** The [wallet
   path](../wallet/README.md#what-a-wallet-is) shows when the others open.
-- **The user ID comes from the token.** Nobody can open or read a wallet for someone else.
+- **The user ID comes from the token.** Nobody can open or read a wallet for someone else. Only the tenant's own system
+  can, for that tenant's users.
 - **Each step is safe to repeat.** The database allows one cash wallet for each user and currency, so nobody gets two.
+
+## A user who arrives with a transaction
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="first-transaction-dark.svg">
+  <img alt="A tenant sends a transaction. If we don't know the user, we create the user, open the wallet and then create the transaction, and the tenant gets one answer" src="first-transaction-light.svg">
+</picture>
+
+A tenant's system can send a transaction for a user we don't know, such as a customer who never signed up with us. These
+rules hold:
+
+- **We always create the user.** If we then refuse the transaction, the user and the wallet stay. A mistyped ID gets an
+  account too, and staff move the money with two corrections.
+- **One ID is one user.** Two first transactions at once create one account. The tenant's login must send the same ID,
+  so that a later sign-in finds this account.
+- **We refuse a blocked or closed user,** who gets no second account.
+- **A deposit still needs the personal details.** Without them we refuse it, and the user stays.
+- **The transaction can name the user's affiliate,** because this user never signs up with us.
 
 ## Personal details
 
@@ -36,8 +56,8 @@ asks for them before the first deposit. Once we have verified the name, the user
   <img alt="Account states: open, closing, closed, blocked and deleted, and the moves between them" src="account-states-light.svg">
 </picture>
 
-The user service owns the state and sends each change to the transaction service, which keeps a copy. Bets still work
-while the user service is down.
+The user service owns the state and sends each change to the transaction service, which keeps a copy. Each change has a
+number, so an older one can't replace a newer one. Bets still work while the user service is down.
 
 **Blocked:** the user can sign in and see their history, but can't start a transaction. Open bets still settle.
 
