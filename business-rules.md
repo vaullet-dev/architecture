@@ -92,7 +92,5 @@ referrers earned. The [back office](paths/back-office/README.md#reports) shows h
 
 - Can a user move money between their own currencies, or send it to another user? Each needs a new money route.
   Proposal: not yet, and each transaction moves one currency.
-- Roles in the back office. Proposal: tenant staff set rules, approve withdrawals and correct balances, and our own
-  staff only read.
 
 [All paths](README.md#the-paths)

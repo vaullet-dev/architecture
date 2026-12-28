@@ -40,7 +40,8 @@ change the rest in the [back office](../back-office/README.md).
 
 ## How we keep tenants apart
 
-- **Logins:** one Keycloak server, with a realm for each tenant. The same email at two tenants gives two accounts.
+- **Logins:** one Keycloak server, with a realm for each tenant. Its users and its
+  [staff](../back-office/README.md#roles) share the realm. The same email at two tenants gives two accounts.
 - **Data:** one PostgreSQL schema for each tenant, in each service's database. The token names the tenant, and the
   service picks the schema at the start of each database transaction. If the code forgets, the query fails.
 - **Sign-in at the shop:** the shop's login system connects to its realm through OpenID Connect or SAML.

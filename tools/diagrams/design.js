@@ -460,24 +460,25 @@ function drawDesign() {
       p.text(500, 296, 'Each of the three remembers the last number it handled for each user.');
     });
 
-  picture('office', 1000, 538,
-    'One back office, as three people could see it. Support opens users and transactions. Marketing opens promo, fidelity, referral and reports. The owner opens these, workflows and settings. All of them go through one office backend, which answers 401 to someone who is not signed in and 403 to someone whose role does not allow the action. It calls the user, transaction, wallet, Promo, Fidelity and Referral services and the tenant manager, and each of them keeps its own settings and rules.',
+  picture('office', 1000, 632,
+    'One back office, and the pages each role opens. Support and the fraud reviewer open users and transactions. Finance opens users, transactions, fidelity and reports. The config admin opens workflows, settings, promo, fidelity, referral and reports. The super admin opens staff and users. All of them go through one office backend, which answers 401 to someone who is not signed in and 403 to someone whose role does not allow the action. It calls the user, transaction, wallet, Promo, Fidelity and Referral services and the tenant manager, and each of them keeps its own settings and rules.',
     p => {
-      const pages = [['Users', 'blue'], ['Transactions', 'orange'], ['Workflows', 'orange'], ['Settings', 'purple'], ['Promo', 'gray'], ['Fidelity', 'gray'], ['Referral', 'gray'], ['Reports', 'gray']];
-      p.title(4, 24, 'One back office, as three people could see it');
-      [['Support', pages.slice(0, 2)], ['Marketing', pages.slice(4)], ['Owner', pages]].forEach(([who, menu], w) => {
-        const x = 2 + w * 340;
-        p.action(x, 40, 316, 218, '');
-        p.text(x + 158, 68, who, 18, 'middle', undefined, 600);
-        menu.forEach(([name, color], i) => p.step(x + 12 + (i % 2) * 150, 82 + Math.floor(i / 2) * 42, 142, 36, color, name));
-        p.arrow([x + 158, 258], [x + 158, 306]);
+      const colors = { Users: 'blue', Transactions: 'orange', Workflows: 'orange', Settings: 'purple', Promo: 'gray', Fidelity: 'gray', Referral: 'gray', Reports: 'gray', Staff: 'blue' };
+      p.title(4, 24, 'One back office, and the pages each role opens');
+      [['Support', ['Users', 'Transactions']], ['Fraud reviewer', ['Users', 'Transactions']], ['Finance', ['Users', 'Transactions', 'Fidelity', 'Reports']],
+        ['Config admin', ['Workflows', 'Settings', 'Promo', 'Fidelity', 'Referral', 'Reports']], ['Super admin', ['Staff', 'Users']]].forEach(([who, menu], w) => {
+        const x = 2 + w * 201.5;
+        p.action(x, 40, 190, 312, '');
+        p.text(x + 95, 68, who, 18, 'middle', undefined, 600);
+        menu.forEach((name, i) => p.step(x + 12, 82 + i * 42, 166, 36, colors[name], name));
+        p.arrow([x + 95, 352], [x + 95, 400]);
       });
-      p.box(2, 308, 996, 74, 'gray', 'One office backend', 'not signed in: 401, your role does not allow it: 403');
+      p.box(2, 402, 996, 74, 'gray', 'One office backend', 'not signed in: 401, your role does not allow it: 403');
       [['User', 'blue'], ['Transaction', 'orange'], ['Wallet', 'green'], ['Tenant manager', 'purple'], ['Promo', 'gray'], ['Fidelity', 'gray'], ['Referral', 'gray']].forEach(([name, color], i) => {
-        p.arrow([68 + i * 144, 382], [68 + i * 144, 430]);
-        p.step(2 + i * 144, 432, 132, 58, color, name);
+        p.arrow([68 + i * 144, 476], [68 + i * 144, 524]);
+        p.step(2 + i * 144, 526, 132, 58, color, name);
       });
-      p.text(500, 526, 'Each service keeps its own settings and rules.');
+      p.text(500, 620, 'Each service keeps its own settings and rules.');
     });
 
   picture('reports', 1000, 340,

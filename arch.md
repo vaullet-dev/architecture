@@ -43,7 +43,7 @@ We decided these on 22 December 2026, for [step 1](step-1-plan.md):
 
 - **Tenant manager:** a service of its own creates tenants.
 - **Tenants apart:** each tenant has its own Keycloak realm, its own PostgreSQL schema in each service's database, and
-  its own subdomain. The same email at two tenants gives two accounts.
+  its own subdomain.
 - **Backend:** Java and Spring Boot, with our own wallet service on PostgreSQL.
 - **Frontends:** the user app in React, the back office in Angular.
 - **Calls between services:** REST.
@@ -74,17 +74,19 @@ And on the same day, for the parts around them:
 - **Message relay:** a service of ours carries the news. Kafka replaces it later.
 - **Promo, Fidelity and Referral** are three services. None of them touches a wallet or calls another one.
 - **Settings:** a tenant sets everything itself, and each service keeps its own settings.
-- **[Back office](paths/back-office/README.md):** one app with a page for each area, and one backend.
+- **[Back office](paths/back-office/README.md):** one app and one backend.
 - **Reports:** each service calculates its part, and the office backend caches the answers.
 
 We decided these on 25 and 28 December 2026, for [promo](paths/promo/README.md),
-[referral](paths/referral/README.md) and [fidelity](paths/fidelity/README.md):
+[referral](paths/referral/README.md), [fidelity](paths/fidelity/README.md) and
+[staff](paths/back-office/README.md#roles):
 
 - **A promo** is promo money in a promo wallet.
 - **Promo rules:** a tenant builds them in a wizard, and we hard-code none.
 - **Referral:** a user earns promo money by bringing others with a link.
 - **Fidelity:** a user earns points on transactions, and turns them into promo money or a gift. Points have one
   wallet, without a currency.
+- **Staff:** five fixed roles, in the same realm as the tenant's users.
 
 ## Features per service
 
