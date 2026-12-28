@@ -36,7 +36,7 @@ We design Vaullet one path at a time, and each path has its own page.
 | [Fidelity](paths/fidelity/README.md) | How a user earns points, and turns them into promo money or a gift | Agreed |
 | [Referral](paths/referral/README.md) | How a user earns promo money by bringing other users | Agreed |
 | [Message relay](paths/relay/README.md) | How Promo, Fidelity and Referral hear what happened | Agreed |
-| [Back office](paths/back-office/README.md) | What a tenant's staff see and set, their roles, and how reports work | Agreed, some proposals open |
+| [Back office](paths/back-office/README.md) | What a tenant's staff see and set, their roles, and how reports work | Agreed |
 
 ## The earlier version
 

@@ -1,7 +1,7 @@
 # Back office
 
 Where a tenant's staff follow everything and set their own rules. We agreed this on 24 December 2026 and added the
-[roles](#roles) on 28 December, except for the [proposals](#proposals). We haven't built any of it yet.
+[roles](#roles) on 28 December. We haven't built any of it yet.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="office-dark.svg">
@@ -43,7 +43,7 @@ version](../../docs/adr/006-authentication-and-identity.md#roles).
 
 | Role | What they do |
 |---|---|
-| Support | See users, their wallets and transactions, and change nothing |
+| Support | See users, their wallets and transactions. Change nothing, unless the tenant gives them a step |
 | Fraud reviewer | See the same, block and unblock users. Reviewing cases waits for the risk module |
 | Finance | See the same, approve withdrawals and corrections, send or refuse gifts, see reports |
 | Config admin | Change workflows, settings, promo rules, and the fidelity and referral definitions, see reports |
@@ -54,7 +54,12 @@ version](../../docs/adr/006-authentication-and-identity.md#roles).
 - **Each staff member needs an authenticator app.** They set it up when they first sign in.
 - **Nobody changes their own roles,** or turns off their own account.
 - **A correction above the tenant's limit needs two different people from Finance.** A super admin can't approve it.
+- **The tenant picks the role for each step that staff do in a
+  [workflow](../transaction/README.md#what-a-tenant-defines).** A new step starts with Finance. A shop can let Support
+  mark an order as picked up, for example. Corrections always stay with Finance.
+- **A config admin changes rules alone,** and we log each change.
 - **Staff have no wallet.**
+- **Our own staff can only read** a tenant's back office.
 
 ## Reports
 
@@ -84,17 +89,8 @@ service calculates its part. The office backend puts the parts together and cach
 Two pages in the user app: one where each referrer sees their link, the users they brought and what they earned, and one
 where users see and use their points.
 
-## Proposals
-
-We still have to agree on these:
-
-- **Finance handles withdrawals and gifts,** and sees reports. The config admin sees reports too.
-- **A config admin changes rules alone,** and we log each change.
-- **Our own staff can only read** a tenant's back office.
-
 ## Open questions
 
-- **Shop orders.** Someone has to mark an order as packed or picked up, and none of the five roles fits.
 - **The first super admin.** Proposal: our staff add one when they create the tenant.
 - **Where our own staff sign in,** because they belong to no tenant's realm.
 

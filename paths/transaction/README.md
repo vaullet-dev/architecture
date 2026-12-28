@@ -5,7 +5,7 @@ How a tenant defines its own transactions, and what happens when one moves on. W
 
 Transactions are the source of truth. Each one is a state machine, and the Wallet, Promo, Fidelity and Referral parts
 follow it. Our code knows no transaction type by name. Each tenant creates its own, such as a deposit, a bet or an
-order, and the transaction service keeps them.
+order.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="example-workflow-dark.svg">
@@ -26,8 +26,9 @@ holds or takes money, it also names the status for "not enough money".
 **Transitions.** A transition joins the status before to the status after. It says:
 
 - **What the wallet does:** hold, release, take, add or nothing.
-- **Who can make it:** one or more of the user, the tenant's system, staff, a second member of staff, an outside
-  provider such as the bank, or a timer. It can also happen right away.
+- **Who can make it:** one or more of the user, the tenant's system, staff in a [role](../back-office/README.md#roles)
+  that the tenant picks, a second member of staff, an outside provider such as the bank, or a timer. It can also happen
+  right away.
 - **An amount, if the tenant sets one.** Up to that amount it happens by itself, so small withdrawals can skip the
   review.
 
