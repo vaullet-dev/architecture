@@ -101,7 +101,7 @@ These actions have no steps yet: ask for a refund, use promo money, subscribe.
 ## Planned after the first version
 
 - **A payment provider** for top-ups with real money.
-- **The message relay and Promo,** then Fidelity and Referral.
+- **The message relay and Promo,** then Fidelity and Referral, with a notification service for emails.
 
 ## Open questions
 

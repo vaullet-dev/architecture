@@ -1,7 +1,7 @@
 # Referral path
 
-How a user earns promo money by bringing other users. We agreed this on 25 December 2026, and we
-haven't built any of it yet.
+How a user earns promo money by bringing other users. We agreed this on 25 December 2026 and updated it on 28 December.
+We haven't built any of it yet.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="referral-path-dark.svg">
@@ -34,8 +34,10 @@ at a time.
 
 ## The referral link
 
-- **We tell a user when they meet the condition,** and what they can earn. They can then send their link to friends.
-  Users who met it before the tenant built the definition hear about it too.
+- **We tell a user when they meet the condition,** in the app and by email, and say what they can earn. They can then
+  send their link to friends. Users who met it before the tenant built the definition hear about it too.
+- **A new notification service sends the email,** if the user has agreed to get emails. A tenant with its own app gets
+  the message through our API and shows it there.
 - **The first link counts.** If Marko opens Ana's link and then Iva's, he is Ana's referred user, unless Ana's link has
   run out.
 - **The browser remembers the link,** so Marko has to sign up in the same one.
@@ -74,7 +76,8 @@ These rules hold:
 
 ## Open questions
 
-- **How we tell the user** that they can invite others.
+- **The notification service.** We have to agree on who writes the texts and in which languages, where the service reads
+  the email address, which other messages it sends, and how it copes when thousands of users meet the condition at once.
 - **Misuse, in the risk module.** Marko can deposit and withdraw the same €100 many times, and Ana earns a percentage of
   each deposit. One person can also be both of them.
 - **A percentage that costs too much, also in the risk module.** In a game that pays back 96%, the tenant keeps 4% of
