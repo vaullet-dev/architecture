@@ -77,16 +77,19 @@ And on the same day, for the parts around them:
 - **[Back office](paths/back-office/README.md):** one app with a page for each area, and one backend.
 - **Reports:** each service calculates its part, and the office backend caches the answers.
 
-We decided these on 25 December 2026, for [promo](paths/promo/README.md) and [referral](paths/referral/README.md):
+We decided these on 25 and 28 December 2026, for [promo](paths/promo/README.md),
+[referral](paths/referral/README.md) and [fidelity](paths/fidelity/README.md):
 
-- **A promo** is promo money in the user's promo wallet.
-- **Promo rules:** a tenant builds them in a wizard, from four parts: when, if, then and limits. We hard-code none.
-- **Referral:** a user brings another user with a link, and earns a percentage of their transactions in promo money.
+- **A promo** is promo money in a promo wallet.
+- **Promo rules:** a tenant builds them in a wizard, and we hard-code none.
+- **Referral:** a user earns promo money by bringing others with a link.
+- **Fidelity:** a user earns points on transactions, and turns them into promo money or a gift. Points have one
+  wallet, without a currency.
 
 ## Features per service
 
-Each action the end user takes follows a path of steps. Steps that do the same job belong to one service, and a service
-has the same colour in each picture.
+Each action follows a path of steps. Steps that do the same job belong to one service, which has the same colour in each
+picture.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/design/features-per-service-dark.svg">
@@ -96,7 +99,7 @@ has the same colour in each picture.
 The first version serves betting platforms, and deposits use test money. The
 [transaction path](paths/transaction/README.md) shows a withdrawal from start to end.
 
-These actions have no steps yet: ask for a refund, use promo money, subscribe.
+These actions have no steps yet: ask for a refund, subscribe.
 
 ## Planned after the first version
 

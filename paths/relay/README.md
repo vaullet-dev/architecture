@@ -34,9 +34,9 @@ later. The names in the picture stand in for user IDs.
 
 ## What the three services do
 
-- **[Promo](../promo/README.md)** gives promos and counts bets, **Fidelity** adds points, and
-  **[Referral](../referral/README.md)** adds up what referrers earn.
-- **They never touch a wallet.** To give promo money, Promo and Referral start a transaction with a type that the
+- **[Promo](../promo/README.md)** gives promos and counts bets, **[Fidelity](../fidelity/README.md)** adds up points,
+  and **[Referral](../referral/README.md)** adds up what referrers earn.
+- **They never touch a wallet.** To move promo money or points, they start a transaction with a type that the
   tenant picked, and wait for the answer.
 - **They never call each other.**
 - **They use the rule that was valid when the transaction started.** Each one keeps the tenant's rules for its part, in

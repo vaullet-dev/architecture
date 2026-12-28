@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 580" width="1300" height="580" role="img" aria-label="Six fidelity paths. A user makes a transaction: the transaction service closes it as done, and Fidelity adds its points to the period. The period ends: Fidelity adds up the points, the transaction service starts a transaction, and the wallet service adds them to the points wallet. A user wants promo money: Fidelity checks the price, the transaction service starts a transaction, and the wallet service takes the points and adds the promo money. A user wants a gift: Fidelity checks the price, the transaction service starts a transaction, and the wallet service holds the points. Staff send the gift: the transaction service sets it to sent, and the wallet service takes the points. Points expire or are taken back: Fidelity works out how many, the transaction service starts a transaction, and the wallet service takes what is left." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#f0f6fc" stroke-width="1.8"/></marker></defs>
+<rect x="2" y="2" width="200" height="64" rx="8" fill="none" stroke="#f0f6fc" stroke-width="2"/>
+<text x="102" y="29" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle">User’s</text>
+<text x="102" y="51" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle">transaction</text>
+<path d="M202 34L250 34" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="252" y="2" width="220" height="64" rx="8" fill="#f28c5c"/>
+<text x="362" y="29" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Close it</text>
+<text x="362" y="51" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">as done</text>
+<rect x="512" y="2" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="622" y="29" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Add its points</text>
+<text x="622" y="51" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">to the period</text>
+<path d="M472 34L510 34" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2" y="90" width="200" height="64" rx="8" fill="none" stroke="#f0f6fc" stroke-width="2"/>
+<text x="102" y="117" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle">The period</text>
+<text x="102" y="139" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle">ends</text>
+<path d="M202 122L250 122" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="252" y="90" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="362" y="117" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Add up</text>
+<text x="362" y="139" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">the points</text>
+<rect x="512" y="90" width="220" height="64" rx="8" fill="#f28c5c"/>
+<text x="622" y="117" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Start a</text>
+<text x="622" y="139" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">transaction</text>
+<path d="M472 122L510 122" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="772" y="90" width="220" height="64" rx="8" fill="#57c957"/>
+<text x="882" y="117" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">3. Add them to the</text>
+<text x="882" y="139" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">points wallet</text>
+<path d="M732 122L770 122" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2" y="178" width="200" height="64" rx="8" fill="none" stroke="#f0f6fc" stroke-width="2"/>
+<text x="102" y="205" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle">User wants</text>
+<text x="102" y="227" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle">promo money</text>
+<path d="M202 210L250 210" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="252" y="178" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="362" y="216" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Check the price</text>
+<rect x="512" y="178" width="220" height="64" rx="8" fill="#f28c5c"/>
+<text x="622" y="205" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Start a</text>
+<text x="622" y="227" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">transaction</text>
+<path d="M472 210L510 210" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="772" y="178" width="220" height="64" rx="8" fill="#57c957"/>
+<text x="882" y="205" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">3. Take points,</text>
+<text x="882" y="227" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">add promo money</text>
+<path d="M732 210L770 210" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2" y="266" width="200" height="64" rx="8" fill="none" stroke="#f0f6fc" stroke-width="2"/>
+<text x="102" y="293" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle">User wants</text>
+<text x="102" y="315" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle">a gift</text>
+<path d="M202 298L250 298" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="252" y="266" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="362" y="304" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Check the price</text>
+<rect x="512" y="266" width="220" height="64" rx="8" fill="#f28c5c"/>
+<text x="622" y="293" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Start a</text>
+<text x="622" y="315" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">transaction</text>
+<path d="M472 298L510 298" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="772" y="266" width="220" height="64" rx="8" fill="#57c957"/>
+<text x="882" y="304" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">3. Hold the points</text>
+<path d="M732 298L770 298" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2" y="354" width="200" height="64" rx="8" fill="none" stroke="#f0f6fc" stroke-width="2"/>
+<text x="102" y="381" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle">Staff send</text>
+<text x="102" y="403" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle">the gift</text>
+<path d="M202 386L250 386" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="252" y="354" width="220" height="64" rx="8" fill="#f28c5c"/>
+<text x="362" y="392" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Set to sent</text>
+<rect x="512" y="354" width="220" height="64" rx="8" fill="#57c957"/>
+<text x="622" y="392" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Take the points</text>
+<path d="M472 386L510 386" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2" y="442" width="200" height="64" rx="8" fill="none" stroke="#f0f6fc" stroke-width="2"/>
+<text x="102" y="469" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle">Points expire or</text>
+<text x="102" y="491" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle">are taken back</text>
+<path d="M202 474L250 474" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="252" y="442" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="362" y="469" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Work out</text>
+<text x="362" y="491" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">how many</text>
+<rect x="512" y="442" width="220" height="64" rx="8" fill="#f28c5c"/>
+<text x="622" y="469" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Start a</text>
+<text x="622" y="491" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">transaction</text>
+<path d="M472 474L510 474" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="772" y="442" width="220" height="64" rx="8" fill="#57c957"/>
+<text x="882" y="480" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">3. Take what’s left</text>
+<path d="M732 474L770 474" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2" y="538" width="200" height="40" rx="8" fill="#f28c5c"/>
+<text x="102" y="564" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Transaction service</text>
+<rect x="222" y="538" width="200" height="40" rx="8" fill="#57c957"/>
+<text x="322" y="564" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Wallet service</text>
+<rect x="442" y="538" width="200" height="40" rx="8" fill="#c4c4c4"/>
+<text x="542" y="564" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Fidelity</text>
+</svg>

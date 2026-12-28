@@ -318,6 +318,17 @@ function drawDesign() {
       [['The period', 'ends'], ['gray', '1. Work out', 'the percentage'], ['orange', '2. Start a', 'transaction'], ['green', '3. Add it to the', 'promo wallet']],
     ]));
 
+  picture('fidelity-path', 1300, 580,
+    'Six fidelity paths. A user makes a transaction: the transaction service closes it as done, and Fidelity adds its points to the period. The period ends: Fidelity adds up the points, the transaction service starts a transaction, and the wallet service adds them to the points wallet. A user wants promo money: Fidelity checks the price, the transaction service starts a transaction, and the wallet service takes the points and adds the promo money. A user wants a gift: Fidelity checks the price, the transaction service starts a transaction, and the wallet service holds the points. Staff send the gift: the transaction service sets it to sent, and the wallet service takes the points. Points expire or are taken back: Fidelity works out how many, the transaction service starts a transaction, and the wallet service takes what is left.',
+    p => actionPaths(p, 538, [['orange', 'Transaction service'], ['green', 'Wallet service'], ['gray', 'Fidelity']], [
+      [['User’s', 'transaction'], ['orange', '1. Close it', 'as done'], ['gray', '2. Add its points', 'to the period']],
+      [['The period', 'ends'], ['gray', '1. Add up', 'the points'], ['orange', '2. Start a', 'transaction'], ['green', '3. Add them to the', 'points wallet']],
+      [['User wants', 'promo money'], ['gray', '1. Check the price'], ['orange', '2. Start a', 'transaction'], ['green', '3. Take points,', 'add promo money']],
+      [['User wants', 'a gift'], ['gray', '1. Check the price'], ['orange', '2. Start a', 'transaction'], ['green', '3. Hold the points']],
+      [['Staff send', 'the gift'], ['orange', '1. Set to sent'], ['green', '2. Take the points']],
+      [['Points expire or', 'are taken back'], ['gray', '1. Work out', 'how many'], ['orange', '2. Start a', 'transaction'], ['green', '3. Take what’s left']],
+    ]));
+
   picture('money-routes', 1000, 560,
     'Every way money can move between a user\'s two wallets and the tenant\'s side. From the start, cash goes to and from the bank, the house and corrections. Later, with promos, promo money goes to and from the house, corrections and the promo budget, and a promo becomes cash once the user has bet it often enough. Promo money never reaches the bank.',
     p => {
@@ -390,7 +401,7 @@ function drawDesign() {
     });
 
   picture('service-calls', 1000, 524,
-    'How the services talk. The user, transaction and wallet services call each other and wait for the answer. The transaction service asks the user service to create a new user, the user service tells it each account state and asks for the payout, the user service opens and closes wallets, and the transaction service has the wallet service hold, take, release or add money. The transaction service sends each transition to the message relay, and the user service sends new users with their referrer, sign-ins and birthdays. Referral, Fidelity and Promo read from the relay, and nobody waits for them. To give promo money, Promo and Referral start a transaction.',
+    'How the services talk. The user, transaction and wallet services call each other and wait for the answer. The transaction service asks the user service to create a new user, the user service tells it each account state and asks for the payout, the user service opens and closes wallets, and the transaction service has the wallet service hold, take, release or add money. The transaction service sends each transition to the message relay, and the user service sends new users with their referrer, sign-ins and birthdays. Referral, Fidelity and Promo read from the relay, and nobody waits for them. To give promo money or points, Promo, Referral and Fidelity start a transaction.',
     p => {
       p.box(20, 62, 190, 84, 'blue', 'User service');
       p.box(405, 62, 200, 84, 'orange', 'Transaction service');
@@ -416,7 +427,8 @@ function drawDesign() {
       });
       p.arrow([770, 416], [830, 416], [830, 190], [570, 190], [570, 148]);
       p.arrow([320, 448], [320, 470], [830, 470], [830, 190], [570, 190], [570, 148]);
-      ['to give promo', 'money, Promo', 'and Referral start', 'a transaction'].forEach((row, i) => p.text(842, 279.5 + i * 21, row, 16, 'start'));
+      p.arrow([505, 448], [505, 470], [830, 470], [830, 190], [570, 190], [570, 148]);
+      ['to give points or', 'promo money, all', 'three start', 'a transaction'].forEach((row, i) => p.text(842, 279.5 + i * 21, row, 16, 'start'));
       p.arrow([240, 506], [300, 506]);
       p.text(312, 511, 'waits for the answer', 16, 'start');
       p.later([530, 506], [590, 506]);

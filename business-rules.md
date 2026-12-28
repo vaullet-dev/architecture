@@ -26,7 +26,7 @@ Our staff pick a tenant's setup when they create it. The tenant sets the rest it
 - its time zone, which decides when a day starts in reports and promo rules;
 - the amount above which a second person must approve a correction;
 - how long we keep a closed account's records, 5 years if it sets nothing;
-- its promo rules, fidelity rate and referral definition;
+- its promo rules, and its fidelity and referral definitions;
 - its game providers, and later its payment providers;
 - its transaction types, statuses, transitions and time limits, as the
   [transaction path](paths/transaction/README.md) describes;
@@ -52,8 +52,8 @@ shows the steps.
 
 ## Money
 
-- A user can hold several currencies, with a cash wallet and a promo wallet for each. Points get their own type of
-  wallet.
+- A user can hold several currencies, with a cash wallet and a promo wallet for each. Points have
+  one wallet, without a currency.
 - Bets and payments use cash first, then promo money. A tenant can choose cash only or promo only for a type. A win is
   split the same way as its bet.
 - If a bank takes back a deposit that the user has spent, we refuse the reversal and staff settle it.
@@ -69,8 +69,9 @@ a promo, such as a withdrawal. The [promo path](paths/promo/README.md) shows how
 
 ## Fidelity
 
-Users earn points on completed transactions, at the tenant's rate. Points expire. Users spend them on promos, or as a
-discount in a shop. Tiers come later.
+Users earn points on completed transactions, at the tenant's rate. In the app they turn points into promo money, or ask
+for a gift from the tenant's list. Points expire after the time that the tenant sets. The tenant sets this up in a
+wizard, and the [fidelity path](paths/fidelity/README.md) shows how it works. Tiers come later.
 
 ## Referral
 

@@ -28,7 +28,7 @@ All pages share one backend, because few people use a back office at the same ti
 | Workflows | Build types, statuses and transitions | Transaction service |
 | Users | See an account with its wallets, promos and points, block it or reopen it | User service, and the others for their part |
 | Promo | Build [promo rules](../promo/README.md#the-wizard) in a wizard, see the running promos and what each rule has cost | Promo |
-| Fidelity | Set the rate and when points expire, see the points that users still have | Fidelity |
+| Fidelity | Build the [fidelity definition](../fidelity/README.md#the-fidelity-wizard) in a wizard, send or refuse gifts, see the points that users still have | Fidelity |
 | Referral | Build the [referral definition](../referral/README.md#the-referral-wizard) in a wizard, see each referrer's users and what they earned | Referral |
 | Reports | Pick what to count and how to split it | All of them |
 | Settings | Set the currencies, the time zone and how long we keep records | Tenant manager |
@@ -60,7 +60,8 @@ service calculates its part. The office backend puts the parts together and cach
 
 ## Later
 
-A page in the user app, where each referrer sees their link, the users they brought and what they earned.
+Two pages in the user app: one where each referrer sees their link, the users they brought and what they earned, and one
+where users see and use their points.
 
 ## Open questions
 
