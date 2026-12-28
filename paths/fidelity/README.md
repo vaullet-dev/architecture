@@ -1,7 +1,7 @@
 # Fidelity path
 
-How a user earns points, and turns them into promo money or a gift. We agreed this on 28 December 2026, except for the
-[proposals](#proposals), and we haven't built any of it yet.
+How a user earns points, and turns them into promo money or a gift. We agreed this on 28 December 2026, and we
+haven't built any of it yet.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="fidelity-path-dark.svg">
@@ -12,7 +12,8 @@ Read each row from left to right. The colour shows which service does the step.
 
 ## The fidelity wizard
 
-The tenant builds a fidelity definition in a wizard in the [back office](../back-office/README.md):
+The tenant builds one fidelity definition in a wizard in the [back office](../back-office/README.md). Only one is active
+at a time.
 
 | What the tenant sets | Example |
 |---|---|
@@ -20,7 +21,8 @@ The tenant builds a fidelity definition in a wizard in the [back office](../back
 | The period | A day |
 | When points expire | After 12 months |
 | The price of promo money in each currency, and the fewest points a user can turn in | 100 points for €1, from 500 points |
-| The gifts, and the price of each | A T-shirt for 500 points |
+| The end date, bets and limit on cash for that promo money, as in a [promo rule](../promo/README.md#the-wizard) | It ends after 30 days, and the user must bet it 5 times |
+| The gifts, with the price of each and how many there are | 40 T-shirts, for 500 points each |
 
 ## How a user earns points
 
@@ -29,7 +31,12 @@ The tenant builds a fidelity definition in a wizard in the [back office](../back
    user's points wallet as one amount.
 
 Only transactions earn points. For a birthday or a sign-in, the tenant can build a [promo
-rule](../promo/README.md#what-can-start-a-rule).
+rule](../promo/README.md#what-can-start-a-rule). These rules hold:
+
+- **Only cash earns points.** For a €10 bet paid with €6 cash and €4 promo money, the €6 count. A purchase copied from a
+  shop counts in full.
+- **Parts of a point carry over** to the next period.
+- **The app shows the points that are on their way** before the period ends.
 
 A user has **one points wallet** for all currencies. The [wallet service](../wallet/README.md#points) keeps it.
 
@@ -38,15 +45,17 @@ A user has **one points wallet** for all currencies. The [wallet service](../wal
 The user decides in the app when to use points, and how many:
 
 - **Promo money.** The user picks the currency. One transaction takes the points and adds the promo money, so nobody
-  loses points without getting the money.
+  loses points without getting the money. From there it's like any [promo](../promo/README.md), and Promo counts the
+  bets.
 - **A gift.** We hold the points while staff arrange pickup or delivery with the user. Staff then mark the gift as sent,
   and we take the points. If they refuse, the user gets the points back. We store no address.
+  Fidelity counts the stock down with each request, and up again if staff refuse.
 
 The oldest points go first.
 
 ## How points end
 
-- **They expire** after the time that the tenant set.
+- **They expire** after the time that the tenant set, counting from the day they reach the wallet.
 - **We take them back** if the deposit that earned them is reversed. If the user has spent some, we take what's left of
   that period's points. The wallet never goes below zero, so the tenant loses the rest.
 
@@ -66,20 +75,6 @@ The oldest points go first.
 | points budget → points wallet | The period ends |
 | points wallet → points budget | Staff send a gift, or points expire or are taken back |
 | points wallet → points budget, with promo budget → promo wallet | The user turns points into promo money |
-
-## Proposals
-
-We still have to agree on these:
-
-- **Promo money from points works like any [promo](../promo/README.md).** The tenant sets the end date, bets and limit
-  on cash in the wizard, and Promo counts the bets.
-- **Only cash earns points.** For a €10 bet paid with €6 cash and €4 promo money, the €6 count. A purchase copied from a
-  shop counts in full.
-- **One definition is active at a time.**
-- **Points expire counting from the day they reach the wallet.**
-- **Parts of a point carry over** to the next period.
-- **Each gift has a number in stock.** Fidelity counts it down with each request, and up again if staff refuse.
-- **The app shows the points that are on their way** before the period ends.
 
 ## Open questions
 
