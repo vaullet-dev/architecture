@@ -20,11 +20,11 @@ The services, and how they talk to each other and to the outer world:
   <img alt="Game providers and banks reach the transaction service through the adapter. The user and transaction services call each other and the wallet service, and Referral, Fidelity, Promo and notifications use the message relay" src="docs/design/service-calls-light.svg">
 </picture>
 
-Everything that runs, from the apps down to the databases:
+Everything that runs, with the apps on the left and the databases below:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/design/system-design-dark.svg">
-  <img alt="The whole system: people and outside systems, Traefik, the API gateway, office backend, adapter and tenant manager, the core services with the message relay, three PostgreSQL servers, and shared tools such as Keycloak and monitoring" src="docs/design/system-design-light.svg">
+  <img alt="The whole system: apps and outside systems, Traefik, the API gateway, office backend, adapter and tenant manager, the core services with the message relay, three PostgreSQL servers, and shared tools such as Keycloak and monitoring" src="docs/design/system-design-light.svg">
 </picture>
 
 [The architecture page](arch.md) explains both and shows which service does each step. The

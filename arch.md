@@ -5,10 +5,10 @@ This is the high-level design of the new Vaullet, on one page. It is a draft, an
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/design/system-design-dark.svg">
-  <img alt="The whole system: people and outside systems, Traefik, the API gateway, office backend, adapter and tenant manager, the core services with the message relay, three PostgreSQL servers, and shared tools such as Keycloak and monitoring" src="docs/design/system-design-light.svg">
+  <img alt="The whole system: apps and outside systems, Traefik, the API gateway, office backend, adapter and tenant manager, the core services with the message relay, three PostgreSQL servers, and shared tools such as Keycloak and monitoring" src="docs/design/system-design-light.svg">
 </picture>
 
-A request goes from the top down. The user app signs the user in through Keycloak, our IAM (identity and access
+A request goes from left to right. The user app signs the user in through Keycloak, our IAM (identity and access
 management), and sends a token with each request. The [API gateway](paths/service-calls/README.md#the-api-gateway)
 checks it and picks the service. The user service opens and closes accounts and tells the transaction service each
 account's state. Only the wallet service changes balances. The [tenant manager](paths/tenant/README.md) creates tenants
