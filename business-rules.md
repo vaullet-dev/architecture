@@ -24,14 +24,14 @@ Our staff pick a tenant's setup when they create it. The tenant sets the rest it
 - where its users sign in, for a shop on our backend;
 - the currencies its users can hold, and the default one;
 - its time zone, which decides when a day starts in reports and promo rules;
-- the amount above which a second person must approve a correction;
+- the amount of money, and of points, above which a second person must approve a correction;
 - how long we keep a closed account's records, 5 years if it sets nothing;
 - its languages, the address for its emails, and its messages;
 - its promo rules, and its fidelity and referral definitions;
 - its game providers, and later its payment providers;
 - its transaction types, statuses, transitions and time limits, as the
   [transaction path](paths/transaction/README.md) describes;
-- which of those types pays out a closing account.
+- which of those types pay out a closing account and take back its promo money and points.
 
 We store each change as a new version. A transaction runs to the end under the version it started with, and its promos,
 points and referral percentage follow the rules of that same moment.
@@ -48,8 +48,12 @@ the user earns meanwhile [waits](paths/user/README.md#account-states).
 A tenant can send a transaction for a user we don't know. We [create the
 user](paths/user/README.md#a-user-who-arrives-with-a-transaction) first, with a wallet.
 
-A user who closes an account gets the cash paid out. Promo money and points go back to the tenant. The
+A user who closes an account gets the cash paid out. At the same moment promo money and points go back to the tenant,
+and what we haven't paid the user yet ends too. None of it comes back if staff reopen the account. The
 [user path](paths/user/README.md#how-an-account-closes) shows the steps.
+
+If Promo is down for the 24 hours before the payout, a promo that was about to become cash is lost. Staff can reopen the
+account and correct that.
 
 ## Money
 
@@ -98,9 +102,5 @@ referrers earned. The [back office](paths/back-office/README.md#reports) shows h
 
 - Can a user move money between their own currencies, or send it to another user? Each needs a new money route.
   Proposal: not yet, and each transaction moves one currency.
-- When does a closing account lose its promo money and points? Proposal: when the payout starts, so a user who cancels
-  keeps them. The user service starts that transaction, so closing doesn't wait for Promo or Fidelity. What we haven't
-  paid the user yet ends too, and nothing comes back if staff reopen the account. If Promo is down for the 24 hours
-  before, a promo that was about to become cash is lost.
 
 [All paths](README.md#the-paths)

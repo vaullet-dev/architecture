@@ -34,6 +34,7 @@ address, still come from Keycloak, with the same sender and language.
 - **Offers go out only in the hours that the tenant sets,** in its time zone, and bit by bit. Money and account emails
   never wait.
 - **Emails come from our address, with the tenant's name,** until the tenant has set up its own domain for them.
+- **A tenant can't change the texts of Keycloak's emails,** because a mistake there could lock users out.
 - **The tenant sets how long the app shows a message.** A new tenant starts with 90 days.
 - **A config admin changes all of this in the [back office](../back-office/README.md#pages),** and we log each change.
   They can send themselves a test first.
@@ -53,8 +54,6 @@ address, still come from Keycloak, with the same sender and language.
 
 ## Open questions
 
-- **The texts of Keycloak's emails.** Proposal: a tenant can't change them, because a mistake there could lock users
-  out.
 - **Text messages and phone notifications.** The earlier version planned them, and we leave them for later.
 
 [All paths](../../README.md#the-paths)

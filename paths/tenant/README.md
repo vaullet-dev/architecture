@@ -37,7 +37,7 @@ change the rest in the [back office](../back-office/README.md).
 | Service | Settings |
 |---|---|
 | Tenant manager | The basics: setup, where users sign in, currencies, languages, time zone, the address that emails come from, how long we keep records, game providers |
-| Transaction service | Types, statuses, transitions, time limits, the limit for corrections, the type that pays out a closing account |
+| Transaction service | Types, statuses, transitions, time limits, the limits for corrections in money and in points, the types that close an account |
 | Promo, Fidelity, Referral | Promo rules, the fidelity and referral definitions |
 | Notification service | Texts, which messages are on, the hours for offers, how long the app shows a message |
 
@@ -59,8 +59,8 @@ back up and restore one tenant alone.
 
 ## Open questions
 
-- **How the command line tool reaches the tenant manager.** Proposal: through an SSH tunnel, as we reach our other
-  internal services today.
+- **How the command line tool reaches the tenant manager.** We check this again later. One way is an SSH tunnel, as we
+  reach our other internal services today.
 - **Certificates:** one wildcard certificate for `*.vaullet.dev` needs access to the DNS provider's API.
 
 [All paths](../../README.md#the-paths)

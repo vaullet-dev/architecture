@@ -20,7 +20,7 @@ at a time.
 | Which of its own transaction types earn points, and the rate for each type and currency | 1 point for each €1 bet, or for each 120 dinars |
 | The period | A day |
 | When points expire | After 12 months |
-| The extra days for points that run out while staff arrange a gift, if they then refuse it | 30 days |
+| The extra days for points that come back after a refused gift. A new definition starts with 30 | 30 days |
 | The price of promo money in each currency, and the fewest points a user can turn in | 100 points for €1, from 500 points |
 | The end date, bets and limit on cash for that promo money, as in a [promo rule](../promo/README.md#the-wizard) | It ends after 30 days, and the user must bet it 5 times |
 | The gifts, with the price of each and how many there are | 40 T-shirts, for 500 points each |
@@ -58,9 +58,10 @@ The oldest points go first.
 
 - **They expire** after the time that the tenant set, counting from the day they reach the wallet. The user [hears about
   it](../notification/README.md#messages) before.
-- **Points held for a gift stay good for it,** even if their time runs out. If staff refuse the gift, the user gets them
-  back for the extra days that the tenant set.
-- **They go back to the tenant** when the user [closes the account](../user/README.md#how-an-account-closes).
+- **Points held for a gift stay good for it,** even if their time runs out. If staff refuse the gift, the points that
+  come back last at least the extra days that the tenant set.
+- **They go back to the tenant** when the user [closes the account](../user/README.md#how-an-account-closes). Points
+  that are still on their way end too.
 - **If staff [block](../user/README.md#account-states) the user,** points keep their end dates. New ones wait until
   staff unblock the account.
 - **We take them back** if the deposit that earned them is reversed. If the user has spent some, we take what's left of
@@ -82,16 +83,13 @@ The oldest points go first.
 | points budget → points wallet | The period ends |
 | points wallet → points budget | Staff send a gift, points expire or are taken back, or the user closes the account |
 | points wallet → points budget, with promo budget → promo wallet | The user turns points into promo money |
-| corrections → points wallet, points wallet → corrections | Finance corrects points, in the same way as [cash](../wallet/README.md#reversals-and-corrections) |
+| corrections → points wallet, points wallet → corrections | Finance corrects points, in the same way as [cash](../wallet/README.md#reversals-and-corrections), with a limit in points |
 
 ## Open questions
 
 - **Misuse, in the risk module.** Someone can deposit and withdraw the same €100 many times to collect points.
 - **The total cost, also in the risk module.** At 1 point for €1 and 100 points for €1, points cost 1% of bets, on top
   of promos and referral. In a game that pays back 96%, the tenant keeps 4%.
-- **The limit for correcting points.** Proposal: the tenant sets one in points, next to the one for cash.
-- **The extra days after a refused gift.** Proposal: a new definition starts with 30, and points with less time left get
-  them too.
 - **Starting late.** Fidelity has to [learn the past](../relay/README.md#open-questions) too.
 - **Tiers** come later.
 

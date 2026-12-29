@@ -81,15 +81,16 @@ birthday, so Promo stores no birth dates. A user who hasn't entered one gets no 
 
 ## Money routes
 
-The [picture on the transaction page](../transaction/README.md#money-routes) shows these too. Promo starts them.
-Referral uses the first one to [pay a referrer](../referral/README.md#how-we-pay-it), and Fidelity to [turn points into
-promo money](../fidelity/README.md#points-routes):
+The [picture on the transaction page](../transaction/README.md#money-routes) shows these too. Promo starts them, and the
+user service the last one when an account closes. Referral uses the first one to
+[pay a referrer](../referral/README.md#how-we-pay-it), and Fidelity to
+[turn points into promo money](../fidelity/README.md#points-routes):
 
 | Route | When |
 |---|---|
 | promo budget → promo wallet | Promo gives a promo |
 | promo wallet → cash | The user has bet the promo often enough |
-| promo wallet → promo budget | The promo runs out or is cancelled |
+| promo wallet → promo budget | The promo runs out or is cancelled, or the account closes |
 
 ## Open questions
 

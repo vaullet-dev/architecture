@@ -69,7 +69,7 @@ reversal fails and the deposit stays completed. Staff see it in the back office 
 
 **A correction** needs a written reason, and the user sees it in their history. Each tenant sets a limit, and above it a
 second person must approve. A limit of zero means two people each time. Staff correct
-[points](../fidelity/README.md#points-routes) in the same way.
+[points](../fidelity/README.md#points-routes) in the same way, with a limit in points.
 
 ## Promo money
 
@@ -90,8 +90,8 @@ Step 1 has no [points](../fidelity/README.md) either. A points wallet works like
 
 - **It holds several amounts,** one for each period, and tracks what is left of each one and when it ends.
 - **The oldest points go first.**
-- **A gift holds points,** and a refused gift returns exactly those. Points that have run out meanwhile get
-  [extra days](../fidelity/README.md#how-points-end).
+- **A gift holds points,** and a refused gift returns exactly those. They then last at least the
+  [extra days](../fidelity/README.md#how-points-end) that the tenant set.
 
 ## Before real money
 

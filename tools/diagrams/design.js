@@ -220,7 +220,7 @@ function drawDesign() {
     });
 
   picture('user-path', 1300, 772,
-    'Seven user paths. Register: Keycloak creates the login and confirms the email, the user service creates the user, the wallet service opens the wallet. Sign in: Keycloak checks the login, the user service finds or creates the user, the wallet service reads the wallet. Add details: the user service saves the name and birth date. Reset password or change login: Keycloak confirms the identity, then saves the change. Close account: Keycloak asks for a new sign-in, the user service sets the account to closing, the transaction service stops new bets and settles open ones, then pays the money out, the wallet service closes the wallet if it is empty, Keycloak disables the login, the user service sets the account to closed. Reopen account, by staff: the user service checks that records still exist, the wallet service reopens the wallet, the transaction service allows new transactions, Keycloak enables the login. Block account, by staff: the user service sets the account to blocked, the transaction service refuses new transactions.',
+    'Seven user paths. Register: Keycloak creates the login and confirms the email, the user service creates the user, the wallet service opens the wallet. Sign in: Keycloak checks the login, the user service finds or creates the user, the wallet service reads the wallet. Add details: the user service saves the name and birth date. Reset password or change login: Keycloak confirms the identity, then saves the change. Close account: Keycloak asks for a new sign-in, the user service sets the account to closing, the transaction service stops new bets and settles open ones, then pays out the cash and ends promos and points, the wallet service closes the wallet if it is empty, Keycloak disables the login, the user service sets the account to closed. Reopen account, by staff: the user service checks that records still exist, the wallet service reopens the wallet, the transaction service allows new transactions, Keycloak enables the login. Block account, by staff: the user service sets the account to blocked, the transaction service refuses new transactions.',
     p => {
       const x = i => 252 + 260 * i;
       const row = (y, steps) => steps.forEach(([color, ...words], i) => {
@@ -236,7 +236,7 @@ function drawDesign() {
       path(90, ['Sign in'], ['gray', '1. Check login'], ['blue', '2. Find user,', 'or create it'], ['green', '3. Read wallet']);
       path(178, ['Add details'], ['blue', '1. Save name', 'and birth date']);
       path(266, ['Reset password,', 'change login'], ['gray', '1. Confirm identity'], ['gray', '2. Save change']);
-      path(354, ['Close account'], ['gray', '1. Sign in again'], ['blue', '2. Set to closing'], ['orange', '3. Stop new bets,', 'settle open ones'], ['orange', '4. Pay the', 'money out']);
+      path(354, ['Close account'], ['gray', '1. Sign in again'], ['blue', '2. Set to closing'], ['orange', '3. Stop new bets,', 'settle open ones'], ['orange', '4. Pay out cash,', 'end promos, points']);
       row(458, [['green', '5. Close wallet,', 'if empty'], ['gray', '6. Disable login'], ['blue', '7. Set to closed']]);
       p.arrow([x(3) + 110, 418], [x(3) + 110, 438], [x(0) + 110, 438], [x(0) + 110, 456]);
       path(546, ['Reopen account', '(by staff)'], ['blue', '1. Check records', 'still exist'], ['green', '2. Reopen wallet'], ['orange', '3. Allow new', 'transactions'], ['gray', '4. Enable login']);

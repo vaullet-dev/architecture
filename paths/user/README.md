@@ -8,7 +8,7 @@ built any of it yet.
   <img alt="The user paths, one per row: register, sign in, add details, reset password or change login, close account, reopen account and block account, with the numbered steps that Keycloak and the user, transaction and wallet services do" src="user-path-light.svg">
 </picture>
 
-The colour shows which service does the step. Keycloak does everything about the login, on its own pages.
+Keycloak does everything about the login, on its own pages.
 
 ## How an account and its wallet open
 
@@ -20,8 +20,7 @@ The colour shows which service does the step. Keycloak does everything about the
 - **Register and sign in end in the same request.** If a user leaves before the wallet opens, the next sign-in opens it.
 - **The first wallet holds cash in the tenant's default currency.** The [wallet
   path](../wallet/README.md#what-a-wallet-is) shows when the others open.
-- **A [referral link](../referral/README.md) names the referrer.** The user service saves it with the new user, and it
-  never changes.
+- **A [referral link](../referral/README.md) names the referrer,** and the user service saves it for good.
 - **The user ID comes from the token.** Nobody can open or read a wallet for someone else. Only the tenant's own system
   can, for that tenant's users.
 - **Each step is safe to repeat.** The database allows one cash wallet for each user and currency, so nobody gets two.
@@ -71,7 +70,8 @@ and points keep their end dates, and new earnings wait until staff unblock the a
 3. After 24 hours with nothing held, not even points for a gift, we pay out the cash: one payout for each currency, with
    the [transaction type](../transaction/README.md#what-a-tenant-defines) that the tenant picked for this. A win can
    arrive after its bet has settled, so we don't start sooner. Promo money and points
-   [go back to the tenant](../../business-rules.md#open-questions).
+   [go back to the tenant](../../business-rules.md#users) at the same moment. The user service starts that too, so
+   closing doesn't wait for Promo or Fidelity.
 4. The wallet service closes all the user's wallets together. It refuses if anything is left or held.
 5. The user service disables the login, and the account is "closed".
 
@@ -81,8 +81,7 @@ While it runs:
 - **If a payout fails,** or the user has no withdrawal method, the account stays in "closing" and the tenant's staff
   handle it. The money stays the user's.
 - **If staff block the account,** the payout waits. When they unblock it, closing continues.
-- **A retry is safe.** The user service remembers each finished step. Asking again for the same payout returns the first
-  one.
+- **A retry is safe.** The user service remembers each finished step, and a payout can't start twice.
 
 ## After closing
 
