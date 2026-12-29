@@ -16,7 +16,7 @@ paying tenant. This plan is a draft, and we haven't built any of it yet.
   history and close the account.
 - **A [back office](paths/back-office/README.md)** with its own backend, for transactions, approvals, reversals, users,
   settings and reports, with a visual editor for workflows. Until milestone 6, staff use the API.
-- **A small tool for our own staff,** to create tenants.
+- **A command line tool for our own staff,** to create tenants.
 
 ## Milestones
 

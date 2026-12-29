@@ -1,7 +1,7 @@
 # Promo path
 
-How a user gets promo money, and what happens to it. We agreed this on 25 December 2026, and we haven't
-built any of it yet.
+How a user gets promo money, and what happens to it. We agreed this on 25 December 2026 and updated it on
+29 December. We haven't built any of it yet.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="promo-path-dark.svg">
@@ -19,7 +19,10 @@ first.
   first](../wallet/README.md#promo-money).
 - **Every active rule that matches gives its own promo.** With two birthday rules, a user gets two promos.
 - **We [tell the user](../notification/README.md#messages)** when a promo arrives and when it ends soon.
-- **What's left goes back to the tenant** when a promo runs out or is cancelled.
+- **What's left goes back to the tenant** when a promo runs out or is cancelled, or when the user
+  [closes the account](../user/README.md#how-an-account-closes).
+- **If staff [block](../user/README.md#account-states) the user,** promos keep their end dates. New ones wait until
+  staff unblock the account.
 - **Promo money from [Referral](../referral/README.md) or [Fidelity](../fidelity/README.md) is a promo too,** and Promo
   counts its bets.
 

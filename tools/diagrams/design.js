@@ -150,28 +150,30 @@ function drawDesign() {
       p.box(882, 732, 416, 88, 'green', 'Wallet service', 'Wallets, holds and balances');
     });
 
-  picture('tenant-creation', 1300, 244,
-    'Our staff ask the tenant manager for a new tenant. It saves the tenant as setting up, creates its realm in Keycloak, and asks the user, transaction and wallet services to prepare their data. Then it saves the basics as version 1, creates API keys in OpenBao, checks the tenant and sets it active.',
+  picture('tenant-creation', 1300, 260,
+    'Our staff ask the tenant manager for a new tenant. It saves the tenant as setting up, creates its realm in Keycloak, and asks the user, transaction and wallet services to prepare their data. Then it saves the basics as version 1, creates API keys in OpenBao, checks the tenant and sets it active. Last, it invites the tenant\'s first super admin by email.',
     p => {
-      p.pill(2, 90, 112, 64, 'Our staff');
-      p.step(150, 90, 158, 64, 'purple', '1. Save tenant', 'as "setting up"');
-      p.step(344, 90, 150, 64, 'gray', '2. Create realm', '(Keycloak)');
+      p.pill(2, 98, 112, 64, 'Our staff');
+      p.step(150, 98, 158, 64, 'purple', '1. Save tenant', 'as "setting up"');
+      p.step(344, 98, 150, 64, 'gray', '2. Create realm', '(Keycloak)');
       p.step(530, 2, 180, 64, 'blue', '3. Prepare data', '(User service)');
-      p.step(530, 90, 180, 64, 'orange', '3. Prepare data', '(Transaction service)');
-      p.step(530, 178, 180, 64, 'green', '3. Prepare data', '(Wallet service)');
-      p.step(746, 90, 168, 64, 'purple', '4. Save the basics,', 'version 1');
-      p.step(950, 90, 158, 64, 'gray', '5. Create API keys', '(OpenBao)');
-      p.step(1144, 90, 154, 64, 'purple', '6. Check, then', 'set "active"');
-      p.arrow([114, 122], [148, 122]);
-      p.arrow([308, 122], [342, 122]);
-      p.arrow([494, 122], [528, 122]);
-      p.arrow([710, 122], [744, 122]);
-      for (const y of [34, 210]) {
-        p.arrow([494, 122], [511, 122], [511, y], [528, y]);
-        p.arrow([710, y], [727, y], [727, 122], [744, 122]);
+      p.step(530, 98, 180, 64, 'orange', '3. Prepare data', '(Transaction service)');
+      p.step(530, 194, 180, 64, 'green', '3. Prepare data', '(Wallet service)');
+      p.step(746, 98, 168, 64, 'purple', '4. Save the basics,', 'version 1');
+      p.step(950, 98, 158, 64, 'gray', '5. Create API keys', '(OpenBao)');
+      p.step(1144, 98, 154, 64, 'purple', '6. Check, then', 'set "active"');
+      p.arrow([114, 130], [148, 130]);
+      p.arrow([308, 130], [342, 130]);
+      p.arrow([494, 130], [528, 130]);
+      p.arrow([710, 130], [744, 130]);
+      for (const y of [34, 226]) {
+        p.arrow([494, 130], [511, 130], [511, y], [528, y]);
+        p.arrow([710, y], [727, y], [727, 130], [744, 130]);
       }
-      p.arrow([914, 122], [948, 122]);
-      p.arrow([1108, 122], [1142, 122]);
+      p.arrow([914, 130], [948, 130]);
+      p.arrow([1108, 130], [1142, 130]);
+      p.step(1144, 194, 154, 64, 'purple', '7. Invite first', 'super admin');
+      p.arrow([1221, 162], [1221, 192]);
     });
 
   picture('wallet-creation', 1300, 206,

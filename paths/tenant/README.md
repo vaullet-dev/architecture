@@ -1,14 +1,14 @@
 # Tenant path
 
 The tenant manager creates tenants and keeps their basics. It has no public address, and only our own staff can create a
-tenant, with a tool of ours. We agreed this path on 22 December 2026 and updated it on 24 December. We haven't built any
-of it yet.
+tenant, with a command line tool. A web page can follow when there are more tenants. We agreed this path on 22 December
+2026 and updated it on 29 December. We haven't built any of it yet.
 
 ## How a tenant is created
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="tenant-creation-dark.svg">
-  <img alt="Our staff ask for a tenant. The tenant manager saves it, creates its Keycloak realm, has the three services prepare their data, saves its basics, creates API keys, checks the tenant and sets it active" src="tenant-creation-light.svg">
+  <img alt="Our staff ask for a tenant. The tenant manager saves it, creates its Keycloak realm, has the three services prepare their data, saves its basics, creates API keys, checks the tenant, sets it active and invites its first super admin" src="tenant-creation-light.svg">
 </picture>
 
 1. The tenant manager saves the tenant as "setting up".
@@ -19,11 +19,13 @@ of it yet.
 4. It saves the tenant's basics as version 1.
 5. It creates the tenant's API keys and stores them in OpenBao.
 6. It checks the tenant with a test user, then sets the tenant to "active".
+7. It invites the tenant's first super admin by email. Our staff name that person when they ask for the tenant.
 
 These rules hold while it works, and after:
 
 - **A retry is safe.** The tenant manager remembers each finished step and continues from there.
 - **Users can sign up only after the tenant is active.** Later we can suspend or close it.
+- **If the only super admin leaves,** our staff invite a new one with the same tool.
 - **It never touches another service's database.** It logs each action our staff take.
 - **The other services keep a copy of the tenant list and the basics,** so they work while the tenant manager is down.
 
@@ -34,10 +36,13 @@ change the rest in the [back office](../back-office/README.md).
 
 | Service | Settings |
 |---|---|
-| Tenant manager | The basics: setup, where users sign in, currencies, time zone, how long we keep records, game providers |
+| Tenant manager | The basics: setup, where users sign in, currencies, languages, time zone, the address that emails come from, how long we keep records, game providers |
 | Transaction service | Types, statuses, transitions, time limits, the limit for corrections, the type that pays out a closing account |
 | Promo, Fidelity, Referral | Promo rules, the fidelity and referral definitions |
-| Notification service | Texts and languages, which messages are on, the hours for offers, the address that emails come from |
+| Notification service | Texts, which messages are on, the hours for offers, how long the app shows a message |
+
+The tenant manager also sets the languages and the email address in the tenant's realm, because
+[Keycloak sends emails](../notification/README.md) too.
 
 ## How we keep tenants apart
 
@@ -54,7 +59,8 @@ back up and restore one tenant alone.
 
 ## Open questions
 
-- The tool our staff use: a small web page, or a command line.
-- Certificates: one wildcard certificate for `*.vaullet.dev` needs access to the DNS provider's API.
+- **How the command line tool reaches the tenant manager.** Proposal: through an SSH tunnel, as we reach our other
+  internal services today.
+- **Certificates:** one wildcard certificate for `*.vaullet.dev` needs access to the DNS provider's API.
 
 [All paths](../../README.md#the-paths)

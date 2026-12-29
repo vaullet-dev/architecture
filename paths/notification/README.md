@@ -9,7 +9,7 @@ it yet.
 </picture>
 
 A new service, the notification service, sends the messages. Emails with a link, to pick a new password or confirm an
-address, still come from Keycloak.
+address, still come from Keycloak, with the same sender and language.
 
 ## Messages
 
@@ -34,6 +34,7 @@ address, still come from Keycloak.
 - **Offers go out only in the hours that the tenant sets,** in its time zone, and bit by bit. Money and account emails
   never wait.
 - **Emails come from our address, with the tenant's name,** until the tenant has set up its own domain for them.
+- **The tenant sets how long the app shows a message.** A new tenant starts with 90 days.
 - **A config admin changes all of this in the [back office](../back-office/README.md#pages),** and we log each change.
   They can send themselves a test first.
 
@@ -52,8 +53,8 @@ address, still come from Keycloak.
 
 ## Open questions
 
-- **Keycloak's own emails.** They could also come from the tenant's address, in the user's language.
-- **How long the app shows a message.**
+- **The texts of Keycloak's emails.** Proposal: a tenant can't change them, because a mistake there could lock users
+  out.
 - **Text messages and phone notifications.** The earlier version planned them, and we leave them for later.
 
 [All paths](../../README.md#the-paths)
