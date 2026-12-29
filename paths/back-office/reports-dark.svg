@@ -4,11 +4,11 @@
 <text x="77" y="186.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Reports page</text>
 <path d="M152 180L284 180" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
 <text x="217" y="168" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="middle">opens a report</text>
-<rect x="286" y="142" width="176" height="76" rx="8" fill="#c4c4c4"/>
+<rect x="286" y="142" width="176" height="76" rx="8" fill="#a99bf0"/>
 <text x="374" y="186.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Office backend</text>
 <path d="M374 218L374 246" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
-<path d="M286 261V323a88 13 0 0 0 176 0V261z" fill="#c4c4c4"/>
-<ellipse cx="374" cy="261" rx="88" ry="13" fill="#a3a3a3"/>
+<path d="M286 261V323a88 13 0 0 0 176 0V261z" fill="#a99bf0"/>
+<ellipse cx="374" cy="261" rx="88" ry="13" fill="#8678cf"/>
 <text x="374" y="304.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Cached answers</text>
 <text x="274" y="288" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="end">finished days for good,</text>
 <text x="274" y="310" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="end">today for a minute</text>
@@ -25,13 +25,13 @@
 <rect x="668" y="139" width="126" height="38" rx="8" fill="#7fb2f0"/>
 <text x="731" y="164" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">User</text>
 <text x="810" y="164" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="start">new users</text>
-<rect x="668" y="185" width="126" height="38" rx="8" fill="#c4c4c4"/>
+<rect x="668" y="185" width="126" height="38" rx="8" fill="#f5d04c"/>
 <text x="731" y="210" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Promo</text>
 <text x="810" y="210" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="start">cost of each rule</text>
-<rect x="668" y="231" width="126" height="38" rx="8" fill="#c4c4c4"/>
+<rect x="668" y="231" width="126" height="38" rx="8" fill="#f5d04c"/>
 <text x="731" y="256" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Fidelity</text>
 <text x="810" y="256" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="start">points owed</text>
-<rect x="668" y="277" width="126" height="38" rx="8" fill="#c4c4c4"/>
+<rect x="668" y="277" width="126" height="38" rx="8" fill="#f5d04c"/>
 <text x="731" y="302" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Referral</text>
 <text x="810" y="302" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="start">each referrer’s users</text>
 </svg>
