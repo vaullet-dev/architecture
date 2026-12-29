@@ -6,7 +6,7 @@ paying tenant. This plan is a draft, and we haven't built any of it yet.
 ## What it includes
 
 - **Wallet and transactions.** Promo and the [message relay](paths/relay/README.md) come right after step 1, then
-  Fidelity and Referral.
+  Fidelity, Referral and [notifications](paths/notification/README.md).
 - **Three tenants**, one for each [setup](business-rules.md#tenants), each with its own transaction types. The
   shop with its own history sends us completed transactions, and staff see them in the back office.
 - **A dice game** as a separate service. It signs its calls to the wallet API: balance, bet, win and cancel.
@@ -45,7 +45,8 @@ We prove each one with tests:
 
 ## Where it runs
 
-- **Server:** the existing Kubernetes cluster, deployed by Argo CD. Each old service stays until the new one replaces it.
+- **Server:** the existing Kubernetes cluster, deployed by Argo CD. Each old service stays until the new one replaces
+  it.
 - **Environments:** local with Docker Compose, and production.
 - **Monitoring:** metrics, logs and traces.
 - **Backups:** Hetzner storage, away from the server.
@@ -59,7 +60,7 @@ The cluster is [three virtual servers on one machine](docs/adr/015-cluster-topol
 | What bets need: API gateway, user, transaction and wallet services, dice game | 2 | 2 or more, on separate machines |
 | Keycloak, because bets fail [5 minutes after it stops](paths/service-calls/README.md#rules-for-tokens) | 2 | 2 or more, on separate machines |
 | Message relay | 2 | 2 or more, on separate machines |
-| Promo, Fidelity and Referral, which catch up from the relay | 1 | 2 |
+| Promo, Fidelity, Referral and notifications, which catch up from the relay | 1 | 2 |
 | Office backend and tenant manager, which bets don't need | 1 | 2 |
 | Each database | 1, with backups | 3, on separate machines |
 

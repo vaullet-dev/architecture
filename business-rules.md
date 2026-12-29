@@ -83,6 +83,11 @@ The referrer is paid in promo money, not in cash: once when the referred user jo
 transactions, or both. The tenant sets this up in a wizard, and the [referral path](paths/referral/README.md) shows how
 it works.
 
+## Messages
+
+A user hears from the tenant in the app and by email, for example about a new promo or a paid withdrawal. Offers go out
+by email only if the user agreed to them. The [notifications page](paths/notification/README.md) shows the rules.
+
 ## Reports
 
 Each tenant sees all its transactions, its balances, the promos and points it still owes, and what its

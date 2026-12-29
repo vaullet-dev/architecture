@@ -44,16 +44,17 @@ before, and practise the change.
 
 ## Which calls need a token
 
-A call needs one if it can move money or change an account:
+A call needs one if it can move money, change an account or read an email address:
 
 | Caller | What it may do |
 |---|---|
 | Transaction service | Move money in wallets, create a user |
 | User service | Open and close wallets, report an account's state, start a payout |
 | Promo, Fidelity, Referral | Start a transaction |
+| Notification service | Read a user's address, language and agreement to offers |
 | Office backend | What staff do, with the name of the staff member |
 | Tenant manager | Prepare a new tenant in each service |
-| User and transaction services | Send news to the relay |
+| User service, transaction service, Promo, Fidelity, Referral | Send news to the relay |
 
 False news could make Promo give out money, so sending it needs a token. Reading it doesn't.
 

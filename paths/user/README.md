@@ -35,8 +35,7 @@ wallets.
   <img alt="A tenant sends a transaction. If we don't know the user, we create the user, open the wallet and then create the transaction, and the tenant gets one answer" src="first-transaction-light.svg">
 </picture>
 
-A tenant's system can send a transaction for a user we don't know, such as a customer who never signed up with us. These
-rules hold:
+A tenant's system can send a transaction for a user we don't know, such as a customer who never signed up with us:
 
 - **We always create the user.** If we then refuse the transaction, the user and the wallet stay. A mistyped ID gets an
   account too, and staff move the money with two corrections.
@@ -49,7 +48,8 @@ rules hold:
 ## Personal details
 
 The user service keeps the legal name and birth date, because we need them after Keycloak deletes the login. The web app
-asks for them before the first deposit. Once we have verified the name, the user can't change it.
+asks for them before the first deposit. Once we have verified the name, the user can't change it. We also keep when the
+user agreed to [offers by email](../notification/README.md#rules).
 
 ## Account states
 

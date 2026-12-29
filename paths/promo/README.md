@@ -18,6 +18,7 @@ first.
 - **Each promo has its own amount and end date.** A user can have several at once, and a payment uses [the one that ends
   first](../wallet/README.md#promo-money).
 - **Every active rule that matches gives its own promo.** With two birthday rules, a user gets two promos.
+- **We [tell the user](../notification/README.md#messages)** when a promo arrives and when it ends soon.
 - **What's left goes back to the tenant** when a promo runs out or is cancelled.
 - **Promo money from [Referral](../referral/README.md) or [Fidelity](../fidelity/README.md) is a promo too,** and Promo
   counts its bets.

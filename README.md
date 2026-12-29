@@ -8,8 +8,8 @@ never posts twice.
 Many tenants share one platform, and each tenant sets its own configuration and transaction workflow. We start with
 betting platforms.
 
-> **Status, December 2026:** we are redesigning Vaullet from the ground up. The high-level design on this page is a draft,
-> and we haven't built it yet. The earlier version still runs at [vaullet.dev](https://vaullet.dev).
+> **Status, December 2026:** we are redesigning Vaullet from the ground up. The high-level design on this page is a
+draft, > and we haven't built it yet. The earlier version still runs at [vaullet.dev](https://vaullet.dev).
 
 ## The system in one picture
 
@@ -35,7 +35,8 @@ We design Vaullet one path at a time, and each path has its own page.
 | [Promo](paths/promo/README.md) | How a user gets promo money, and what happens to it | Agreed |
 | [Fidelity](paths/fidelity/README.md) | How a user earns points, and turns them into promo money or a gift | Agreed |
 | [Referral](paths/referral/README.md) | How a user earns promo money by bringing other users | Agreed |
-| [Message relay](paths/relay/README.md) | How Promo, Fidelity and Referral hear what happened | Agreed |
+| [Message relay](paths/relay/README.md) | How the services hear what happened | Agreed |
+| [Notifications](paths/notification/README.md) | How a user hears from a tenant, in the app and by email | Agreed |
 | [Calls between services](paths/service-calls/README.md) | How a service knows who is calling, and what the caller may do | Agreed |
 | [Back office](paths/back-office/README.md) | What a tenant's staff see and set, their roles, and how reports work | Agreed |
 

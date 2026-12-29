@@ -55,7 +55,8 @@ The oldest points go first.
 
 ## How points end
 
-- **They expire** after the time that the tenant set, counting from the day they reach the wallet.
+- **They expire** after the time that the tenant set, counting from the day they reach the wallet. The user [hears about
+  it](../notification/README.md#messages) before.
 - **We take them back** if the deposit that earned them is reversed. If the user has spent some, we take what's left of
   that period's points. The wallet never goes below zero, so the tenant loses the rest.
 
@@ -84,8 +85,6 @@ The oldest points go first.
 - **Held points that expire** before staff send or refuse the gift.
 - **A user who is blocked,** or who closes the account with points left.
 - **Corrections.** Staff can correct cash, and may need to correct points too.
-- **Messages,** such as "your points expire soon", from the [notification
-  service](../referral/README.md#open-questions).
 - **Starting late.** Fidelity has to [learn the past](../relay/README.md#open-questions) too.
 - **Tiers** come later.
 
