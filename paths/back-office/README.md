@@ -92,6 +92,7 @@ where users see and use their points.
 ## Open questions
 
 - **The first super admin.** Proposal: our staff add one when they create the tenant.
-- **Where our own staff sign in,** because they belong to no tenant's realm.
+- **Where our own staff sign in,** because they belong to no tenant's realm. Proposal: in a [realm of our
+  own](../service-calls/README.md#proposals).
 
 [All paths](../../README.md#the-paths)

@@ -435,6 +435,25 @@ function drawDesign() {
       p.text(602, 511, 'news, nobody waits', 16, 'start');
     });
 
+  picture('service-checks', 1000, 342,
+    'A call between two services passes three checks. The transaction service calls the wallet service: the network rules check whether it may call there, Linkerd proves who is calling, and the Keycloak token says whether it may do this. Below, who signs in where: services and our own staff in our own realm, and users and the tenant’s staff in one realm for each tenant.',
+    p => {
+      p.title(4, 24, 'One call, checked three times');
+      [[2, 190, 'orange', 'Transaction service'], [218, 176, 'gray', '1. Network rules', 'may it call here?'], [420, 176, 'gray', '2. Linkerd', 'who is calling?'],
+        [622, 176, 'gray', '3. Keycloak token', 'may it do this?'], [824, 174, 'green', 'Wallet service']]
+        .forEach(([x, w, color, ...words], i) => {
+          p.box(x, 40, w, 76, color, ...words);
+          if (i) p.arrow([x - 26, 78], [x - 2, 78]);
+        });
+      p.title(4, 170, 'Who signs in where');
+      p.section(2, 220, 488, 120, 'Our own realm');
+      p.box(18, 242, 220, 76, 'gray', 'Services');
+      p.action(254, 242, 220, 76, 'Our own staff');
+      p.section(510, 220, 488, 120, 'One realm for each tenant');
+      p.action(526, 242, 220, 76, 'Users');
+      p.action(762, 242, 220, 76, 'The tenant’s staff');
+    });
+
   picture('message-relay', 1000, 306,
     'The transaction service sends each transition to the message relay, and the user service sends each new user, sign-in and birthday. The relay keeps one list of news for each tenant. Each piece of news carries a number for its user, such as Ana 1 and Ana 2. Promo, Fidelity and Referral each ask the relay what is new, and remember the last number they handled for each user.',
     p => {

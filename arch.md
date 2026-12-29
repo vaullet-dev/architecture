@@ -46,7 +46,7 @@ We decided these on 22 December 2026, for [step 1](step-1-plan.md):
   its own subdomain.
 - **Backend:** Java and Spring Boot, with our own wallet service on PostgreSQL.
 - **Frontends:** the user app in React, the back office in Angular.
-- **Calls between services:** REST.
+- **Calls between services:** REST, with [three checks](paths/service-calls/README.md) of who is calling.
 - **Closing an account:** a "closing" state lets open bets settle, then we pay out the balance and close the wallet.
 - **After closing:** we disable the login and keep the records for a time the tenant sets. Staff can reopen the account.
 - **Personal details:** the user service keeps the legal name and birth date, and Keycloak keeps only the login.
@@ -111,4 +111,4 @@ These actions have no steps yet: ask for a refund, subscribe.
 ## Open questions
 
 - Other actions the end user needs.
-- How the services prove to each other who they are, and how many copies of each one run.
+- How many copies of each service run.
