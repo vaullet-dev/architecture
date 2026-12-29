@@ -1,56 +1,114 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 554" width="1000" height="554" role="img" aria-label="How the services talk. The user, transaction and wallet services call each other and wait for the answer. The transaction service asks the user service to create a new user, the user service tells it each account state and asks for the payout, the user service opens and closes wallets, and the transaction service has the wallet service hold, take, release or add money. The transaction service sends each transition to the message relay, and the user service sends new users with their referrer, sign-ins, birthdays and account changes. Referral, Fidelity and Promo read from the relay and send their own news to it, and nobody waits for them. The notification service reads from the relay and asks the user service for a user’s address and language. To give promo money or points, Promo, Referral and Fidelity start a transaction." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 900" width="1000" height="900" role="img" aria-label="How the services talk. Game providers and banks are in the outer world and talk to the adapter, which sits just outside the core. The adapter translates both ways: it starts or changes transactions in the transaction service, and passes payouts on to the banks. The office backend calls the services for what a tenant’s staff do and for reports, and changes the settings in the tenant manager. The tenant manager prepares new tenants in every service and passes on each tenant’s basics. The user, transaction and wallet services work together, and each call waits for the answer. The transaction service asks the user service to create a new user, the user service tells it each account state and asks for the payout, the user service opens and closes wallets, and the transaction service has the wallet service hold, take, release or add money. The transaction service sends each transition to the message relay, and the user service sends new users with their referrer, sign-ins, birthdays and account changes. Referral, Fidelity and Promo read from the relay and send their own news to it, and nobody waits for them. The notification service reads from the relay and asks the user service for a user’s address and language. To give promo money or points, Promo, Referral and Fidelity start a transaction." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
 <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#1f2328" stroke-width="1.8"/></marker></defs>
-<rect x="20" y="62" width="190" height="84" rx="8" fill="#7fb2f0"/>
-<text x="115" y="110.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">User service</text>
-<rect x="405" y="62" width="200" height="84" rx="8" fill="#f28c5c"/>
-<text x="505" y="110.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Transaction service</text>
-<rect x="790" y="62" width="190" height="84" rx="8" fill="#57c957"/>
-<text x="885" y="110.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Wallet service</text>
-<path d="M115 62L115 34Q115 24 125 24L875 24Q885 24 885 34L885 60" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<text x="505" y="46" font-size="16" font-weight="400" fill="#1f2328" text-anchor="middle">open and close wallets</text>
-<path d="M405 88L212 88" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<text x="308" y="78" font-size="16" font-weight="400" fill="#1f2328" text-anchor="middle">create a new user</text>
-<path d="M210 122L403 122" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<text x="306" y="142" font-size="16" font-weight="400" fill="#1f2328" text-anchor="middle">account state, payout</text>
-<path d="M605 104L788 104" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<text x="695" y="94" font-size="16" font-weight="400" fill="#1f2328" text-anchor="middle">hold, take, release</text>
-<text x="695" y="126" font-size="16" font-weight="400" fill="#1f2328" text-anchor="middle">or add money</text>
-<rect x="240" y="262" width="530" height="72" rx="8" fill="#c4c4c4"/>
-<text x="505" y="293.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Message relay</text>
-<text x="505" y="315" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">one list for each tenant, Kafka later</text>
-<path d="M505 146L505 260" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
-<text x="493" y="194" font-size="16" font-weight="400" fill="#1f2328" text-anchor="end">each transition</text>
-<path d="M150 146L150 270Q150 280 160 280L238 280" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
-<text x="162" y="194" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">new user, referrer,</text>
-<text x="162" y="214" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">sign-in, birthday,</text>
-<text x="162" y="234" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">account change</text>
-<rect x="20" y="414" width="190" height="64" rx="8" fill="#c4c4c4"/>
-<text x="115" y="452.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Notifications</text>
-<path d="M240 316L190 316Q180 316 180 326L180 412" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
-<path d="M50 414L50 148" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<text x="62" y="340" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">address,</text>
-<text x="62" y="360" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">language</text>
-<rect x="240" y="414" width="160" height="64" rx="8" fill="#c4c4c4"/>
-<text x="320" y="452.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Referral</text>
-<path d="M306 334L306 412" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
-<path d="M334 414L334 336" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
-<rect x="425" y="414" width="160" height="64" rx="8" fill="#c4c4c4"/>
-<text x="505" y="452.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Fidelity</text>
-<path d="M491 334L491 412" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
-<path d="M519 414L519 336" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
-<rect x="610" y="414" width="160" height="64" rx="8" fill="#c4c4c4"/>
-<text x="690" y="452.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Promo</text>
-<path d="M676 334L676 412" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
-<path d="M704 414L704 336" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
-<path d="M770 446L820 446Q830 446 830 436L830 200Q830 190 820 190L580 190Q570 190 570 180L570 148" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<path d="M320 478L320 490Q320 500 330 500L820 500Q830 500 830 490L830 200Q830 190 820 190L580 190Q570 190 570 180L570 148" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<path d="M505 478L505 490Q505 500 515 500L820 500Q830 500 830 490L830 200Q830 190 820 190L580 190Q570 190 570 180L570 148" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<text x="842" y="309.5" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">to give points or</text>
-<text x="842" y="330.5" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">promo money, all</text>
-<text x="842" y="351.5" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">three start</text>
-<text x="842" y="372.5" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">a transaction</text>
-<path d="M240 536L300 536" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<text x="312" y="541" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">waits for the answer</text>
-<path d="M530 536L590 536" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
-<text x="602" y="541" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">news, nobody waits</text>
+<text x="544" y="20" font-size="20" font-weight="400" fill="#59636e" text-anchor="start">The outer world</text>
+<rect x="540" y="34" width="210" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="645" y="72" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle"></text>
+<text x="645" y="61.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Game providers</text>
+<text x="645" y="83" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">bets and wins</text>
+<rect x="770" y="34" width="210" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="875" y="72" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle"></text>
+<text x="875" y="61.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Banks</text>
+<text x="875" y="83" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">deposits and payouts</text>
+<rect x="20" y="144" width="190" height="64" rx="8" fill="#a99bf0"/>
+<text x="115" y="171.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Office backend</text>
+<text x="115" y="193" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">for the tenant’s staff</text>
+<rect x="290" y="144" width="170" height="64" rx="8" fill="#a99bf0"/>
+<text x="375" y="171.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Tenant manager</text>
+<text x="375" y="193" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">creates tenants</text>
+<rect x="540" y="144" width="440" height="64" rx="8" fill="#2fb5b0"/>
+<text x="760" y="171.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Adapter</text>
+<text x="760" y="193" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">translates both ways</text>
+<path d="M210 176L288 176" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="250" y="166" font-size="16" font-weight="400" fill="#1f2328" text-anchor="middle">settings</text>
+<path d="M460 176L538 176" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="500" y="166" font-size="16" font-weight="400" fill="#1f2328" text-anchor="middle">basics</text>
+<path d="M645 98L645 142" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<path d="M861 98L861 142" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<path d="M889 144L889 100" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="8" y="264" font-size="20" font-weight="400" fill="#59636e" text-anchor="start">The core</text>
+<rect x="4" y="274" width="992" height="552" rx="8" fill="none" stroke="#818b98" stroke-width="2"/>
+<path d="M115 208L115 272" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="127" y="242" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">what staff do, reports</text>
+<path d="M375 208L375 272" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="387" y="242" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">new tenants, their basics</text>
+<path d="M880 208L880 370" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="868" y="242" font-size="16" font-weight="400" fill="#1f2328" text-anchor="end">start or change a transaction</text>
+<path d="M915 372L915 210" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="927" y="242" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">payouts</text>
+<rect x="20" y="372" width="190" height="84" rx="8" fill="#7fb2f0"/>
+<text x="115" y="409.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">User service</text>
+<text x="115" y="431" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">accounts</text>
+<rect x="405" y="372" width="190" height="84" rx="8" fill="#57c957"/>
+<text x="500" y="409.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Wallet service</text>
+<text x="500" y="431" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">holds and balances</text>
+<rect x="780" y="372" width="200" height="84" rx="8" fill="#f28c5c"/>
+<text x="880" y="409.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Transaction service</text>
+<text x="880" y="431" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">state machine</text>
+<path d="M70 372L70 312Q70 302 80 302L840 302Q850 302 850 312L850 370" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="500" y="324" font-size="16" font-weight="400" fill="#1f2328" text-anchor="middle">account state, payout</text>
+<path d="M815 372L815 346Q815 336 805 336L115 336Q105 336 105 346L105 370" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="500" y="358" font-size="16" font-weight="400" fill="#1f2328" text-anchor="middle">create a new user</text>
+<path d="M210 414L403 414" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="307" y="404" font-size="16" font-weight="400" fill="#1f2328" text-anchor="middle">open and close wallets</text>
+<path d="M780 414L597 414" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="688" y="404" font-size="16" font-weight="400" fill="#1f2328" text-anchor="middle">hold, take, release</text>
+<text x="688" y="436" font-size="16" font-weight="400" fill="#1f2328" text-anchor="middle">or add money</text>
+<rect x="240" y="564" width="530" height="72" rx="8" fill="#c4c4c4"/>
+<text x="505" y="595.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Message relay</text>
+<text x="505" y="617" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">one list for each tenant, Kafka later</text>
+<path d="M150 456L150 572Q150 582 160 582L238 582" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
+<text x="162" y="498" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">new user, referrer,</text>
+<text x="162" y="518" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">sign-in, birthday,</text>
+<text x="162" y="538" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">account change</text>
+<path d="M820 456L820 572Q820 582 810 582L772 582" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
+<text x="808" y="510" font-size="16" font-weight="400" fill="#1f2328" text-anchor="end">each transition</text>
+<path d="M240 618L190 618Q180 618 180 628L180 714" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
+<rect x="20" y="716" width="190" height="64" rx="8" fill="#2fb5b0"/>
+<text x="115" y="743.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Notifications</text>
+<text x="115" y="765" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">app and email</text>
+<path d="M50 716L50 458" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="62" y="642" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">address,</text>
+<text x="62" y="662" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">language</text>
+<rect x="240" y="716" width="160" height="64" rx="8" fill="#f5d04c"/>
+<text x="320" y="743.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Referral</text>
+<text x="320" y="765" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">pays referrers</text>
+<path d="M306 636L306 714" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
+<path d="M334 716L334 638" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
+<rect x="425" y="716" width="160" height="64" rx="8" fill="#f5d04c"/>
+<text x="505" y="743.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Fidelity</text>
+<text x="505" y="765" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">points and gifts</text>
+<path d="M491 636L491 714" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
+<path d="M519 716L519 638" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
+<rect x="610" y="716" width="160" height="64" rx="8" fill="#f5d04c"/>
+<text x="690" y="743.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Promo</text>
+<text x="690" y="765" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">promo rules</text>
+<path d="M676 636L676 714" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
+<path d="M704 716L704 638" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
+<path d="M770 748L920 748Q930 748 930 738L930 458" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<path d="M320 780L320 792Q320 802 330 802L920 802Q930 802 930 792L930 458" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<path d="M505 780L505 792Q505 802 515 802L920 802Q930 802 930 792L930 458" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="790" y="630" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">to give points or</text>
+<text x="790" y="651" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">promo money, all</text>
+<text x="790" y="672" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">three start</text>
+<text x="790" y="693" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">a transaction</text>
+<rect x="20" y="844" width="26" height="16" rx="4" fill="#7fb2f0"/>
+<text x="54" y="857" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">accounts</text>
+<rect x="20" y="874" width="26" height="16" rx="4" fill="#f28c5c"/>
+<text x="54" y="887" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">transactions</text>
+<rect x="180" y="844" width="26" height="16" rx="4" fill="#57c957"/>
+<text x="214" y="857" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">wallets</text>
+<rect x="180" y="874" width="26" height="16" rx="4" fill="#f5d04c"/>
+<text x="214" y="887" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">rewards</text>
+<rect x="310" y="844" width="26" height="16" rx="4" fill="#a99bf0"/>
+<text x="344" y="857" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">administration</text>
+<rect x="310" y="874" width="26" height="16" rx="4" fill="#2fb5b0"/>
+<text x="344" y="887" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">talks to the outside</text>
+<rect x="520" y="844" width="26" height="16" rx="4" fill="#c4c4c4"/>
+<text x="554" y="857" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">shared tools</text>
+<rect x="520" y="874" width="26" height="16" rx="4" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="554" y="887" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">outer world</text>
+<path d="M690 852L750 852" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="762" y="857" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">waits for the answer</text>
+<path d="M690 882L750 882" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#head)"/>
+<text x="762" y="887" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">news, nobody waits</text>
 </svg>

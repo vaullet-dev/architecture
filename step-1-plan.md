@@ -9,7 +9,9 @@ paying tenant. This plan is a draft, and we haven't built any of it yet.
   Fidelity, Referral and [notifications](paths/notification/README.md).
 - **Three tenants**, one for each [setup](business-rules.md#tenants), each with its own transaction types. The
   shop with its own history sends us completed transactions, and staff see them in the back office.
-- **A dice game** as a separate service. It signs its calls to the wallet API: balance, bet, win and cancel.
+- **The [adapter](arch.md#how-the-services-talk).** The dice game and the stand-in for the bank connect to it like a
+  real game provider and a real bank.
+- **A dice game** as a separate service. It signs its calls: balance, bet, win and cancel.
 - **A stand-in for the bank** that answers for test deposits and withdrawals, because a user can't confirm their own
   deposit.
 - **A user app:** sign up, sign in, play, see balances per currency, add test money, withdraw, read the transaction
@@ -27,7 +29,7 @@ We finish the user path before we start the others.
 | 1 | **Decisions** | Done on 22 December 2026, see the [architecture page](arch.md#decisions) |
 | 2 | **Foundation:** repositories, build checks, local setup, deployment, network rules, monitoring, backups | An empty service reaches production from a merge, a service that isn't on its list can't call it, its traces show up, and a test restore works |
 | 3 | **User path:** a small [tenant manager](paths/tenant/README.md), sign up, sign in, personal details, wallet creation, balances, close and reopen an empty account | A new user in each tenant gets one empty wallet, a repeated request changes nothing, a closed account can't sign in, and no tenant sees another's users |
-| 4 | **State machine:** the tenants' own types, statuses and transitions, money routes, the checks before a workflow goes live, deposit and withdrawal with the stand-in for the bank, blocking an account, closing one that has money, a transaction that creates its user | Three tenants run different workflows on the same code, a workflow that could lose money can't go live, the money tests pass, a closing account pays out once, and two first transactions at once create one user |
+| 4 | **State machine:** the tenants' own types, statuses and transitions, money routes, the checks before a workflow goes live, the adapter, deposit and withdrawal with the stand-in for the bank, blocking an account, closing one that has money, a transaction that creates its user | Three tenants run different workflows on the same code, a workflow that could lose money can't go live, the money tests pass, a closing account pays out once, and two first transactions at once create one user |
 | 5 | **Dice game** | A user plays in the app, and the load target holds |
 | 6 | **Back office** and its backend, with screens for users and reports, and the tool for new tenants | Staff change a workflow on screen, running transactions finish under the old version, and a role that isn't allowed gets a 403 |
 | 7 | **Demo ready** | Each target below has a passing test, and the old services are gone |
@@ -57,7 +59,7 @@ The cluster is [three virtual servers on one machine](docs/adr/015-cluster-topol
 
 | What | With test money | With real money |
 |---|---|---|
-| What bets need: API gateway, user, transaction and wallet services, dice game | 2 | 2 or more, on separate machines |
+| What bets need: API gateway, adapter, user, transaction and wallet services, dice game | 2 | 2 or more, on separate machines |
 | Keycloak, because bets fail [5 minutes after it stops](paths/service-calls/README.md#rules-for-tokens) | 2 | 2 or more, on separate machines |
 | Message relay | 2 | 2 or more, on separate machines |
 | Promo, Fidelity, Referral and notifications, which catch up from the relay | 1 | 2 |
@@ -72,7 +74,7 @@ The cluster is [three virtual servers on one machine](docs/adr/015-cluster-topol
 
 - `gitops`, renamed and reorganized into three groups: infra for the cluster basics, platform for Keycloak, databases,
   secrets and monitoring, and apps for our services.
-- One for each service: user, transaction, wallet, tenant manager, office backend and dice game.
+- One for each service: user, transaction, wallet, tenant manager, office backend, adapter and dice game.
 - One for each frontend: user app and back office.
 - A shared Java library, and this repository.
 

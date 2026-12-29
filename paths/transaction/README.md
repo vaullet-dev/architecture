@@ -27,8 +27,8 @@ holds or takes money, it also names the status for "not enough money".
 
 - **What the wallet does:** hold, release, take, add or nothing.
 - **Who can make it:** one or more of the user, the tenant's system, staff in a [role](../back-office/README.md#roles)
-  that the tenant picks, a second member of staff, an outside provider such as the bank, or a timer. It can also happen
-  right away.
+  that the tenant picks, a second member of staff, an outside provider such as the bank, through the
+  [adapter](../../arch.md#how-the-services-talk), or a timer. It can also happen right away.
 - **An amount, if the tenant sets one.** Up to that amount it happens by itself, so small withdrawals can skip the
   review.
 

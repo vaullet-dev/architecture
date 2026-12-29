@@ -24,7 +24,7 @@
 <text x="500" y="106" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Users</text>
 <rect x="417" y="124" width="166" height="36" rx="8" fill="#f28c5c"/>
 <text x="500" y="148" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Transactions</text>
-<rect x="417" y="166" width="166" height="36" rx="8" fill="#c4c4c4"/>
+<rect x="417" y="166" width="166" height="36" rx="8" fill="#f5d04c"/>
 <text x="500" y="190" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Fidelity</text>
 <rect x="417" y="208" width="166" height="36" rx="8" fill="#c4c4c4"/>
 <text x="500" y="232" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Reports</text>
@@ -36,13 +36,13 @@
 <text x="701.5" y="106" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Workflows</text>
 <rect x="618.5" y="124" width="166" height="36" rx="8" fill="#a99bf0"/>
 <text x="701.5" y="148" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Settings</text>
-<rect x="618.5" y="166" width="166" height="36" rx="8" fill="#c4c4c4"/>
+<rect x="618.5" y="166" width="166" height="36" rx="8" fill="#f5d04c"/>
 <text x="701.5" y="190" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Promo</text>
-<rect x="618.5" y="208" width="166" height="36" rx="8" fill="#c4c4c4"/>
+<rect x="618.5" y="208" width="166" height="36" rx="8" fill="#f5d04c"/>
 <text x="701.5" y="232" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Fidelity</text>
-<rect x="618.5" y="250" width="166" height="36" rx="8" fill="#c4c4c4"/>
+<rect x="618.5" y="250" width="166" height="36" rx="8" fill="#f5d04c"/>
 <text x="701.5" y="274" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Referral</text>
-<rect x="618.5" y="292" width="166" height="36" rx="8" fill="#c4c4c4"/>
+<rect x="618.5" y="292" width="166" height="36" rx="8" fill="#2fb5b0"/>
 <text x="701.5" y="316" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Messages</text>
 <rect x="618.5" y="334" width="166" height="36" rx="8" fill="#c4c4c4"/>
 <text x="701.5" y="358" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Reports</text>
@@ -55,7 +55,7 @@
 <rect x="820" y="124" width="166" height="36" rx="8" fill="#7fb2f0"/>
 <text x="903" y="148" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Users</text>
 <path d="M903 394L903 442" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<rect x="2" y="444" width="996" height="74" rx="8" fill="#c4c4c4"/>
+<rect x="2" y="444" width="996" height="74" rx="8" fill="#a99bf0"/>
 <text x="500" y="476.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">One office backend</text>
 <text x="500" y="498" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">not signed in: 401, your role does not allow it: 403</text>
 <path d="M59 518L59 566" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
@@ -72,16 +72,16 @@
 <text x="437" y="592" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Tenant</text>
 <text x="437" y="614" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">manager</text>
 <path d="M563 518L563 566" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<rect x="506" y="568" width="114" height="58" rx="8" fill="#c4c4c4"/>
+<rect x="506" y="568" width="114" height="58" rx="8" fill="#f5d04c"/>
 <text x="563" y="603" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Promo</text>
 <path d="M689 518L689 566" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<rect x="632" y="568" width="114" height="58" rx="8" fill="#c4c4c4"/>
+<rect x="632" y="568" width="114" height="58" rx="8" fill="#f5d04c"/>
 <text x="689" y="603" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Fidelity</text>
 <path d="M815 518L815 566" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<rect x="758" y="568" width="114" height="58" rx="8" fill="#c4c4c4"/>
+<rect x="758" y="568" width="114" height="58" rx="8" fill="#f5d04c"/>
 <text x="815" y="603" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Referral</text>
 <path d="M941 518L941 566" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<rect x="884" y="568" width="114" height="58" rx="8" fill="#c4c4c4"/>
+<rect x="884" y="568" width="114" height="58" rx="8" fill="#2fb5b0"/>
 <text x="941" y="603" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Notification</text>
 <text x="500" y="662" font-size="16" font-weight="400" fill="#1f2328" text-anchor="middle">Each service keeps its own settings and rules.</text>
 </svg>

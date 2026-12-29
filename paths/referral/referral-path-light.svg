@@ -4,10 +4,10 @@
 <text x="102" y="29" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">User meets</text>
 <text x="102" y="51" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">the condition</text>
 <path d="M202 34L250 34" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<rect x="252" y="2" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<rect x="252" y="2" width="220" height="64" rx="8" fill="#f5d04c"/>
 <text x="362" y="29" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Make a</text>
 <text x="362" y="51" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">referral link</text>
-<rect x="512" y="2" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<rect x="512" y="2" width="220" height="64" rx="8" fill="#2fb5b0"/>
 <text x="622" y="29" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Tell the user</text>
 <text x="622" y="51" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">in app and email</text>
 <path d="M472 34L510 34" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
@@ -18,7 +18,7 @@
 <rect x="252" y="90" width="220" height="64" rx="8" fill="#7fb2f0"/>
 <text x="362" y="117" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Save who</text>
 <text x="362" y="139" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">referred them</text>
-<rect x="512" y="90" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<rect x="512" y="90" width="220" height="64" rx="8" fill="#f5d04c"/>
 <text x="622" y="128" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Start counting</text>
 <path d="M472 122L510 122" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
 <rect x="2" y="178" width="200" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
@@ -28,7 +28,7 @@
 <rect x="252" y="178" width="220" height="64" rx="8" fill="#f28c5c"/>
 <text x="362" y="205" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Close it</text>
 <text x="362" y="227" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">as done</text>
-<rect x="512" y="178" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<rect x="512" y="178" width="220" height="64" rx="8" fill="#f5d04c"/>
 <text x="622" y="205" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Add it</text>
 <text x="622" y="227" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">to the period</text>
 <path d="M472 210L510 210" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
@@ -36,7 +36,7 @@
 <text x="102" y="293" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">The period</text>
 <text x="102" y="315" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">ends</text>
 <path d="M202 298L250 298" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<rect x="252" y="266" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<rect x="252" y="266" width="220" height="64" rx="8" fill="#f5d04c"/>
 <text x="362" y="293" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Work out</text>
 <text x="362" y="315" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">the percentage</text>
 <rect x="512" y="266" width="220" height="64" rx="8" fill="#f28c5c"/>
@@ -53,6 +53,8 @@
 <text x="322" y="388" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Transaction service</text>
 <rect x="442" y="362" width="200" height="40" rx="8" fill="#57c957"/>
 <text x="542" y="388" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Wallet service</text>
-<rect x="662" y="362" width="200" height="40" rx="8" fill="#c4c4c4"/>
-<text x="762" y="388" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Referral, notifications</text>
+<rect x="662" y="362" width="200" height="40" rx="8" fill="#f5d04c"/>
+<text x="762" y="388" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Referral</text>
+<rect x="882" y="362" width="200" height="40" rx="8" fill="#2fb5b0"/>
+<text x="982" y="388" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Notification service</text>
 </svg>

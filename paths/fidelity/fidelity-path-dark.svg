@@ -7,7 +7,7 @@
 <rect x="252" y="2" width="220" height="64" rx="8" fill="#f28c5c"/>
 <text x="362" y="29" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Close it</text>
 <text x="362" y="51" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">as done</text>
-<rect x="512" y="2" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<rect x="512" y="2" width="220" height="64" rx="8" fill="#f5d04c"/>
 <text x="622" y="29" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Add its points</text>
 <text x="622" y="51" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">to the period</text>
 <path d="M472 34L510 34" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
@@ -15,7 +15,7 @@
 <text x="102" y="117" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle">The period</text>
 <text x="102" y="139" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle">ends</text>
 <path d="M202 122L250 122" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
-<rect x="252" y="90" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<rect x="252" y="90" width="220" height="64" rx="8" fill="#f5d04c"/>
 <text x="362" y="117" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Add up</text>
 <text x="362" y="139" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">the points</text>
 <rect x="512" y="90" width="220" height="64" rx="8" fill="#f28c5c"/>
@@ -30,7 +30,7 @@
 <text x="102" y="205" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle">User wants</text>
 <text x="102" y="227" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle">promo money</text>
 <path d="M202 210L250 210" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
-<rect x="252" y="178" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<rect x="252" y="178" width="220" height="64" rx="8" fill="#f5d04c"/>
 <text x="362" y="216" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Check the price</text>
 <rect x="512" y="178" width="220" height="64" rx="8" fill="#f28c5c"/>
 <text x="622" y="205" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Start a</text>
@@ -44,7 +44,7 @@
 <text x="102" y="293" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle">User wants</text>
 <text x="102" y="315" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle">a gift</text>
 <path d="M202 298L250 298" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
-<rect x="252" y="266" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<rect x="252" y="266" width="220" height="64" rx="8" fill="#f5d04c"/>
 <text x="362" y="304" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Check the price</text>
 <rect x="512" y="266" width="220" height="64" rx="8" fill="#f28c5c"/>
 <text x="622" y="293" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Start a</text>
@@ -66,7 +66,7 @@
 <text x="102" y="469" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle">Points expire or</text>
 <text x="102" y="491" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle">are taken back</text>
 <path d="M202 474L250 474" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
-<rect x="252" y="442" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<rect x="252" y="442" width="220" height="64" rx="8" fill="#f5d04c"/>
 <text x="362" y="469" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Work out</text>
 <text x="362" y="491" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">how many</text>
 <rect x="512" y="442" width="220" height="64" rx="8" fill="#f28c5c"/>
@@ -80,6 +80,6 @@
 <text x="102" y="564" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Transaction service</text>
 <rect x="222" y="538" width="200" height="40" rx="8" fill="#57c957"/>
 <text x="322" y="564" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Wallet service</text>
-<rect x="442" y="538" width="200" height="40" rx="8" fill="#c4c4c4"/>
+<rect x="442" y="538" width="200" height="40" rx="8" fill="#f5d04c"/>
 <text x="542" y="564" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Fidelity</text>
 </svg>

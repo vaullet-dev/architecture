@@ -48,7 +48,8 @@ A call needs one if it can move money, change an account or read an email addres
 
 | Caller | What it may do |
 |---|---|
-| Transaction service | Move money in wallets, create a user |
+| Transaction service | Move money in wallets, create a user, send a payout to the adapter |
+| Adapter | Start or change a transaction |
 | User service | Open and close wallets, report an account's state, start a payout, take back promo money and points |
 | Promo, Fidelity, Referral | Start a transaction |
 | Notification service | Read a user's address, language and agreement to offers |
