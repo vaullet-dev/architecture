@@ -20,12 +20,15 @@ Frontend keeps it on the server and gives the browser a session cookie.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/design/service-calls-dark.svg">
-  <img alt="How the user, transaction and wallet services call each other, and how Referral, Fidelity, Promo and notifications use the message relay" src="docs/design/service-calls-light.svg">
+  <img alt="Game providers and banks reach the transaction service through the adapter. The user and transaction services call each other and the wallet service, and Referral, Fidelity, Promo and notifications use the message relay" src="docs/design/service-calls-light.svg">
 </picture>
 
-The user, wallet and transaction services call each other over REST and wait, because each step needs the one before.
-Promo, Fidelity, Referral and notifications read the news from the [message relay](paths/relay/README.md), so nobody
-waits for them.
+The user and transaction services call each other and the wallet service over REST and wait, because each step needs the
+one before. Promo, Fidelity, Referral and notifications read the news from the [message relay](paths/relay/README.md),
+so nobody waits for them.
+
+Game providers and banks go through the adapter, which translates both ways and never touches a wallet. So the
+transaction service works the same for every provider.
 
 ## Decisions
 
@@ -42,7 +45,6 @@ We decided these on 21 December 2026:
 
 We decided these on 22 December 2026, for [step 1](step-1-plan.md):
 
-- **Tenant manager:** a service of its own creates tenants.
 - **Tenants apart:** each tenant has its own Keycloak realm, its own PostgreSQL schema in each service's database, and
   its own subdomain.
 - **Backend:** Java and Spring Boot, with our own wallet service on PostgreSQL.
@@ -55,7 +57,6 @@ We decided these on 22 December 2026, for [step 1](step-1-plan.md):
 We decided these on 23 December 2026, for the [wallet](paths/wallet/README.md):
 
 - **A wallet** is one row for a user, a currency and a type, cash or promo.
-- **A hold** is taken in full or released in full.
 - **A win** is split the way its bet was paid.
 - **A reversed deposit** is refused if the user has spent the money.
 - **A correction** needs a second person above the tenant's limit.
@@ -72,11 +73,9 @@ And on the same day, for the parts around them:
 
 - **Unknown user:** a transaction for a user we don't know creates the
   [user and the wallet](paths/user/README.md#a-user-who-arrives-with-a-transaction) first.
-- **Message relay:** a service of ours carries the news. Kafka replaces it later.
 - **Promo, Fidelity and Referral** are three services. None of them touches a wallet or calls another one.
 - **Settings:** a tenant sets everything itself, and each service keeps its own settings.
 - **[Back office](paths/back-office/README.md):** one app and one backend.
-- **Reports:** each service calculates its part, and the office backend caches the answers.
 
 We decided these on 25, 28 and 29 December 2026, for [promo](paths/promo/README.md),
 [referral](paths/referral/README.md), [fidelity](paths/fidelity/README.md) and
@@ -87,6 +86,7 @@ We decided these on 25, 28 and 29 December 2026, for [promo](paths/promo/README.
 - **Fidelity:** a user earns points on transactions, and turns them into promo money or a gift.
 - **Staff:** five fixed roles, in the same realm as the tenant's users.
 - **[Notifications](paths/notification/README.md):** messages in the app and by email, with texts the tenant can change.
+- **Adapter:** one service with a part for each provider. A tenant's own system calls our API instead.
 - **Copies:** [two of each service](step-1-plan.md#copies) that bets need, and one of each database at first.
 
 ## Features per service
@@ -99,8 +99,7 @@ picture.
   <img alt="Features per service: the steps for register, sign in, reset password or change login, close account, top up, pay, and see balance and history, coloured by the service that does each step" src="docs/design/features-per-service-light.svg">
 </picture>
 
-The first version serves betting platforms, and deposits use test money. The
-[transaction path](paths/transaction/README.md) shows a withdrawal from start to end.
+The [transaction path](paths/transaction/README.md) shows a withdrawal from start to end.
 
 These actions have no steps yet: ask for a refund, subscribe.
 
