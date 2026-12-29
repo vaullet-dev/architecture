@@ -36,8 +36,8 @@ at a time.
 
 - **We tell a user when they meet the condition,** in the app and by email, and say what they can earn. They can then
   send their link to friends. Users who met it before the tenant built the definition hear about it too.
-- **A new notification service sends the email,** if the user has agreed to get emails. A tenant with its own app gets
-  the message through our API and shows it there.
+- **The [notification service](../notification/README.md) sends the email,** if the user has agreed to get emails. A
+  tenant with its own app gets the message through our API and shows it there.
 - **The first link counts.** If Marko opens Ana's link and then Iva's, he is Ana's referred user, unless Ana's link has
   run out.
 - **The browser remembers the link,** so Marko has to sign up in the same one.
@@ -76,8 +76,6 @@ These rules hold:
 
 ## Open questions
 
-- **The notification service.** We have to agree on who writes the texts and in which languages, where the service reads
-  the email address, which other messages it sends, and how it copes when thousands of users meet the condition at once.
 - **Misuse, in the risk module.** Marko can deposit and withdraw the same €100 many times, and Ana earns a percentage of
   each deposit. One person can also be both of them.
 - **A percentage that costs too much, also in the risk module.** In a game that pays back 96%, the tenant keeps 4% of

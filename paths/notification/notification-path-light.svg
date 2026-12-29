@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 316" width="1300" height="316" role="img" aria-label="What happens for each message. Money moved or an account changed: the notification service reads the news, checks the tenant’s switch and shows the message in the app, the user service gives the address and the language, and the email goes out right away. An offer: the same, but the user service also says whether the user agreed to offers, and the email goes out in the hours the tenant set. Staff change a text: the notification service checks it, emails a test and saves it as a new version." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#1f2328" stroke-width="1.8"/></marker></defs>
+<rect x="2" y="2" width="200" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="102" y="29" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Money moved,</text>
+<text x="102" y="51" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">account changed</text>
+<path d="M202 34L250 34" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="252" y="2" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="362" y="29" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Read news,</text>
+<text x="362" y="51" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">check the switch</text>
+<rect x="512" y="2" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="622" y="29" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Show it</text>
+<text x="622" y="51" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">in the app</text>
+<path d="M472 34L510 34" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="772" y="2" width="220" height="64" rx="8" fill="#7fb2f0"/>
+<text x="882" y="29" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">3. Get address</text>
+<text x="882" y="51" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">and language</text>
+<path d="M732 34L770 34" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="1032" y="2" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="1142" y="29" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">4. Email it</text>
+<text x="1142" y="51" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">right away</text>
+<path d="M992 34L1030 34" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2" y="90" width="200" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="102" y="117" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">User gets</text>
+<text x="102" y="139" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">an offer</text>
+<path d="M202 122L250 122" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="252" y="90" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="362" y="117" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Read news,</text>
+<text x="362" y="139" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">check the switch</text>
+<rect x="512" y="90" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="622" y="117" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Show it</text>
+<text x="622" y="139" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">in the app</text>
+<path d="M472 122L510 122" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="772" y="90" width="220" height="64" rx="8" fill="#7fb2f0"/>
+<text x="882" y="117" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">3. Get address,</text>
+<text x="882" y="139" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">check agreement</text>
+<path d="M732 122L770 122" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="1032" y="90" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="1142" y="117" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">4. Email it in</text>
+<text x="1142" y="139" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">the set hours</text>
+<path d="M992 122L1030 122" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2" y="178" width="200" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="102" y="205" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Staff change</text>
+<text x="102" y="227" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">a text</text>
+<path d="M202 210L250 210" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="252" y="178" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="362" y="205" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Check</text>
+<text x="362" y="227" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">the text</text>
+<rect x="512" y="178" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="622" y="205" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. Email</text>
+<text x="622" y="227" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">a test</text>
+<path d="M472 210L510 210" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="772" y="178" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<text x="882" y="205" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">3. Save it as</text>
+<text x="882" y="227" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">a new version</text>
+<path d="M732 210L770 210" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2" y="274" width="200" height="40" rx="8" fill="#7fb2f0"/>
+<text x="102" y="300" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">User service</text>
+<rect x="222" y="274" width="200" height="40" rx="8" fill="#c4c4c4"/>
+<text x="322" y="300" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Notification service</text>
+</svg>

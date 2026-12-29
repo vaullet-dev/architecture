@@ -329,6 +329,14 @@ function drawDesign() {
       [['Points expire or', 'are taken back'], ['gray', '1. Work out', 'how many'], ['orange', '2. Start a', 'transaction'], ['green', '3. Take what’s left']],
     ]));
 
+  picture('notification-path', 1300, 316,
+    'What happens for each message. Money moved or an account changed: the notification service reads the news, checks the tenant’s switch and shows the message in the app, the user service gives the address and the language, and the email goes out right away. An offer: the same, but the user service also says whether the user agreed to offers, and the email goes out in the hours the tenant set. Staff change a text: the notification service checks it, emails a test and saves it as a new version.',
+    p => actionPaths(p, 274, [['blue', 'User service'], ['gray', 'Notification service']], [
+      [['Money moved,', 'account changed'], ['gray', '1. Read news,', 'check the switch'], ['gray', '2. Show it', 'in the app'], ['blue', '3. Get address', 'and language'], ['gray', '4. Email it', 'right away']],
+      [['User gets', 'an offer'], ['gray', '1. Read news,', 'check the switch'], ['gray', '2. Show it', 'in the app'], ['blue', '3. Get address,', 'check agreement'], ['gray', '4. Email it in', 'the set hours']],
+      [['Staff change', 'a text'], ['gray', '1. Check', 'the text'], ['gray', '2. Email', 'a test'], ['gray', '3. Save it as', 'a new version']],
+    ]));
+
   picture('money-routes', 1000, 560,
     'Every way money can move between a user\'s two wallets and the tenant\'s side. From the start, cash goes to and from the bank, the house and corrections. Later, with promos, promo money goes to and from the house, corrections and the promo budget, and a promo becomes cash once the user has bet it often enough. Promo money never reaches the bank.',
     p => {

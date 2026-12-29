@@ -106,7 +106,8 @@ These actions have no steps yet: ask for a refund, subscribe.
 ## Planned after the first version
 
 - **A payment provider** for top-ups with real money, and Linkerd before that.
-- **The message relay and Promo,** then Fidelity and Referral, with a notification service for emails.
+- **The message relay and Promo,** then Fidelity and Referral, with a
+  [notification service](paths/notification/README.md) for emails.
 
 ## Open questions
 
