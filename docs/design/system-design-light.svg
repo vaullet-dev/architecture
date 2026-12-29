@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1172" width="1300" height="1172" role="img" aria-label="The whole system. End users open the user app, a tenant’s staff open the back office, and our own staff use a command line tool. Traefik is the HTTPS entry for the apps, a tenant’s own system, game providers and banks. Behind it, Keycloak signs people in, the API gateway checks the token and picks the service, the office backend works for the tenant’s staff, and the adapter translates between the transaction service and the game providers and banks. The command line tool goes to the tenant manager. The core holds the user, wallet and transaction services, the message relay, notifications, Referral, Fidelity and Promo. The Linkerd mesh covers the calls between services. Each service has its own PostgreSQL database, with a schema for each tenant, and the databases are backed up to Hetzner storage. Notifications go out through an email provider. The other shared tools are OpenBao, monitoring, Argo CD and Kubernetes." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1256" width="1300" height="1256" role="img" aria-label="The whole system. End users open the user app, a tenant’s staff open the back office, and our own staff use a command line tool. Traefik is the HTTPS entry for the apps, a tenant’s own system, game providers and banks. Behind it, Keycloak signs people in, the API gateway checks the token and picks the service, the office backend works for the tenant’s staff, and the adapter translates between the transaction service and the game providers and banks. The command line tool goes to the tenant manager. The core holds the user, wallet and transaction services, the message relay, notifications, Referral, Fidelity and Promo. The Linkerd mesh covers the calls between services. The databases are on three PostgreSQL servers, one for money, one for accounts, and one for rewards, messages and the back office, with a schema for each tenant and backups on Hetzner storage. Notifications go out through an email provider. The other shared tools are OpenBao, Grafana with Prometheus, Loki and Tempo, Argo CD and Kubernetes." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
 <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#1f2328" stroke-width="1.8"/></marker></defs>
 <text x="260" y="20" font-size="20" font-weight="400" fill="#59636e" text-anchor="start">The outer world</text>
 <rect x="260" y="34" width="130" height="56" rx="28" fill="none" stroke="#1f2328" stroke-width="2"/>
@@ -37,102 +37,109 @@
 <path d="M868 90L868 250" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
 <path d="M994 90L994 250" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
 <text x="254" y="366" font-size="20" font-weight="400" fill="#59636e" text-anchor="start">Linkerd mesh</text>
-<rect x="250" y="376" width="1040" height="464" rx="8" fill="none" stroke="#818b98" stroke-width="2"/>
-<rect x="270" y="400" width="300" height="64" rx="8" fill="#2fb5b0"/>
+<rect x="250" y="376" width="1040" height="486" rx="8" fill="none" stroke="#818b98" stroke-width="2"/>
+<rect x="270" y="400" width="300" height="86" rx="8" fill="#2fb5b0"/>
 <text x="420" y="427.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">API gateway</text>
-<text x="420" y="449" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">checks tokens, picks the service</text>
-<rect x="596" y="400" width="190" height="64" rx="8" fill="#a99bf0"/>
-<text x="691" y="427.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Office backend</text>
-<text x="691" y="449" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">for the tenant’s staff</text>
-<rect x="812" y="400" width="272" height="64" rx="8" fill="#2fb5b0"/>
-<text x="948" y="427.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Adapter</text>
-<text x="948" y="449" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">translates both ways</text>
-<rect x="1110" y="400" width="160" height="64" rx="8" fill="#a99bf0"/>
-<text x="1190" y="427.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Tenant manager</text>
-<text x="1190" y="449" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">creates tenants</text>
+<text x="420" y="449" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Spring Cloud Gateway</text>
+<text x="420" y="471" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">checks tokens, picks the service</text>
+<rect x="596" y="400" width="190" height="86" rx="8" fill="#a99bf0"/>
+<text x="691" y="438.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Office backend</text>
+<text x="691" y="460" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">for the tenant’s staff</text>
+<rect x="812" y="400" width="272" height="86" rx="8" fill="#2fb5b0"/>
+<text x="948" y="438.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Adapter</text>
+<text x="948" y="460" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">translates both ways</text>
+<rect x="1110" y="400" width="160" height="86" rx="8" fill="#a99bf0"/>
+<text x="1190" y="438.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Tenant manager</text>
+<text x="1190" y="460" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">creates tenants</text>
 <path d="M440 316L440 398" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
 <path d="M691 316L691 398" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
 <path d="M900 316L900 398" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
 <path d="M1050 400L1050 92" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
 <path d="M1200 200L1200 398" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<text x="274" y="514" font-size="20" font-weight="400" fill="#59636e" text-anchor="start">The core</text>
-<rect x="270" y="524" width="1000" height="296" rx="8" fill="none" stroke="#818b98" stroke-width="2"/>
-<path d="M440 464L440 522" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<path d="M691 464L691 522" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<path d="M1030 464L1030 552" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<path d="M1060 554L1060 466" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<path d="M1190 464L1190 522" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<rect x="290" y="554" width="300" height="64" rx="8" fill="#7fb2f0"/>
-<text x="440" y="581.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">User service</text>
-<text x="440" y="603" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">accounts</text>
-<rect x="620" y="554" width="300" height="64" rx="8" fill="#57c957"/>
-<text x="770" y="581.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Wallet service</text>
-<text x="770" y="603" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">holds and balances</text>
-<rect x="950" y="554" width="300" height="64" rx="8" fill="#f28c5c"/>
-<text x="1100" y="581.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Transaction service</text>
-<text x="1100" y="603" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">state machine</text>
-<rect x="290" y="644" width="960" height="64" rx="8" fill="#c4c4c4"/>
-<text x="770" y="671.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Message relay</text>
-<text x="770" y="693" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">news between the services, Kafka later</text>
-<rect x="290" y="734" width="222" height="64" rx="8" fill="#2fb5b0"/>
-<text x="401" y="761.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Notifications</text>
-<text x="401" y="783" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">app and email</text>
-<rect x="536" y="734" width="222" height="64" rx="8" fill="#f5d04c"/>
-<text x="647" y="761.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Referral</text>
-<text x="647" y="783" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">pays referrers</text>
-<rect x="782" y="734" width="222" height="64" rx="8" fill="#f5d04c"/>
-<text x="893" y="761.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Fidelity</text>
-<text x="893" y="783" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">points and gifts</text>
-<rect x="1028" y="734" width="222" height="64" rx="8" fill="#f5d04c"/>
-<text x="1139" y="761.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Promo</text>
-<text x="1139" y="783" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">promo rules</text>
-<text x="14" y="900" font-size="20" font-weight="400" fill="#59636e" text-anchor="start">PostgreSQL, one database for each service</text>
-<rect x="10" y="910" width="1280" height="104" rx="8" fill="none" stroke="#818b98" stroke-width="2"/>
-<path d="M770 840L770 908" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<text x="782" y="880" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">a schema for each tenant</text>
-<path d="M24 935V989a53 13 0 0 0 106 0V935z" fill="#7fb2f0"/>
-<ellipse cx="77" cy="935" rx="53" ry="13" fill="#5f93d3"/>
-<text x="77" y="974.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Users</text>
-<path d="M136 935V989a53 13 0 0 0 106 0V935z" fill="#57c957"/>
-<ellipse cx="189" cy="935" rx="53" ry="13" fill="#45a745"/>
-<text x="189" y="974.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Wallets</text>
-<path d="M248 935V989a66 13 0 0 0 132 0V935z" fill="#f28c5c"/>
-<ellipse cx="314" cy="935" rx="66" ry="13" fill="#c9744c"/>
-<text x="314" y="974.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Transactions</text>
-<path d="M386 935V989a53 13 0 0 0 106 0V935z" fill="#f5d04c"/>
-<ellipse cx="439" cy="935" rx="53" ry="13" fill="#cfa92b"/>
-<text x="439" y="974.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Referrals</text>
-<path d="M498 935V989a53 13 0 0 0 106 0V935z" fill="#f5d04c"/>
-<ellipse cx="551" cy="935" rx="53" ry="13" fill="#cfa92b"/>
-<text x="551" y="974.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Points</text>
-<path d="M610 935V989a53 13 0 0 0 106 0V935z" fill="#f5d04c"/>
-<ellipse cx="663" cy="935" rx="53" ry="13" fill="#cfa92b"/>
-<text x="663" y="974.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Promos</text>
-<path d="M722 935V989a53 13 0 0 0 106 0V935z" fill="#a99bf0"/>
-<ellipse cx="775" cy="935" rx="53" ry="13" fill="#8678cf"/>
-<text x="775" y="974.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Tenants</text>
-<path d="M834 935V989a53 13 0 0 0 106 0V935z" fill="#a99bf0"/>
-<ellipse cx="887" cy="935" rx="53" ry="13" fill="#8678cf"/>
-<text x="887" y="974.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Staff log</text>
-<path d="M946 935V989a53 13 0 0 0 106 0V935z" fill="#2fb5b0"/>
-<ellipse cx="999" cy="935" rx="53" ry="13" fill="#238f8b"/>
-<text x="999" y="974.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Providers</text>
-<path d="M1058 935V989a53 13 0 0 0 106 0V935z" fill="#2fb5b0"/>
-<ellipse cx="1111" cy="935" rx="53" ry="13" fill="#238f8b"/>
-<text x="1111" y="974.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Messages</text>
-<path d="M1170 935V989a53 13 0 0 0 106 0V935z" fill="#c4c4c4"/>
-<ellipse cx="1223" cy="935" rx="53" ry="13" fill="#a3a3a3"/>
-<text x="1223" y="974.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">News</text>
-<rect x="10" y="1046" width="413" height="64" rx="8" fill="#c4c4c4"/>
-<text x="216.5" y="1073.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Kubernetes</text>
-<text x="216.5" y="1095" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">three virtual servers</text>
-<rect x="443" y="1046" width="414" height="64" rx="8" fill="#c4c4c4"/>
-<text x="650" y="1073.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Argo CD</text>
-<text x="650" y="1095" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">deploys from Git</text>
-<rect x="877" y="1046" width="413" height="64" rx="8" fill="#c4c4c4"/>
-<text x="1083.5" y="1073.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Backups</text>
-<text x="1083.5" y="1095" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">on Hetzner storage</text>
-<path d="M1083 1014L1083 1044" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="274" y="536" font-size="20" font-weight="400" fill="#59636e" text-anchor="start">The core</text>
+<rect x="270" y="546" width="1000" height="296" rx="8" fill="none" stroke="#818b98" stroke-width="2"/>
+<path d="M440 486L440 544" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<path d="M691 486L691 544" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<path d="M1030 486L1030 574" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<path d="M1060 576L1060 488" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<path d="M1190 486L1190 544" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="290" y="576" width="300" height="64" rx="8" fill="#7fb2f0"/>
+<text x="440" y="603.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">User service</text>
+<text x="440" y="625" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">accounts</text>
+<rect x="620" y="576" width="300" height="64" rx="8" fill="#57c957"/>
+<text x="770" y="603.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Wallet service</text>
+<text x="770" y="625" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">holds and balances</text>
+<rect x="950" y="576" width="300" height="64" rx="8" fill="#f28c5c"/>
+<text x="1100" y="603.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Transaction service</text>
+<text x="1100" y="625" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">state machine</text>
+<rect x="290" y="666" width="960" height="64" rx="8" fill="#c4c4c4"/>
+<text x="770" y="693.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Message relay</text>
+<text x="770" y="715" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">news between the services, Kafka later</text>
+<rect x="290" y="756" width="222" height="64" rx="8" fill="#2fb5b0"/>
+<text x="401" y="783.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Notifications</text>
+<text x="401" y="805" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">app and email</text>
+<rect x="536" y="756" width="222" height="64" rx="8" fill="#f5d04c"/>
+<text x="647" y="783.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Referral</text>
+<text x="647" y="805" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">pays referrers</text>
+<rect x="782" y="756" width="222" height="64" rx="8" fill="#f5d04c"/>
+<text x="893" y="783.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Fidelity</text>
+<text x="893" y="805" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">points and gifts</text>
+<rect x="1028" y="756" width="222" height="64" rx="8" fill="#f5d04c"/>
+<text x="1139" y="783.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Promo</text>
+<text x="1139" y="805" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">promo rules</text>
+<text x="14" y="922" font-size="20" font-weight="400" fill="#59636e" text-anchor="start">PostgreSQL, three servers</text>
+<rect x="10" y="932" width="1280" height="166" rx="8" fill="none" stroke="#818b98" stroke-width="2"/>
+<path d="M770 862L770 930" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="782" y="902" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">a schema for each tenant</text>
+<text x="28" y="966" font-size="20" font-weight="400" fill="#59636e" text-anchor="start">Money</text>
+<rect x="24" y="976" width="256" height="108" rx="8" fill="none" stroke="#818b98" stroke-width="2"/>
+<text x="298" y="966" font-size="20" font-weight="400" fill="#59636e" text-anchor="start">Accounts</text>
+<rect x="294" y="976" width="320" height="108" rx="8" fill="none" stroke="#818b98" stroke-width="2"/>
+<text x="632" y="966" font-size="20" font-weight="400" fill="#59636e" text-anchor="start">Rewards, messages, back office</text>
+<rect x="628" y="976" width="648" height="108" rx="8" fill="none" stroke="#818b98" stroke-width="2"/>
+<path d="M38 1003V1057a48 13 0 0 0 96 0V1003z" fill="#57c957"/>
+<ellipse cx="86" cy="1003" rx="48" ry="13" fill="#45a745"/>
+<text x="86" y="1042.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Wallets</text>
+<path d="M142 1003V1057a62 13 0 0 0 124 0V1003z" fill="#f28c5c"/>
+<ellipse cx="204" cy="1003" rx="62" ry="13" fill="#c9744c"/>
+<text x="204" y="1042.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Transactions</text>
+<path d="M308 1003V1057a46 13 0 0 0 92 0V1003z" fill="#7fb2f0"/>
+<ellipse cx="354" cy="1003" rx="46" ry="13" fill="#5f93d3"/>
+<text x="354" y="1042.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Users</text>
+<path d="M408 1003V1057a46 13 0 0 0 92 0V1003z" fill="#c4c4c4"/>
+<ellipse cx="454" cy="1003" rx="46" ry="13" fill="#a3a3a3"/>
+<text x="454" y="1042.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Logins</text>
+<path d="M508 1003V1057a46 13 0 0 0 92 0V1003z" fill="#a99bf0"/>
+<ellipse cx="554" cy="1003" rx="46" ry="13" fill="#8678cf"/>
+<text x="554" y="1042.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Tenants</text>
+<path d="M642 1003V1057a45 13 0 0 0 90 0V1003z" fill="#f5d04c"/>
+<ellipse cx="687" cy="1003" rx="45" ry="13" fill="#cfa92b"/>
+<text x="687" y="1042.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Promos</text>
+<path d="M740 1003V1057a45 13 0 0 0 90 0V1003z" fill="#f5d04c"/>
+<ellipse cx="785" cy="1003" rx="45" ry="13" fill="#cfa92b"/>
+<text x="785" y="1042.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Points</text>
+<path d="M838 1003V1057a48 13 0 0 0 96 0V1003z" fill="#f5d04c"/>
+<ellipse cx="886" cy="1003" rx="48" ry="13" fill="#cfa92b"/>
+<text x="886" y="1042.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Referrals</text>
+<path d="M942 1003V1057a50 13 0 0 0 100 0V1003z" fill="#2fb5b0"/>
+<ellipse cx="992" cy="1003" rx="50" ry="13" fill="#238f8b"/>
+<text x="992" y="1042.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Messages</text>
+<path d="M1050 1003V1057a45 13 0 0 0 90 0V1003z" fill="#c4c4c4"/>
+<ellipse cx="1095" cy="1003" rx="45" ry="13" fill="#a3a3a3"/>
+<text x="1095" y="1042.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">News</text>
+<path d="M1148 1003V1057a57 13 0 0 0 114 0V1003z" fill="#a99bf0"/>
+<ellipse cx="1205" cy="1003" rx="57" ry="13" fill="#8678cf"/>
+<text x="1205" y="1042.5" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Back office</text>
+<rect x="10" y="1130" width="413" height="64" rx="8" fill="#c4c4c4"/>
+<text x="216.5" y="1157.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Kubernetes</text>
+<text x="216.5" y="1179" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">three virtual servers</text>
+<rect x="443" y="1130" width="414" height="64" rx="8" fill="#c4c4c4"/>
+<text x="650" y="1157.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Argo CD</text>
+<text x="650" y="1179" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">deploys from Git</text>
+<rect x="877" y="1130" width="413" height="64" rx="8" fill="#c4c4c4"/>
+<text x="1083.5" y="1157.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Backups</text>
+<text x="1083.5" y="1179" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">on Hetzner storage</text>
+<path d="M1083 1098L1083 1128" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
 <text x="14" y="366" font-size="20" font-weight="400" fill="#59636e" text-anchor="start">Shared tools</text>
 <rect x="10" y="400" width="220" height="86" rx="8" fill="#c4c4c4"/>
 <text x="120" y="427.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Keycloak</text>
@@ -141,30 +148,31 @@
 <rect x="10" y="526" width="220" height="64" rx="8" fill="#c4c4c4"/>
 <text x="120" y="553.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">OpenBao</text>
 <text x="120" y="575" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">passwords and keys</text>
-<rect x="10" y="630" width="220" height="64" rx="8" fill="#c4c4c4"/>
+<rect x="10" y="630" width="220" height="86" rx="8" fill="#c4c4c4"/>
 <text x="120" y="657.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Monitoring</text>
-<text x="120" y="679" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">metrics, logs, traces</text>
-<rect x="10" y="734" width="220" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
-<text x="120" y="772" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle"></text>
-<text x="120" y="761.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Email provider</text>
-<text x="120" y="783" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">sends our emails</text>
-<path d="M288 766L232 766" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<text x="120" y="679" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Grafana, Prometheus,</text>
+<text x="120" y="701" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Loki, Tempo</text>
+<rect x="10" y="756" width="220" height="64" rx="8" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="120" y="794" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle"></text>
+<text x="120" y="783.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Email provider</text>
+<text x="120" y="805" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">sends our emails</text>
+<path d="M288 788L232 788" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
 <path d="M190 316L190 398" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<path d="M268 432L232 432" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
-<rect x="10" y="1134" width="26" height="16" rx="4" fill="#7fb2f0"/>
-<text x="44" y="1147" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">accounts</text>
-<rect x="150" y="1134" width="26" height="16" rx="4" fill="#57c957"/>
-<text x="184" y="1147" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">wallets</text>
-<rect x="278" y="1134" width="26" height="16" rx="4" fill="#f28c5c"/>
-<text x="312" y="1147" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">transactions</text>
-<rect x="445" y="1134" width="26" height="16" rx="4" fill="#f5d04c"/>
-<text x="479" y="1147" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">rewards</text>
-<rect x="580" y="1134" width="26" height="16" rx="4" fill="#a99bf0"/>
-<text x="614" y="1147" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">administration</text>
-<rect x="760" y="1134" width="26" height="16" rx="4" fill="#2fb5b0"/>
-<text x="794" y="1147" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">talks to the outside</text>
-<rect x="975" y="1134" width="26" height="16" rx="4" fill="#c4c4c4"/>
-<text x="1009" y="1147" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">shared tools</text>
-<rect x="1140" y="1134" width="26" height="16" rx="4" fill="none" stroke="#1f2328" stroke-width="2"/>
-<text x="1174" y="1147" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">outer world</text>
+<path d="M268 443L232 443" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#head)"/>
+<rect x="10" y="1218" width="26" height="16" rx="4" fill="#7fb2f0"/>
+<text x="44" y="1231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">accounts</text>
+<rect x="150" y="1218" width="26" height="16" rx="4" fill="#57c957"/>
+<text x="184" y="1231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">wallets</text>
+<rect x="278" y="1218" width="26" height="16" rx="4" fill="#f28c5c"/>
+<text x="312" y="1231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">transactions</text>
+<rect x="445" y="1218" width="26" height="16" rx="4" fill="#f5d04c"/>
+<text x="479" y="1231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">rewards</text>
+<rect x="580" y="1218" width="26" height="16" rx="4" fill="#a99bf0"/>
+<text x="614" y="1231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">administration</text>
+<rect x="760" y="1218" width="26" height="16" rx="4" fill="#2fb5b0"/>
+<text x="794" y="1231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">talks to the outside</text>
+<rect x="975" y="1218" width="26" height="16" rx="4" fill="#c4c4c4"/>
+<text x="1009" y="1231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">shared tools</text>
+<rect x="1140" y="1218" width="26" height="16" rx="4" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="1174" y="1231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">outer world</text>
 </svg>
