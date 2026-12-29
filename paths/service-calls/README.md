@@ -2,8 +2,8 @@
 
 How a service knows who is calling, and what the caller may do.
 [ADR 008](../../docs/adr/008-service-to-service-authentication.md) decided the three checks for the earlier version. We
-took them over on 29 December 2026, and what we add is still a [proposal](#proposals). The new services don't have any
-of it yet.
+took them over on 29 December 2026 and adapted them, because all tenants now share the services. The new services
+don't have any of it yet.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="service-checks-dark.svg">
@@ -14,13 +14,14 @@ The [architecture page](../../arch.md) shows which services call each other.
 
 ## Three checks
 
-| Check | What it does | Which calls |
-|---|---|---|
-| Network rules | Each service lists who may call it, and everyone else is shut out | All |
-| Linkerd | Encrypts the call and proves which service made it | All |
-| Keycloak token | Says what the caller may do | The [sensitive ones](#proposals) |
+| Check | What it does | Which calls | When we add it |
+|---|---|---|---|
+| Network rules | Each service lists who may call it, and everyone else is shut out | All | Step 1, with the foundation |
+| Linkerd | Encrypts the call and proves which service made it | All | Before real money |
+| Keycloak token | Says what the caller may do | The [sensitive ones](#which-calls-need-a-token) | Step 1, with each service |
 
-Each check works without the others, so one mistake in a setting doesn't open the wallets.
+Each check works without the others, so one mistake in a setting doesn't open the wallets. Until we add
+Linkerd, calls inside the cluster aren't encrypted.
 
 ## Rules for tokens
 
@@ -35,15 +36,15 @@ Each check works without the others, so one mistake in a setting doesn't open th
 **Linkerd's main certificate has an end date.** If we miss it, all calls between services fail. We get an alert 30 days
 before, and practise the change.
 
-## Proposals
-
-In the earlier version each customer had its own cluster and realm. Now all tenants share the services, so we still have
-to agree on these:
+## Realms and tenants
 
 - **Services sign in to a realm of our own,** because they work for all tenants. Our own staff sign in there too.
 - **Each call names the tenant,** next to the user's ID. A service refuses a call without one. It uses the name to pick
   the [tenant's schema](../tenant/README.md#how-we-keep-tenants-apart).
-- **A call needs a token if it can move money or change an account:**
+
+## Which calls need a token
+
+A call needs one if it can move money or change an account:
 
 | Caller | What it may do |
 |---|---|
@@ -58,8 +59,6 @@ False news could make Promo give out money, so sending it needs a token. Reading
 
 ## Open questions
 
-- **When we add each check.** The [step 1 plan](../../step-1-plan.md) doesn't say. The cluster has no network rules and
-  no Linkerd today.
 - **How a tenant's own system and game providers sign in.** We decide it together with the API.
 - **Who can reach the servers and databases directly,** and how we log that.
 

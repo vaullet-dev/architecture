@@ -59,7 +59,8 @@ version](../../docs/adr/006-authentication-and-identity.md#roles).
   mark an order as picked up, for example. Corrections always stay with Finance.
 - **A config admin changes rules alone,** and we log each change.
 - **Staff have no wallet.**
-- **Our own staff can only read** a tenant's back office.
+- **Our own staff can only read** a tenant's back office. They sign in to a [realm of our
+  own](../service-calls/README.md#realms-and-tenants).
 
 ## Reports
 
@@ -92,7 +93,5 @@ where users see and use their points.
 ## Open questions
 
 - **The first super admin.** Proposal: our staff add one when they create the tenant.
-- **Where our own staff sign in,** because they belong to no tenant's realm. Proposal: in a [realm of our
-  own](../service-calls/README.md#proposals).
 
 [All paths](../../README.md#the-paths)
