@@ -1,6 +1,6 @@
 # Referral path
 
-How a user earns promo money by bringing other users. We agreed this on 25 December 2026 and updated it on 28 December.
+How a user earns promo money by bringing other users. We agreed this on 25 December 2026 and updated it on 29 December.
 We haven't built any of it yet.
 
 <picture>
@@ -71,6 +71,9 @@ These rules hold:
 
 - **We pay once for each referrer and period.** A retry pays nothing twice.
 - **The definition keeps all its versions.** Referral uses the one that was valid when the transaction started.
+- **If staff [block](../user/README.md#account-states) the referrer,** we keep counting, and pay once they unblock the
+  account.
+- **If the referrer [closes the account](../user/README.md#how-an-account-closes),** what we haven't paid yet ends.
 - **Referral never touches a wallet or calls Promo.** Its transaction carries the end date and the betting settings, and
   Promo reads them there.
 
@@ -80,7 +83,6 @@ These rules hold:
   each deposit. One person can also be both of them.
 - **A percentage that costs too much, also in the risk module.** In a game that pays back 96%, the tenant keeps 4% of
   the bets. A higher percentage loses money.
-- **A referrer who is blocked,** or who closes the account before the period ends.
 - **Starting late.** Referral has to [learn the past](../relay/README.md#open-questions) too.
 
 [All paths](../../README.md#the-paths)

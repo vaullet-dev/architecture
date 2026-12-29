@@ -30,12 +30,13 @@ All pages share one backend, because few people use a back office at the same ti
 | Promo | Build [promo rules](../promo/README.md#the-wizard) in a wizard, see the running promos and what each rule has cost | Promo |
 | Fidelity | Build the [fidelity definition](../fidelity/README.md#the-fidelity-wizard) in a wizard, send or refuse gifts, see the points that users still have | Fidelity |
 | Referral | Build the [referral definition](../referral/README.md#the-referral-wizard) in a wizard, see each referrer's users and what they earned | Referral |
-| Messages | Change [texts and languages](../notification/README.md#rules), switch messages off, set the hours for offers | Notification service |
+| Messages | Change the [texts](../notification/README.md#rules), switch messages off, set the hours for offers and how long the app shows a message | Notification service |
 | Reports | Pick what to count and how to split it | All of them |
 | Staff | Add staff, give them roles, turn off an account | User service, with Keycloak |
-| Settings | Set the currencies, the time zone and how long we keep records | Tenant manager |
+| Settings | Set the currencies, languages, time zone, the address for emails and how long we keep records | Tenant manager |
 
-A tenant does all of this without us. Our own staff create tenants in a [separate tool](../tenant/README.md).
+A tenant does all of this without us. Our own staff create tenants with a [separate tool](../tenant/README.md), and
+invite the first super admin.
 
 ## Roles
 
@@ -90,9 +91,5 @@ service calculates its part. The office backend puts the parts together and cach
 
 Two pages in the user app: one where each referrer sees their link, the users they brought and what they earned, and one
 where users see and use their points.
-
-## Open questions
-
-- **The first super admin.** Proposal: our staff add one when they create the tenant.
 
 [All paths](../../README.md#the-paths)

@@ -49,7 +49,7 @@ A call needs one if it can move money, change an account or read an email addres
 | Caller | What it may do |
 |---|---|
 | Transaction service | Move money in wallets, create a user |
-| User service | Open and close wallets, report an account's state, start a payout |
+| User service | Open and close wallets, report an account's state, start a payout, take back promo money and points |
 | Promo, Fidelity, Referral | Start a transaction |
 | Notification service | Read a user's address, language and agreement to offers |
 | Office backend | What staff do, with the name of the staff member |

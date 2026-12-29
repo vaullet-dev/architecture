@@ -1,7 +1,7 @@
 # Promo path
 
-How a user gets promo money, and what happens to it. We agreed this on 25 December 2026, and we haven't
-built any of it yet.
+How a user gets promo money, and what happens to it. We agreed this on 25 December 2026 and updated it on
+29 December. We haven't built any of it yet.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="promo-path-dark.svg">
@@ -19,7 +19,10 @@ first.
   first](../wallet/README.md#promo-money).
 - **Every active rule that matches gives its own promo.** With two birthday rules, a user gets two promos.
 - **We [tell the user](../notification/README.md#messages)** when a promo arrives and when it ends soon.
-- **What's left goes back to the tenant** when a promo runs out or is cancelled.
+- **What's left goes back to the tenant** when a promo runs out or is cancelled, or when the user
+  [closes the account](../user/README.md#how-an-account-closes).
+- **If staff [block](../user/README.md#account-states) the user,** promos keep their end dates. New ones wait until
+  staff unblock the account.
 - **Promo money from [Referral](../referral/README.md) or [Fidelity](../fidelity/README.md) is a promo too,** and Promo
   counts its bets.
 
@@ -78,15 +81,16 @@ birthday, so Promo stores no birth dates. A user who hasn't entered one gets no 
 
 ## Money routes
 
-The [picture on the transaction page](../transaction/README.md#money-routes) shows these too. Promo starts them.
-Referral uses the first one to [pay a referrer](../referral/README.md#how-we-pay-it), and Fidelity to [turn points into
-promo money](../fidelity/README.md#points-routes):
+The [picture on the transaction page](../transaction/README.md#money-routes) shows these too. Promo starts them, and the
+user service the last one when an account closes. Referral uses the first one to
+[pay a referrer](../referral/README.md#how-we-pay-it), and Fidelity to
+[turn points into promo money](../fidelity/README.md#points-routes):
 
 | Route | When |
 |---|---|
 | promo budget → promo wallet | Promo gives a promo |
 | promo wallet → cash | The user has bet the promo often enough |
-| promo wallet → promo budget | The promo runs out or is cancelled |
+| promo wallet → promo budget | The promo runs out or is cancelled, or the account closes |
 
 ## Open questions
 

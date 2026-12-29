@@ -150,28 +150,30 @@ function drawDesign() {
       p.box(882, 732, 416, 88, 'green', 'Wallet service', 'Wallets, holds and balances');
     });
 
-  picture('tenant-creation', 1300, 244,
-    'Our staff ask the tenant manager for a new tenant. It saves the tenant as setting up, creates its realm in Keycloak, and asks the user, transaction and wallet services to prepare their data. Then it saves the basics as version 1, creates API keys in OpenBao, checks the tenant and sets it active.',
+  picture('tenant-creation', 1300, 260,
+    'Our staff ask the tenant manager for a new tenant. It saves the tenant as setting up, creates its realm in Keycloak, and asks the user, transaction and wallet services to prepare their data. Then it saves the basics as version 1, creates API keys in OpenBao, checks the tenant and sets it active. Last, it invites the tenant\'s first super admin by email.',
     p => {
-      p.pill(2, 90, 112, 64, 'Our staff');
-      p.step(150, 90, 158, 64, 'purple', '1. Save tenant', 'as "setting up"');
-      p.step(344, 90, 150, 64, 'gray', '2. Create realm', '(Keycloak)');
+      p.pill(2, 98, 112, 64, 'Our staff');
+      p.step(150, 98, 158, 64, 'purple', '1. Save tenant', 'as "setting up"');
+      p.step(344, 98, 150, 64, 'gray', '2. Create realm', '(Keycloak)');
       p.step(530, 2, 180, 64, 'blue', '3. Prepare data', '(User service)');
-      p.step(530, 90, 180, 64, 'orange', '3. Prepare data', '(Transaction service)');
-      p.step(530, 178, 180, 64, 'green', '3. Prepare data', '(Wallet service)');
-      p.step(746, 90, 168, 64, 'purple', '4. Save the basics,', 'version 1');
-      p.step(950, 90, 158, 64, 'gray', '5. Create API keys', '(OpenBao)');
-      p.step(1144, 90, 154, 64, 'purple', '6. Check, then', 'set "active"');
-      p.arrow([114, 122], [148, 122]);
-      p.arrow([308, 122], [342, 122]);
-      p.arrow([494, 122], [528, 122]);
-      p.arrow([710, 122], [744, 122]);
-      for (const y of [34, 210]) {
-        p.arrow([494, 122], [511, 122], [511, y], [528, y]);
-        p.arrow([710, y], [727, y], [727, 122], [744, 122]);
+      p.step(530, 98, 180, 64, 'orange', '3. Prepare data', '(Transaction service)');
+      p.step(530, 194, 180, 64, 'green', '3. Prepare data', '(Wallet service)');
+      p.step(746, 98, 168, 64, 'purple', '4. Save the basics,', 'version 1');
+      p.step(950, 98, 158, 64, 'gray', '5. Create API keys', '(OpenBao)');
+      p.step(1144, 98, 154, 64, 'purple', '6. Check, then', 'set "active"');
+      p.arrow([114, 130], [148, 130]);
+      p.arrow([308, 130], [342, 130]);
+      p.arrow([494, 130], [528, 130]);
+      p.arrow([710, 130], [744, 130]);
+      for (const y of [34, 226]) {
+        p.arrow([494, 130], [511, 130], [511, y], [528, y]);
+        p.arrow([710, y], [727, y], [727, 130], [744, 130]);
       }
-      p.arrow([914, 122], [948, 122]);
-      p.arrow([1108, 122], [1142, 122]);
+      p.arrow([914, 130], [948, 130]);
+      p.arrow([1108, 130], [1142, 130]);
+      p.step(1144, 194, 154, 64, 'purple', '7. Invite first', 'super admin');
+      p.arrow([1221, 162], [1221, 192]);
     });
 
   picture('wallet-creation', 1300, 206,
@@ -218,7 +220,7 @@ function drawDesign() {
     });
 
   picture('user-path', 1300, 772,
-    'Seven user paths. Register: Keycloak creates the login and confirms the email, the user service creates the user, the wallet service opens the wallet. Sign in: Keycloak checks the login, the user service finds or creates the user, the wallet service reads the wallet. Add details: the user service saves the name and birth date. Reset password or change login: Keycloak confirms the identity, then saves the change. Close account: Keycloak asks for a new sign-in, the user service sets the account to closing, the transaction service stops new bets and settles open ones, then pays the money out, the wallet service closes the wallet if it is empty, Keycloak disables the login, the user service sets the account to closed. Reopen account, by staff: the user service checks that records still exist, the wallet service reopens the wallet, the transaction service allows new transactions, Keycloak enables the login. Block account, by staff: the user service sets the account to blocked, the transaction service refuses new transactions.',
+    'Seven user paths. Register: Keycloak creates the login and confirms the email, the user service creates the user, the wallet service opens the wallet. Sign in: Keycloak checks the login, the user service finds or creates the user, the wallet service reads the wallet. Add details: the user service saves the name and birth date. Reset password or change login: Keycloak confirms the identity, then saves the change. Close account: Keycloak asks for a new sign-in, the user service sets the account to closing, the transaction service stops new bets and settles open ones, then pays out the cash and ends promos and points, the wallet service closes the wallet if it is empty, Keycloak disables the login, the user service sets the account to closed. Reopen account, by staff: the user service checks that records still exist, the wallet service reopens the wallet, the transaction service allows new transactions, Keycloak enables the login. Block account, by staff: the user service sets the account to blocked, the transaction service refuses new transactions.',
     p => {
       const x = i => 252 + 260 * i;
       const row = (y, steps) => steps.forEach(([color, ...words], i) => {
@@ -234,7 +236,7 @@ function drawDesign() {
       path(90, ['Sign in'], ['gray', '1. Check login'], ['blue', '2. Find user,', 'or create it'], ['green', '3. Read wallet']);
       path(178, ['Add details'], ['blue', '1. Save name', 'and birth date']);
       path(266, ['Reset password,', 'change login'], ['gray', '1. Confirm identity'], ['gray', '2. Save change']);
-      path(354, ['Close account'], ['gray', '1. Sign in again'], ['blue', '2. Set to closing'], ['orange', '3. Stop new bets,', 'settle open ones'], ['orange', '4. Pay the', 'money out']);
+      path(354, ['Close account'], ['gray', '1. Sign in again'], ['blue', '2. Set to closing'], ['orange', '3. Stop new bets,', 'settle open ones'], ['orange', '4. Pay out cash,', 'end promos, points']);
       row(458, [['green', '5. Close wallet,', 'if empty'], ['gray', '6. Disable login'], ['blue', '7. Set to closed']]);
       p.arrow([x(3) + 110, 418], [x(3) + 110, 438], [x(0) + 110, 438], [x(0) + 110, 456]);
       path(546, ['Reopen account', '(by staff)'], ['blue', '1. Check records', 'still exist'], ['green', '2. Reopen wallet'], ['orange', '3. Allow new', 'transactions'], ['gray', '4. Enable login']);
