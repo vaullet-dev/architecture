@@ -37,6 +37,7 @@ change the rest in the [back office](../back-office/README.md).
 | Tenant manager | The basics: setup, where users sign in, currencies, time zone, how long we keep records, game providers |
 | Transaction service | Types, statuses, transitions, time limits, the limit for corrections, the type that pays out a closing account |
 | Promo, Fidelity, Referral | Promo rules, the fidelity and referral definitions |
+| Notification service | Texts and languages, which messages are on, the hours for offers, the address that emails come from |
 
 ## How we keep tenants apart
 

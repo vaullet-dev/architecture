@@ -30,6 +30,7 @@ All pages share one backend, because few people use a back office at the same ti
 | Promo | Build [promo rules](../promo/README.md#the-wizard) in a wizard, see the running promos and what each rule has cost | Promo |
 | Fidelity | Build the [fidelity definition](../fidelity/README.md#the-fidelity-wizard) in a wizard, send or refuse gifts, see the points that users still have | Fidelity |
 | Referral | Build the [referral definition](../referral/README.md#the-referral-wizard) in a wizard, see each referrer's users and what they earned | Referral |
+| Messages | Change [texts and languages](../notification/README.md#rules), switch messages off, set the hours for offers | Notification service |
 | Reports | Pick what to count and how to split it | All of them |
 | Staff | Add staff, give them roles, turn off an account | User service, with Keycloak |
 | Settings | Set the currencies, the time zone and how long we keep records | Tenant manager |
@@ -46,7 +47,7 @@ version](../../docs/adr/006-authentication-and-identity.md#roles).
 | Support | See users, their wallets and transactions. Change nothing, unless the tenant gives them a step |
 | Fraud reviewer | See the same, block and unblock users. Reviewing cases waits for the risk module |
 | Finance | See the same, approve withdrawals and corrections, send or refuse gifts, see reports |
-| Config admin | Change workflows, settings, promo rules, and the fidelity and referral definitions, see reports |
+| Config admin | Change workflows, settings, messages, promo rules, and the fidelity and referral definitions, see reports |
 | Super admin | Manage staff and their roles. Reopen a user's account or reset a password |
 
 - **Staff sign in to the tenant's Keycloak realm,** the same one as its users. A group called "staff" marks them. They

@@ -1,24 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 632" width="1000" height="632" role="img" aria-label="One back office, and the pages each role opens. Support and the fraud reviewer open users and transactions. Finance opens users, transactions, fidelity and reports. The config admin opens workflows, settings, promo, fidelity, referral and reports. The super admin opens staff and users. All of them go through one office backend, which answers 401 to someone who is not signed in and 403 to someone whose role does not allow the action. It calls the user, transaction, wallet, Promo, Fidelity and Referral services and the tenant manager, and each of them keeps its own settings and rules." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 674" width="1000" height="674" role="img" aria-label="One back office, and the pages each role opens. Support and the fraud reviewer open users and transactions. Finance opens users, transactions, fidelity and reports. The config admin opens workflows, settings, promo, fidelity, referral, messages and reports. The super admin opens staff and users. All of them go through one office backend, which answers 401 to someone who is not signed in and 403 to someone whose role does not allow the action. It calls the user, transaction, wallet, Promo, Fidelity, Referral and notification services and the tenant manager, and each of them keeps its own settings and rules." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
 <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#f0f6fc" stroke-width="1.8"/></marker></defs>
 <text x="4" y="24" font-size="20" font-weight="400" fill="#9198a1" text-anchor="start">One back office, and the pages each role opens</text>
-<rect x="2" y="40" width="190" height="312" rx="8" fill="none" stroke="#f0f6fc" stroke-width="2"/>
-<text x="97" y="202" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle"></text>
+<rect x="2" y="40" width="190" height="354" rx="8" fill="none" stroke="#f0f6fc" stroke-width="2"/>
+<text x="97" y="223" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle"></text>
 <text x="97" y="68" font-size="18" font-weight="600" fill="#f0f6fc" text-anchor="middle">Support</text>
 <rect x="14" y="82" width="166" height="36" rx="8" fill="#7fb2f0"/>
 <text x="97" y="106" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Users</text>
 <rect x="14" y="124" width="166" height="36" rx="8" fill="#f28c5c"/>
 <text x="97" y="148" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Transactions</text>
-<path d="M97 352L97 400" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
-<rect x="203.5" y="40" width="190" height="312" rx="8" fill="none" stroke="#f0f6fc" stroke-width="2"/>
-<text x="298.5" y="202" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle"></text>
+<path d="M97 394L97 442" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="203.5" y="40" width="190" height="354" rx="8" fill="none" stroke="#f0f6fc" stroke-width="2"/>
+<text x="298.5" y="223" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle"></text>
 <text x="298.5" y="68" font-size="18" font-weight="600" fill="#f0f6fc" text-anchor="middle">Fraud reviewer</text>
 <rect x="215.5" y="82" width="166" height="36" rx="8" fill="#7fb2f0"/>
 <text x="298.5" y="106" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Users</text>
 <rect x="215.5" y="124" width="166" height="36" rx="8" fill="#f28c5c"/>
 <text x="298.5" y="148" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Transactions</text>
-<path d="M298.5 352L298.5 400" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
-<rect x="405" y="40" width="190" height="312" rx="8" fill="none" stroke="#f0f6fc" stroke-width="2"/>
-<text x="500" y="202" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle"></text>
+<path d="M298.5 394L298.5 442" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="405" y="40" width="190" height="354" rx="8" fill="none" stroke="#f0f6fc" stroke-width="2"/>
+<text x="500" y="223" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle"></text>
 <text x="500" y="68" font-size="18" font-weight="600" fill="#f0f6fc" text-anchor="middle">Finance</text>
 <rect x="417" y="82" width="166" height="36" rx="8" fill="#7fb2f0"/>
 <text x="500" y="106" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Users</text>
@@ -28,9 +28,9 @@
 <text x="500" y="190" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Fidelity</text>
 <rect x="417" y="208" width="166" height="36" rx="8" fill="#c4c4c4"/>
 <text x="500" y="232" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Reports</text>
-<path d="M500 352L500 400" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
-<rect x="606.5" y="40" width="190" height="312" rx="8" fill="none" stroke="#f0f6fc" stroke-width="2"/>
-<text x="701.5" y="202" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle"></text>
+<path d="M500 394L500 442" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="606.5" y="40" width="190" height="354" rx="8" fill="none" stroke="#f0f6fc" stroke-width="2"/>
+<text x="701.5" y="223" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle"></text>
 <text x="701.5" y="68" font-size="18" font-weight="600" fill="#f0f6fc" text-anchor="middle">Config admin</text>
 <rect x="618.5" y="82" width="166" height="36" rx="8" fill="#f28c5c"/>
 <text x="701.5" y="106" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Workflows</text>
@@ -43,39 +43,45 @@
 <rect x="618.5" y="250" width="166" height="36" rx="8" fill="#c4c4c4"/>
 <text x="701.5" y="274" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Referral</text>
 <rect x="618.5" y="292" width="166" height="36" rx="8" fill="#c4c4c4"/>
-<text x="701.5" y="316" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Reports</text>
-<path d="M701.5 352L701.5 400" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
-<rect x="808" y="40" width="190" height="312" rx="8" fill="none" stroke="#f0f6fc" stroke-width="2"/>
-<text x="903" y="202" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle"></text>
+<text x="701.5" y="316" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Messages</text>
+<rect x="618.5" y="334" width="166" height="36" rx="8" fill="#c4c4c4"/>
+<text x="701.5" y="358" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Reports</text>
+<path d="M701.5 394L701.5 442" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="808" y="40" width="190" height="354" rx="8" fill="none" stroke="#f0f6fc" stroke-width="2"/>
+<text x="903" y="223" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="middle"></text>
 <text x="903" y="68" font-size="18" font-weight="600" fill="#f0f6fc" text-anchor="middle">Super admin</text>
 <rect x="820" y="82" width="166" height="36" rx="8" fill="#7fb2f0"/>
 <text x="903" y="106" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Staff</text>
 <rect x="820" y="124" width="166" height="36" rx="8" fill="#7fb2f0"/>
 <text x="903" y="148" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Users</text>
-<path d="M903 352L903 400" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
-<rect x="2" y="402" width="996" height="74" rx="8" fill="#c4c4c4"/>
-<text x="500" y="434.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">One office backend</text>
-<text x="500" y="456" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">not signed in: 401, your role does not allow it: 403</text>
-<path d="M68 476L68 524" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
-<rect x="2" y="526" width="132" height="58" rx="8" fill="#7fb2f0"/>
-<text x="68" y="561" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">User</text>
-<path d="M212 476L212 524" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
-<rect x="146" y="526" width="132" height="58" rx="8" fill="#f28c5c"/>
-<text x="212" y="561" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Transaction</text>
-<path d="M356 476L356 524" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
-<rect x="290" y="526" width="132" height="58" rx="8" fill="#57c957"/>
-<text x="356" y="561" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Wallet</text>
-<path d="M500 476L500 524" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
-<rect x="434" y="526" width="132" height="58" rx="8" fill="#a99bf0"/>
-<text x="500" y="561" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Tenant manager</text>
-<path d="M644 476L644 524" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
-<rect x="578" y="526" width="132" height="58" rx="8" fill="#c4c4c4"/>
-<text x="644" y="561" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Promo</text>
-<path d="M788 476L788 524" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
-<rect x="722" y="526" width="132" height="58" rx="8" fill="#c4c4c4"/>
-<text x="788" y="561" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Fidelity</text>
-<path d="M932 476L932 524" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
-<rect x="866" y="526" width="132" height="58" rx="8" fill="#c4c4c4"/>
-<text x="932" y="561" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Referral</text>
-<text x="500" y="620" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="middle">Each service keeps its own settings and rules.</text>
+<path d="M903 394L903 442" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2" y="444" width="996" height="74" rx="8" fill="#c4c4c4"/>
+<text x="500" y="476.3" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">One office backend</text>
+<text x="500" y="498" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">not signed in: 401, your role does not allow it: 403</text>
+<path d="M59 518L59 566" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2" y="568" width="114" height="58" rx="8" fill="#7fb2f0"/>
+<text x="59" y="603" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">User</text>
+<path d="M185 518L185 566" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="128" y="568" width="114" height="58" rx="8" fill="#f28c5c"/>
+<text x="185" y="603" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Transaction</text>
+<path d="M311 518L311 566" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="254" y="568" width="114" height="58" rx="8" fill="#57c957"/>
+<text x="311" y="603" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Wallet</text>
+<path d="M437 518L437 566" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="380" y="568" width="114" height="58" rx="8" fill="#a99bf0"/>
+<text x="437" y="592" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Tenant</text>
+<text x="437" y="614" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">manager</text>
+<path d="M563 518L563 566" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="506" y="568" width="114" height="58" rx="8" fill="#c4c4c4"/>
+<text x="563" y="603" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Promo</text>
+<path d="M689 518L689 566" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="632" y="568" width="114" height="58" rx="8" fill="#c4c4c4"/>
+<text x="689" y="603" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Fidelity</text>
+<path d="M815 518L815 566" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="758" y="568" width="114" height="58" rx="8" fill="#c4c4c4"/>
+<text x="815" y="603" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Referral</text>
+<path d="M941 518L941 566" fill="none" stroke="#f0f6fc" stroke-width="2" marker-end="url(#head)"/>
+<rect x="884" y="568" width="114" height="58" rx="8" fill="#c4c4c4"/>
+<text x="941" y="603" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Notification</text>
+<text x="500" y="662" font-size="16" font-weight="400" fill="#f0f6fc" text-anchor="middle">Each service keeps its own settings and rules.</text>
 </svg>

@@ -408,8 +408,8 @@ function drawDesign() {
       p.step(330, 252, 180, 38, 'orange', 'Transaction service');
     });
 
-  picture('service-calls', 1000, 524,
-    'How the services talk. The user, transaction and wallet services call each other and wait for the answer. The transaction service asks the user service to create a new user, the user service tells it each account state and asks for the payout, the user service opens and closes wallets, and the transaction service has the wallet service hold, take, release or add money. The transaction service sends each transition to the message relay, and the user service sends new users with their referrer, sign-ins and birthdays. Referral, Fidelity and Promo read from the relay, and nobody waits for them. To give promo money or points, Promo, Referral and Fidelity start a transaction.',
+  picture('service-calls', 1000, 554,
+    'How the services talk. The user, transaction and wallet services call each other and wait for the answer. The transaction service asks the user service to create a new user, the user service tells it each account state and asks for the payout, the user service opens and closes wallets, and the transaction service has the wallet service hold, take, release or add money. The transaction service sends each transition to the message relay, and the user service sends new users with their referrer, sign-ins, birthdays and account changes. Referral, Fidelity and Promo read from the relay and send their own news to it, and nobody waits for them. The notification service reads from the relay and asks the user service for a user’s address and language. To give promo money or points, Promo, Referral and Fidelity start a transaction.',
     p => {
       p.box(20, 62, 190, 84, 'blue', 'User service');
       p.box(405, 62, 200, 84, 'orange', 'Transaction service');
@@ -423,24 +423,29 @@ function drawDesign() {
       p.arrow([605, 104], [788, 104]);
       p.text(695, 94, 'hold, take, release');
       p.text(695, 126, 'or add money');
-      p.box(240, 232, 530, 72, 'gray', 'Message relay', 'one list for each tenant, Kafka later');
-      p.later([505, 146], [505, 230]);
+      p.box(240, 262, 530, 72, 'gray', 'Message relay', 'one list for each tenant, Kafka later');
+      p.later([505, 146], [505, 260]);
       p.text(493, 194, 'each transition', 16, 'end');
-      p.later([115, 146], [115, 268], [238, 268]);
-      p.text(127, 194, 'new user, referrer,', 16, 'start');
-      p.text(127, 214, 'sign-in, birthday', 16, 'start');
+      p.later([150, 146], [150, 280], [238, 280]);
+      ['new user, referrer,', 'sign-in, birthday,', 'account change'].forEach((row, i) => p.text(162, 194 + i * 20, row, 16, 'start'));
+      p.box(20, 414, 190, 64, 'gray', 'Notifications');
+      p.later([240, 316], [180, 316], [180, 412]);
+      p.arrow([50, 414], [50, 148]);
+      p.text(62, 340, 'address,', 16, 'start');
+      p.text(62, 360, 'language', 16, 'start');
       ['Referral', 'Fidelity', 'Promo'].forEach((n, i) => {
-        p.box(240 + i * 185, 384, 160, 64, 'gray', n);
-        p.later([320 + i * 185, 304], [320 + i * 185, 382]);
+        p.box(240 + i * 185, 414, 160, 64, 'gray', n);
+        p.later([306 + i * 185, 334], [306 + i * 185, 412]);
+        p.later([334 + i * 185, 414], [334 + i * 185, 336]);
       });
-      p.arrow([770, 416], [830, 416], [830, 190], [570, 190], [570, 148]);
-      p.arrow([320, 448], [320, 470], [830, 470], [830, 190], [570, 190], [570, 148]);
-      p.arrow([505, 448], [505, 470], [830, 470], [830, 190], [570, 190], [570, 148]);
-      ['to give points or', 'promo money, all', 'three start', 'a transaction'].forEach((row, i) => p.text(842, 279.5 + i * 21, row, 16, 'start'));
-      p.arrow([240, 506], [300, 506]);
-      p.text(312, 511, 'waits for the answer', 16, 'start');
-      p.later([530, 506], [590, 506]);
-      p.text(602, 511, 'news, nobody waits', 16, 'start');
+      p.arrow([770, 446], [830, 446], [830, 190], [570, 190], [570, 148]);
+      p.arrow([320, 478], [320, 500], [830, 500], [830, 190], [570, 190], [570, 148]);
+      p.arrow([505, 478], [505, 500], [830, 500], [830, 190], [570, 190], [570, 148]);
+      ['to give points or', 'promo money, all', 'three start', 'a transaction'].forEach((row, i) => p.text(842, 309.5 + i * 21, row, 16, 'start'));
+      p.arrow([240, 536], [300, 536]);
+      p.text(312, 541, 'waits for the answer', 16, 'start');
+      p.later([530, 536], [590, 536]);
+      p.text(602, 541, 'news, nobody waits', 16, 'start');
     });
 
   picture('service-checks', 1000, 342,
@@ -462,50 +467,54 @@ function drawDesign() {
       p.action(762, 242, 220, 76, 'The tenant’s staff');
     });
 
-  picture('message-relay', 1000, 306,
-    'The transaction service sends each transition to the message relay, and the user service sends each new user, sign-in and birthday. The relay keeps one list of news for each tenant. Each piece of news carries a number for its user, such as Ana 1 and Ana 2. Promo, Fidelity and Referral each ask the relay what is new, and remember the last number they handled for each user.',
+  picture('message-relay', 1000, 392,
+    'The transaction service sends each transition to the message relay, and the user service sends each new user, sign-in, birthday and account change. Promo, Fidelity and Referral send news too, for example when something ends soon or a user can invite friends. The relay keeps one list of news for each tenant. Each piece of news carries a number for its user, such as Ana 1 and Ana 2. Promo, Fidelity, Referral and the notification service each ask the relay what is new, and remember the last number they handled for each user.',
     p => {
       p.box(2, 46, 190, 76, 'orange', 'Transaction service');
-      p.box(2, 178, 190, 76, 'blue', 'User service');
-      p.later([192, 84], [298, 84]);
-      p.text(244, 72, 'transitions');
-      p.later([192, 216], [298, 216]);
-      p.text(244, 204, 'new users');
-      p.text(244, 238, 'sign-ins,');
-      p.text(244, 258, 'birthdays');
-      p.section(300, 34, 400, 232, 'Message relay');
+      p.box(2, 152, 190, 76, 'blue', 'User service');
+      p.box(2, 258, 190, 76, 'gray', '');
+      p.text(97, 291, 'Promo, Fidelity,', 18, 'middle', '#1f2328', 600);
+      p.text(97, 313, 'Referral', 18, 'middle', '#1f2328', 600);
+      for (const y of [84, 190, 296]) p.later([192, y], [334, y]);
+      p.text(263, 72, 'transitions');
+      ['new users,', 'sign-ins,'].forEach((row, i) => p.text(263, 158 + i * 20, row));
+      ['birthdays,', 'account changes'].forEach((row, i) => p.text(263, 210 + i * 20, row));
+      p.text(263, 284, 'ends soon,');
+      p.text(263, 316, 'invitations');
+      p.section(336, 34, 400, 312, 'Message relay');
       [['One tenant’s list', [['blue', 'Ana 1'], ['orange', 'Ana 1'], ['orange', 'Marko 8'], ['orange', 'Ana 2']]],
-        ['Another tenant’s list', [['orange', 'Iva 3'], ['blue', 'Luka 1'], ['orange', 'Iva 4']]]].forEach(([name, news], r) => {
-        p.text(316, 66 + 112 * r, name, 16, 'start');
-        news.forEach(([color, s], i) => p.step(316 + 94 * i, 78 + 112 * r, 86, 44, color, s));
+        ['Another tenant’s list', [['orange', 'Iva 3'], ['blue', 'Luka 1'], ['orange', 'Iva 4'], ['gray', 'Iva 1']]]].forEach(([name, news], r) => {
+        p.text(352, 105 + 127 * r, name, 16, 'start');
+        news.forEach(([color, s], i) => p.step(352 + 94 * i, 117 + 127 * r, 86, 44, color, s));
       });
-      ['Promo', 'Fidelity', 'Referral'].forEach((n, i) => {
-        p.box(850, 34 + 84 * i, 148, 64, 'gray', n);
-        p.arrow([850, 66 + 84 * i], [702, 66 + 84 * i]);
+      ['Promo', 'Fidelity', 'Referral', 'Notifications'].forEach((n, i) => {
+        const y = [34, 117, 199, 282][i];
+        p.box(850, y, 148, 64, 'gray', n);
+        p.arrow([850, y + 32], [738, y + 32]);
       });
-      p.text(776, 54, 'what’s new?');
-      p.text(500, 296, 'Each of the three remembers the last number it handled for each user.');
+      p.text(794, 54, 'what’s new?');
+      p.text(500, 382, 'Each of the four remembers the last number it handled for each user.');
     });
 
-  picture('office', 1000, 632,
-    'One back office, and the pages each role opens. Support and the fraud reviewer open users and transactions. Finance opens users, transactions, fidelity and reports. The config admin opens workflows, settings, promo, fidelity, referral and reports. The super admin opens staff and users. All of them go through one office backend, which answers 401 to someone who is not signed in and 403 to someone whose role does not allow the action. It calls the user, transaction, wallet, Promo, Fidelity and Referral services and the tenant manager, and each of them keeps its own settings and rules.',
+  picture('office', 1000, 674,
+    'One back office, and the pages each role opens. Support and the fraud reviewer open users and transactions. Finance opens users, transactions, fidelity and reports. The config admin opens workflows, settings, promo, fidelity, referral, messages and reports. The super admin opens staff and users. All of them go through one office backend, which answers 401 to someone who is not signed in and 403 to someone whose role does not allow the action. It calls the user, transaction, wallet, Promo, Fidelity, Referral and notification services and the tenant manager, and each of them keeps its own settings and rules.',
     p => {
-      const colors = { Users: 'blue', Transactions: 'orange', Workflows: 'orange', Settings: 'purple', Promo: 'gray', Fidelity: 'gray', Referral: 'gray', Reports: 'gray', Staff: 'blue' };
+      const colors = { Users: 'blue', Transactions: 'orange', Workflows: 'orange', Settings: 'purple', Promo: 'gray', Fidelity: 'gray', Referral: 'gray', Reports: 'gray', Messages: 'gray', Staff: 'blue' };
       p.title(4, 24, 'One back office, and the pages each role opens');
       [['Support', ['Users', 'Transactions']], ['Fraud reviewer', ['Users', 'Transactions']], ['Finance', ['Users', 'Transactions', 'Fidelity', 'Reports']],
-        ['Config admin', ['Workflows', 'Settings', 'Promo', 'Fidelity', 'Referral', 'Reports']], ['Super admin', ['Staff', 'Users']]].forEach(([who, menu], w) => {
+        ['Config admin', ['Workflows', 'Settings', 'Promo', 'Fidelity', 'Referral', 'Messages', 'Reports']], ['Super admin', ['Staff', 'Users']]].forEach(([who, menu], w) => {
         const x = 2 + w * 201.5;
-        p.action(x, 40, 190, 312, '');
+        p.action(x, 40, 190, 354, '');
         p.text(x + 95, 68, who, 18, 'middle', undefined, 600);
         menu.forEach((name, i) => p.step(x + 12, 82 + i * 42, 166, 36, colors[name], name));
-        p.arrow([x + 95, 352], [x + 95, 400]);
+        p.arrow([x + 95, 394], [x + 95, 442]);
       });
-      p.box(2, 402, 996, 74, 'gray', 'One office backend', 'not signed in: 401, your role does not allow it: 403');
-      [['User', 'blue'], ['Transaction', 'orange'], ['Wallet', 'green'], ['Tenant manager', 'purple'], ['Promo', 'gray'], ['Fidelity', 'gray'], ['Referral', 'gray']].forEach(([name, color], i) => {
-        p.arrow([68 + i * 144, 476], [68 + i * 144, 524]);
-        p.step(2 + i * 144, 526, 132, 58, color, name);
+      p.box(2, 444, 996, 74, 'gray', 'One office backend', 'not signed in: 401, your role does not allow it: 403');
+      [['blue', 'User'], ['orange', 'Transaction'], ['green', 'Wallet'], ['purple', 'Tenant', 'manager'], ['gray', 'Promo'], ['gray', 'Fidelity'], ['gray', 'Referral'], ['gray', 'Notification']].forEach(([color, ...name], i) => {
+        p.arrow([59 + i * 126, 518], [59 + i * 126, 566]);
+        p.step(2 + i * 126, 568, 114, 58, color, ...name);
       });
-      p.text(500, 620, 'Each service keeps its own settings and rules.');
+      p.text(500, 662, 'Each service keeps its own settings and rules.');
     });
 
   picture('reports', 1000, 340,

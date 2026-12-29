@@ -20,11 +20,12 @@ Frontend keeps it on the server and gives the browser a session cookie.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/design/service-calls-dark.svg">
-  <img alt="How the user, transaction and wallet services call each other, and how Referral, Fidelity and Promo read news from the message relay" src="docs/design/service-calls-light.svg">
+  <img alt="How the user, transaction and wallet services call each other, and how Referral, Fidelity, Promo and notifications use the message relay" src="docs/design/service-calls-light.svg">
 </picture>
 
 The user, wallet and transaction services call each other over REST and wait, because each step needs the one before.
-Promo, Fidelity and Referral read the news from the [message relay](paths/relay/README.md), so nobody waits for them.
+Promo, Fidelity, Referral and notifications read the news from the [message relay](paths/relay/README.md), so nobody
+waits for them.
 
 ## Decisions
 
@@ -81,11 +82,11 @@ We decided these on 25, 28 and 29 December 2026, for [promo](paths/promo/README.
 [referral](paths/referral/README.md), [fidelity](paths/fidelity/README.md) and
 [staff](paths/back-office/README.md#roles):
 
-- **A promo** is promo money in a promo wallet.
-- **Promo rules:** a tenant builds them in a wizard, and we hard-code none.
+- **Promo:** a tenant builds the rules in a wizard, and we hard-code none.
 - **Referral:** a user earns promo money by bringing others with a link.
 - **Fidelity:** a user earns points on transactions, and turns them into promo money or a gift.
 - **Staff:** five fixed roles, in the same realm as the tenant's users.
+- **[Notifications](paths/notification/README.md):** messages in the app and by email, with texts the tenant can change.
 - **Copies:** [two of each service](step-1-plan.md#copies) that bets need, and one of each database at first.
 
 ## Features per service
@@ -106,8 +107,7 @@ These actions have no steps yet: ask for a refund, subscribe.
 ## Planned after the first version
 
 - **A payment provider** for top-ups with real money, and Linkerd before that.
-- **The message relay and Promo,** then Fidelity and Referral, with a
-  [notification service](paths/notification/README.md) for emails.
+- **The message relay and Promo,** then Fidelity, Referral and notifications.
 
 ## Open questions
 
