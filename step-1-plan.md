@@ -25,7 +25,7 @@ We finish the user path before we start the others.
 | # | Milestone | Done when |
 |---|---|---|
 | 1 | **Decisions** | Done on 22 December 2026, see the [architecture page](arch.md#decisions) |
-| 2 | **Foundation:** repositories, build checks, local setup, deployment, monitoring, backups | An empty service reaches production from a merge, its traces show up, and a test restore works |
+| 2 | **Foundation:** repositories, build checks, local setup, deployment, network rules, monitoring, backups | An empty service reaches production from a merge, a service that isn't on its list can't call it, its traces show up, and a test restore works |
 | 3 | **User path:** a small [tenant manager](paths/tenant/README.md), sign up, sign in, personal details, wallet creation, balances, close and reopen an empty account | A new user in each tenant gets one empty wallet, a repeated request changes nothing, a closed account can't sign in, and no tenant sees another's users |
 | 4 | **State machine:** the tenants' own types, statuses and transitions, money routes, the checks before a workflow goes live, deposit and withdrawal with the stand-in for the bank, blocking an account, closing one that has money, a transaction that creates its user | Three tenants run different workflows on the same code, a workflow that could lose money can't go live, the money tests pass, a closing account pays out once, and two first transactions at once create one user |
 | 5 | **Dice game** | A user plays in the app, and the load target holds |
@@ -40,7 +40,8 @@ We prove each one with tests:
 - **Load:** 100 bets per second, with 95% answered within 200 ms.
 - **Recovery:** restore from a backup within 1 hour and lose at most 5 minutes of data. This needs continuous backup of
   the database log.
-- **Security:** no tenant can reach another tenant's data, and we log each staff action.
+- **Security:** no tenant can reach another tenant's data, a [sensitive
+  call](paths/service-calls/README.md#which-calls-need-a-token) without a token fails, and we log each staff action.
 
 ## Where it runs
 

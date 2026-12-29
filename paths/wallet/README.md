@@ -18,14 +18,15 @@ thing: is there enough money?
   <img alt="A user with three wallets: euro cash, dinar cash and a euro promo wallet made of two promos" src="../../docs/design/wallet-light.svg">
 </picture>
 
-A wallet is one row for a user, a currency and a type: cash or promo. The database allows only one row for each
-combination, so two requests at the same moment can't create it twice.
+A wallet is one row for a user, a currency and a type: cash, promo or, later, points. A points wallet has no currency.
+The database allows only one row for each combination, so two requests at the same moment can't create it twice.
 
 | Wallet | We create it |
 |---|---|
 | Cash, in the tenant's default currency | With the account: at sign-up, or with the user's [first transaction](../user/README.md#a-user-who-arrives-with-a-transaction) |
 | Cash, in another currency | When the user first uses that currency |
 | Promo | When the user gets the first promo in that currency |
+| Points, later | When the user gets the first points |
 
 - **A wallet has a balance and a held amount.** The user can spend the balance minus the held amount.
 - **A wallet is open or closed.** Blocking a user is the [user service's job](../user/README.md#account-states).
@@ -42,12 +43,13 @@ and the other belongs to the tenant:
 | House | Bets, wins and purchases |
 | Corrections | Changes that staff make |
 | Promo budget, later | Promos the tenant gives |
+| Points budget, later | Points the tenant gives |
 
 Each transaction type picks a [money route](../transaction/README.md#money-routes) between the user's wallets and one of
 these sides.
 
-All sides together add up to zero. The tenant's sides have no balance row. We add them up from the entries, because all
-bets would queue for one house balance.
+All sides together add up to zero, in each currency and in points. The tenant's sides have no balance row. We add them
+up from the entries, because all bets would queue for one house balance.
 
 ## Rules
 
@@ -80,6 +82,14 @@ Step 1 has no [promos](../promo/README.md), but we store holds in parts from the
   leftover cent goes to cash.
 - **A promo can end while a bet is open.** The bet carries on. If it is then cancelled or wins, the promo part goes to
   the tenant. If the promo became cash, that part goes to cash.
+
+## Points
+
+Step 1 has no [points](../fidelity/README.md) either. A points wallet works like a promo wallet:
+
+- **It holds several amounts,** one for each period, and tracks what is left of each one and when it ends.
+- **The oldest points go first.**
+- **A gift holds points,** and a refused gift returns exactly those.
 
 ## Before real money
 

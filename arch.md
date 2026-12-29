@@ -43,10 +43,10 @@ We decided these on 22 December 2026, for [step 1](step-1-plan.md):
 
 - **Tenant manager:** a service of its own creates tenants.
 - **Tenants apart:** each tenant has its own Keycloak realm, its own PostgreSQL schema in each service's database, and
-  its own subdomain. The same email at two tenants gives two accounts.
+  its own subdomain.
 - **Backend:** Java and Spring Boot, with our own wallet service on PostgreSQL.
 - **Frontends:** the user app in React, the back office in Angular.
-- **Calls between services:** REST.
+- **Calls between services:** REST, with [three checks](paths/service-calls/README.md) of who is calling.
 - **Closing an account:** a "closing" state lets open bets settle, then we pay out the balance and close the wallet.
 - **After closing:** we disable the login and keep the records for a time the tenant sets. Staff can reopen the account.
 - **Personal details:** the user service keeps the legal name and birth date, and Keycloak keeps only the login.
@@ -74,19 +74,24 @@ And on the same day, for the parts around them:
 - **Message relay:** a service of ours carries the news. Kafka replaces it later.
 - **Promo, Fidelity and Referral** are three services. None of them touches a wallet or calls another one.
 - **Settings:** a tenant sets everything itself, and each service keeps its own settings.
-- **[Back office](paths/back-office/README.md):** one app with a page for each area, and one backend.
+- **[Back office](paths/back-office/README.md):** one app and one backend.
 - **Reports:** each service calculates its part, and the office backend caches the answers.
 
-We decided these on 25 December 2026, for [promo](paths/promo/README.md) and [referral](paths/referral/README.md):
+We decided these on 25 and 28 December 2026, for [promo](paths/promo/README.md),
+[referral](paths/referral/README.md), [fidelity](paths/fidelity/README.md) and
+[staff](paths/back-office/README.md#roles):
 
-- **A promo** is promo money in the user's promo wallet.
-- **Promo rules:** a tenant builds them in a wizard, from four parts: when, if, then and limits. We hard-code none.
-- **Referral:** a user brings another user with a link, and earns a percentage of their transactions in promo money.
+- **A promo** is promo money in a promo wallet.
+- **Promo rules:** a tenant builds them in a wizard, and we hard-code none.
+- **Referral:** a user earns promo money by bringing others with a link.
+- **Fidelity:** a user earns points on transactions, and turns them into promo money or a gift. Points have one
+  wallet, without a currency.
+- **Staff:** five fixed roles, in the same realm as the tenant's users.
 
 ## Features per service
 
-Each action the end user takes follows a path of steps. Steps that do the same job belong to one service, and a service
-has the same colour in each picture.
+Each action follows a path of steps. Steps that do the same job belong to one service, which has the same colour in each
+picture.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/design/features-per-service-dark.svg">
@@ -96,14 +101,14 @@ has the same colour in each picture.
 The first version serves betting platforms, and deposits use test money. The
 [transaction path](paths/transaction/README.md) shows a withdrawal from start to end.
 
-These actions have no steps yet: ask for a refund, use promo money, subscribe.
+These actions have no steps yet: ask for a refund, subscribe.
 
 ## Planned after the first version
 
-- **A payment provider** for top-ups with real money.
+- **A payment provider** for top-ups with real money, and Linkerd before that.
 - **The message relay and Promo,** then Fidelity and Referral, with a notification service for emails.
 
 ## Open questions
 
 - Other actions the end user needs.
-- How the services prove to each other who they are, and how many copies of each one run.
+- How many copies of each service run.

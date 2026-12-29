@@ -318,6 +318,17 @@ function drawDesign() {
       [['The period', 'ends'], ['gray', '1. Work out', 'the percentage'], ['orange', '2. Start a', 'transaction'], ['green', '3. Add it to the', 'promo wallet']],
     ]));
 
+  picture('fidelity-path', 1300, 580,
+    'Six fidelity paths. A user makes a transaction: the transaction service closes it as done, and Fidelity adds its points to the period. The period ends: Fidelity adds up the points, the transaction service starts a transaction, and the wallet service adds them to the points wallet. A user wants promo money: Fidelity checks the price, the transaction service starts a transaction, and the wallet service takes the points and adds the promo money. A user wants a gift: Fidelity checks the price, the transaction service starts a transaction, and the wallet service holds the points. Staff send the gift: the transaction service sets it to sent, and the wallet service takes the points. Points expire or are taken back: Fidelity works out how many, the transaction service starts a transaction, and the wallet service takes what is left.',
+    p => actionPaths(p, 538, [['orange', 'Transaction service'], ['green', 'Wallet service'], ['gray', 'Fidelity']], [
+      [['User’s', 'transaction'], ['orange', '1. Close it', 'as done'], ['gray', '2. Add its points', 'to the period']],
+      [['The period', 'ends'], ['gray', '1. Add up', 'the points'], ['orange', '2. Start a', 'transaction'], ['green', '3. Add them to the', 'points wallet']],
+      [['User wants', 'promo money'], ['gray', '1. Check the price'], ['orange', '2. Start a', 'transaction'], ['green', '3. Take points,', 'add promo money']],
+      [['User wants', 'a gift'], ['gray', '1. Check the price'], ['orange', '2. Start a', 'transaction'], ['green', '3. Hold the points']],
+      [['Staff send', 'the gift'], ['orange', '1. Set to sent'], ['green', '2. Take the points']],
+      [['Points expire or', 'are taken back'], ['gray', '1. Work out', 'how many'], ['orange', '2. Start a', 'transaction'], ['green', '3. Take what’s left']],
+    ]));
+
   picture('money-routes', 1000, 560,
     'Every way money can move between a user\'s two wallets and the tenant\'s side. From the start, cash goes to and from the bank, the house and corrections. Later, with promos, promo money goes to and from the house, corrections and the promo budget, and a promo becomes cash once the user has bet it often enough. Promo money never reaches the bank.',
     p => {
@@ -390,7 +401,7 @@ function drawDesign() {
     });
 
   picture('service-calls', 1000, 524,
-    'How the services talk. The user, transaction and wallet services call each other and wait for the answer. The transaction service asks the user service to create a new user, the user service tells it each account state and asks for the payout, the user service opens and closes wallets, and the transaction service has the wallet service hold, take, release or add money. The transaction service sends each transition to the message relay, and the user service sends new users with their referrer, sign-ins and birthdays. Referral, Fidelity and Promo read from the relay, and nobody waits for them. To give promo money, Promo and Referral start a transaction.',
+    'How the services talk. The user, transaction and wallet services call each other and wait for the answer. The transaction service asks the user service to create a new user, the user service tells it each account state and asks for the payout, the user service opens and closes wallets, and the transaction service has the wallet service hold, take, release or add money. The transaction service sends each transition to the message relay, and the user service sends new users with their referrer, sign-ins and birthdays. Referral, Fidelity and Promo read from the relay, and nobody waits for them. To give promo money or points, Promo, Referral and Fidelity start a transaction.',
     p => {
       p.box(20, 62, 190, 84, 'blue', 'User service');
       p.box(405, 62, 200, 84, 'orange', 'Transaction service');
@@ -416,11 +427,31 @@ function drawDesign() {
       });
       p.arrow([770, 416], [830, 416], [830, 190], [570, 190], [570, 148]);
       p.arrow([320, 448], [320, 470], [830, 470], [830, 190], [570, 190], [570, 148]);
-      ['to give promo', 'money, Promo', 'and Referral start', 'a transaction'].forEach((row, i) => p.text(842, 279.5 + i * 21, row, 16, 'start'));
+      p.arrow([505, 448], [505, 470], [830, 470], [830, 190], [570, 190], [570, 148]);
+      ['to give points or', 'promo money, all', 'three start', 'a transaction'].forEach((row, i) => p.text(842, 279.5 + i * 21, row, 16, 'start'));
       p.arrow([240, 506], [300, 506]);
       p.text(312, 511, 'waits for the answer', 16, 'start');
       p.later([530, 506], [590, 506]);
       p.text(602, 511, 'news, nobody waits', 16, 'start');
+    });
+
+  picture('service-checks', 1000, 342,
+    'A call between two services passes three checks. The transaction service calls the wallet service: the network rules check whether it may call there, Linkerd proves who is calling, and the Keycloak token says whether it may do this. Below, who signs in where: services and our own staff in our own realm, and users and the tenant’s staff in one realm for each tenant.',
+    p => {
+      p.title(4, 24, 'One call, checked three times');
+      [[2, 190, 'orange', 'Transaction service'], [218, 176, 'gray', '1. Network rules', 'may it call here?'], [420, 176, 'gray', '2. Linkerd', 'who is calling?'],
+        [622, 176, 'gray', '3. Keycloak token', 'may it do this?'], [824, 174, 'green', 'Wallet service']]
+        .forEach(([x, w, color, ...words], i) => {
+          p.box(x, 40, w, 76, color, ...words);
+          if (i) p.arrow([x - 26, 78], [x - 2, 78]);
+        });
+      p.title(4, 170, 'Who signs in where');
+      p.section(2, 220, 488, 120, 'Our own realm');
+      p.box(18, 242, 220, 76, 'gray', 'Services');
+      p.action(254, 242, 220, 76, 'Our own staff');
+      p.section(510, 220, 488, 120, 'One realm for each tenant');
+      p.action(526, 242, 220, 76, 'Users');
+      p.action(762, 242, 220, 76, 'The tenant’s staff');
     });
 
   picture('message-relay', 1000, 306,
@@ -448,24 +479,25 @@ function drawDesign() {
       p.text(500, 296, 'Each of the three remembers the last number it handled for each user.');
     });
 
-  picture('office', 1000, 538,
-    'One back office, as three people could see it. Support opens users and transactions. Marketing opens promo, fidelity, referral and reports. The owner opens these, workflows and settings. All of them go through one office backend, which answers 401 to someone who is not signed in and 403 to someone whose role does not allow the action. It calls the user, transaction, wallet, Promo, Fidelity and Referral services and the tenant manager, and each of them keeps its own settings and rules.',
+  picture('office', 1000, 632,
+    'One back office, and the pages each role opens. Support and the fraud reviewer open users and transactions. Finance opens users, transactions, fidelity and reports. The config admin opens workflows, settings, promo, fidelity, referral and reports. The super admin opens staff and users. All of them go through one office backend, which answers 401 to someone who is not signed in and 403 to someone whose role does not allow the action. It calls the user, transaction, wallet, Promo, Fidelity and Referral services and the tenant manager, and each of them keeps its own settings and rules.',
     p => {
-      const pages = [['Users', 'blue'], ['Transactions', 'orange'], ['Workflows', 'orange'], ['Settings', 'purple'], ['Promo', 'gray'], ['Fidelity', 'gray'], ['Referral', 'gray'], ['Reports', 'gray']];
-      p.title(4, 24, 'One back office, as three people could see it');
-      [['Support', pages.slice(0, 2)], ['Marketing', pages.slice(4)], ['Owner', pages]].forEach(([who, menu], w) => {
-        const x = 2 + w * 340;
-        p.action(x, 40, 316, 218, '');
-        p.text(x + 158, 68, who, 18, 'middle', undefined, 600);
-        menu.forEach(([name, color], i) => p.step(x + 12 + (i % 2) * 150, 82 + Math.floor(i / 2) * 42, 142, 36, color, name));
-        p.arrow([x + 158, 258], [x + 158, 306]);
+      const colors = { Users: 'blue', Transactions: 'orange', Workflows: 'orange', Settings: 'purple', Promo: 'gray', Fidelity: 'gray', Referral: 'gray', Reports: 'gray', Staff: 'blue' };
+      p.title(4, 24, 'One back office, and the pages each role opens');
+      [['Support', ['Users', 'Transactions']], ['Fraud reviewer', ['Users', 'Transactions']], ['Finance', ['Users', 'Transactions', 'Fidelity', 'Reports']],
+        ['Config admin', ['Workflows', 'Settings', 'Promo', 'Fidelity', 'Referral', 'Reports']], ['Super admin', ['Staff', 'Users']]].forEach(([who, menu], w) => {
+        const x = 2 + w * 201.5;
+        p.action(x, 40, 190, 312, '');
+        p.text(x + 95, 68, who, 18, 'middle', undefined, 600);
+        menu.forEach((name, i) => p.step(x + 12, 82 + i * 42, 166, 36, colors[name], name));
+        p.arrow([x + 95, 352], [x + 95, 400]);
       });
-      p.box(2, 308, 996, 74, 'gray', 'One office backend', 'not signed in: 401, your role does not allow it: 403');
+      p.box(2, 402, 996, 74, 'gray', 'One office backend', 'not signed in: 401, your role does not allow it: 403');
       [['User', 'blue'], ['Transaction', 'orange'], ['Wallet', 'green'], ['Tenant manager', 'purple'], ['Promo', 'gray'], ['Fidelity', 'gray'], ['Referral', 'gray']].forEach(([name, color], i) => {
-        p.arrow([68 + i * 144, 382], [68 + i * 144, 430]);
-        p.step(2 + i * 144, 432, 132, 58, color, name);
+        p.arrow([68 + i * 144, 476], [68 + i * 144, 524]);
+        p.step(2 + i * 144, 526, 132, 58, color, name);
       });
-      p.text(500, 526, 'Each service keeps its own settings and rules.');
+      p.text(500, 620, 'Each service keeps its own settings and rules.');
     });
 
   picture('reports', 1000, 340,

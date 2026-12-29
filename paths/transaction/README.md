@@ -5,7 +5,7 @@ How a tenant defines its own transactions, and what happens when one moves on. W
 
 Transactions are the source of truth. Each one is a state machine, and the Wallet, Promo, Fidelity and Referral parts
 follow it. Our code knows no transaction type by name. Each tenant creates its own, such as a deposit, a bet or an
-order, and the transaction service keeps them.
+order.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="example-workflow-dark.svg">
@@ -26,8 +26,9 @@ holds or takes money, it also names the status for "not enough money".
 **Transitions.** A transition joins the status before to the status after. It says:
 
 - **What the wallet does:** hold, release, take, add or nothing.
-- **Who can make it:** one or more of the user, the tenant's system, staff, a second member of staff, an outside
-  provider such as the bank, or a timer. It can also happen right away.
+- **Who can make it:** one or more of the user, the tenant's system, staff in a [role](../back-office/README.md#roles)
+  that the tenant picks, a second member of staff, an outside provider such as the bank, or a timer. It can also happen
+  right away.
 - **An amount, if the tenant sets one.** Up to that amount it happens by itself, so small withdrawals can skip the
   review.
 
@@ -51,7 +52,7 @@ Each type picks one route from our list, and the route's rules always apply.
 | record only | Purchase copied from a shop with its own history | The wallet does nothing |
 
 Promo adds [three more](../promo/README.md#money-routes). None of them pays out promo money, or locks a user's real
-money in a promo.
+money in a promo. Fidelity adds [routes for points](../fidelity/README.md#points-routes).
 
 ## Example types
 
@@ -95,8 +96,8 @@ We also refuse two choices that lose money:
 The wallet does its part during the transition, and refuses if there isn't enough money. Promo, Fidelity and Referral
 hear about it afterwards, through the [message relay](../relay/README.md), so no transaction waits for them.
 
-Promo runs a rule when a type reaches the status that the rule names. Fidelity reads the type's route, and
-Referral the types that the tenant picked. Both check whether the transaction closed as done or stopped.
+Promo runs a rule when a type reaches the status that the rule names. Fidelity and
+Referral count the types that the tenant picked, once a transaction closes as done.
 
 ## Open questions
 

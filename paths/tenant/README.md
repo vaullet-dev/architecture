@@ -36,13 +36,15 @@ change the rest in the [back office](../back-office/README.md).
 |---|---|
 | Tenant manager | The basics: setup, where users sign in, currencies, time zone, how long we keep records, game providers |
 | Transaction service | Types, statuses, transitions, time limits, the limit for corrections, the type that pays out a closing account |
-| Promo, Fidelity, Referral | Promo rules, the rate for points, the referral definition |
+| Promo, Fidelity, Referral | Promo rules, the fidelity and referral definitions |
 
 ## How we keep tenants apart
 
-- **Logins:** one Keycloak server, with a realm for each tenant. The same email at two tenants gives two accounts.
-- **Data:** one PostgreSQL schema for each tenant, in each service's database. The token names the tenant, and the
-  service picks the schema at the start of each database transaction. If the code forgets, the query fails.
+- **Logins:** one Keycloak server, with a realm for each tenant. Its users and its
+  [staff](../back-office/README.md#roles) share the realm. The same email at two tenants gives two accounts.
+- **Data:** one PostgreSQL schema for each tenant, in each service's database. The user's token names the tenant, or the
+  calling [service](../service-calls/README.md#realms-and-tenants) does, and the service picks the schema at the start
+  of each database transaction. If the code forgets, the query fails.
 - **Sign-in at the shop:** the shop's login system connects to its realm through OpenID Connect or SAML.
 - **Addresses:** a subdomain for each tenant, such as `bet.vaullet.dev`, so the browser keeps the apps apart.
 
