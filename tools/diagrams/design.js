@@ -410,44 +410,53 @@ function drawDesign() {
       p.step(330, 252, 180, 38, 'orange', 'Transaction service');
     });
 
-  picture('service-calls', 1000, 554,
-    'How the services talk. The user, transaction and wallet services call each other and wait for the answer. The transaction service asks the user service to create a new user, the user service tells it each account state and asks for the payout, the user service opens and closes wallets, and the transaction service has the wallet service hold, take, release or add money. The transaction service sends each transition to the message relay, and the user service sends new users with their referrer, sign-ins, birthdays and account changes. Referral, Fidelity and Promo read from the relay and send their own news to it, and nobody waits for them. The notification service reads from the relay and asks the user service for a user’s address and language. To give promo money or points, Promo, Referral and Fidelity start a transaction.',
+  picture('service-calls', 1000, 708,
+    'How the services talk. The office backend calls the services for what a tenant’s staff do and for reports, and changes the settings in the tenant manager. The tenant manager prepares new tenants in every service and passes on each tenant’s basics. The user, transaction and wallet services call each other and wait for the answer. The transaction service asks the user service to create a new user, the user service tells it each account state and asks for the payout, the user service opens and closes wallets, and the transaction service has the wallet service hold, take, release or add money. The transaction service sends each transition to the message relay, and the user service sends new users with their referrer, sign-ins, birthdays and account changes. Referral, Fidelity and Promo read from the relay and send their own news to it, and nobody waits for them. The notification service reads from the relay and asks the user service for a user’s address and language. To give promo money or points, Promo, Referral and Fidelity start a transaction.',
     p => {
-      p.box(20, 62, 190, 84, 'blue', 'User service');
-      p.box(405, 62, 200, 84, 'orange', 'Transaction service');
-      p.box(790, 62, 190, 84, 'green', 'Wallet service');
-      p.arrow([115, 62], [115, 24], [885, 24], [885, 60]);
-      p.text(505, 46, 'open and close wallets');
-      p.arrow([405, 88], [212, 88]);
-      p.text(308, 78, 'create a new user');
-      p.arrow([210, 122], [403, 122]);
-      p.text(306, 142, 'account state, payout');
-      p.arrow([605, 104], [788, 104]);
-      p.text(695, 94, 'hold, take, release');
-      p.text(695, 126, 'or add money');
-      p.box(240, 262, 530, 72, 'gray', 'Message relay', 'one list for each tenant, Kafka later');
-      p.later([505, 146], [505, 260]);
-      p.text(493, 194, 'each transition', 16, 'end');
-      p.later([150, 146], [150, 280], [238, 280]);
-      ['new user, referrer,', 'sign-in, birthday,', 'account change'].forEach((row, i) => p.text(162, 194 + i * 20, row, 16, 'start'));
-      p.box(20, 414, 190, 64, 'gray', 'Notifications');
-      p.later([240, 316], [180, 316], [180, 412]);
-      p.arrow([50, 414], [50, 148]);
-      p.text(62, 340, 'address,', 16, 'start');
-      p.text(62, 360, 'language', 16, 'start');
-      ['Referral', 'Fidelity', 'Promo'].forEach((n, i) => {
-        p.box(240 + i * 185, 414, 160, 64, 'gray', n);
-        p.later([306 + i * 185, 334], [306 + i * 185, 412]);
-        p.later([334 + i * 185, 414], [334 + i * 185, 336]);
+      p.section(4, 140, 992, 524, 'The other services');
+      p.box(20, 10, 230, 64, 'gray', 'Office backend', 'for the tenant’s staff');
+      p.box(750, 10, 230, 64, 'purple', 'Tenant manager', 'creates tenants');
+      p.arrow([250, 42], [748, 42]);
+      p.text(500, 32, 'settings');
+      p.arrow([205, 74], [205, 138]);
+      p.text(217, 105, 'what staff do, reports', 16, 'start');
+      p.arrow([795, 74], [795, 138]);
+      p.text(783, 105, 'new tenants, their basics', 16, 'end');
+      p.box(20, 202, 190, 84, 'blue', 'User service', 'accounts');
+      p.box(405, 202, 200, 84, 'orange', 'Transaction service', 'state machine');
+      p.box(790, 202, 190, 84, 'green', 'Wallet service', 'holds and balances');
+      p.arrow([115, 202], [115, 164], [885, 164], [885, 200]);
+      p.text(505, 186, 'open and close wallets');
+      p.arrow([405, 228], [212, 228]);
+      p.text(308, 218, 'create a new user');
+      p.arrow([210, 262], [403, 262]);
+      p.text(306, 282, 'account state, payout');
+      p.arrow([605, 244], [788, 244]);
+      p.text(695, 234, 'hold, take, release');
+      p.text(695, 266, 'or add money');
+      p.box(240, 402, 530, 72, 'gray', 'Message relay', 'one list for each tenant, Kafka later');
+      p.later([505, 286], [505, 400]);
+      p.text(493, 334, 'each transition', 16, 'end');
+      p.later([150, 286], [150, 420], [238, 420]);
+      ['new user, referrer,', 'sign-in, birthday,', 'account change'].forEach((row, i) => p.text(162, 334 + i * 20, row, 16, 'start'));
+      p.box(20, 554, 190, 64, 'gray', 'Notifications', 'app and email');
+      p.later([240, 456], [180, 456], [180, 552]);
+      p.arrow([50, 554], [50, 288]);
+      p.text(62, 480, 'address,', 16, 'start');
+      p.text(62, 500, 'language', 16, 'start');
+      [['Referral', 'pays referrers'], ['Fidelity', 'points and gifts'], ['Promo', 'promo rules']].forEach(([n, does], i) => {
+        p.box(240 + i * 185, 554, 160, 64, 'gray', n, does);
+        p.later([306 + i * 185, 474], [306 + i * 185, 552]);
+        p.later([334 + i * 185, 554], [334 + i * 185, 476]);
       });
-      p.arrow([770, 446], [830, 446], [830, 190], [570, 190], [570, 148]);
-      p.arrow([320, 478], [320, 500], [830, 500], [830, 190], [570, 190], [570, 148]);
-      p.arrow([505, 478], [505, 500], [830, 500], [830, 190], [570, 190], [570, 148]);
-      ['to give points or', 'promo money, all', 'three start', 'a transaction'].forEach((row, i) => p.text(842, 309.5 + i * 21, row, 16, 'start'));
-      p.arrow([240, 536], [300, 536]);
-      p.text(312, 541, 'waits for the answer', 16, 'start');
-      p.later([530, 536], [590, 536]);
-      p.text(602, 541, 'news, nobody waits', 16, 'start');
+      p.arrow([770, 586], [830, 586], [830, 330], [570, 330], [570, 288]);
+      p.arrow([320, 618], [320, 640], [830, 640], [830, 330], [570, 330], [570, 288]);
+      p.arrow([505, 618], [505, 640], [830, 640], [830, 330], [570, 330], [570, 288]);
+      ['to give points or', 'promo money, all', 'three start', 'a transaction'].forEach((row, i) => p.text(842, 449.5 + i * 21, row, 16, 'start'));
+      p.arrow([240, 690], [300, 690]);
+      p.text(312, 695, 'waits for the answer', 16, 'start');
+      p.later([530, 690], [590, 690]);
+      p.text(602, 695, 'news, nobody waits', 16, 'start');
     });
 
   picture('service-checks', 1000, 342,
