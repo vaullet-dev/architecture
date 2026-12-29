@@ -9,7 +9,7 @@ Many tenants share one platform, and each tenant sets its own configuration and 
 betting platforms.
 
 > **Status, December 2026:** we are redesigning Vaullet from the ground up. The high-level design on this page is a
-draft, > and we haven't built it yet. The earlier version still runs at [vaullet.dev](https://vaullet.dev).
+> draft, and we haven't built it yet. The earlier version still runs at [vaullet.dev](https://vaullet.dev).
 
 ## The system in one picture
 
