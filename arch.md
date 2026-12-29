@@ -5,16 +5,17 @@ This is the high-level design of the new Vaullet, on one page. It is a draft, an
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/design/system-design-dark.svg">
-  <img alt="System design: end user, web app, Keycloak, API gateway, tenant manager, and the user, wallet and transaction services, each service with its own database" src="docs/design/system-design-light.svg">
+  <img alt="The whole system: people and outside systems, Traefik, the API gateway, office backend, adapter and tenant manager, the core services with the message relay, three PostgreSQL servers, and shared tools such as Keycloak and monitoring" src="docs/design/system-design-light.svg">
 </picture>
 
-Each box is something you run, and a request goes left to right. The web app signs the user in through Keycloak, our IAM
-(identity and access management), and sends a token with each request. The gateway checks it. The user service opens and
-closes accounts and tells the transaction service each account's state. Only the wallet service changes balances. The
-[tenant manager](paths/tenant/README.md) creates tenants and keeps their basics, such as the currencies.
+A request goes from the top down. The user app signs the user in through Keycloak, our IAM (identity and access
+management), and sends a token with each request. The [API gateway](paths/service-calls/README.md#the-api-gateway)
+checks it and picks the service. The user service opens and closes accounts and tells the transaction service each
+account's state. Only the wallet service changes balances. The [tenant manager](paths/tenant/README.md) creates tenants
+and keeps their basics, such as the currencies.
 
-**Later, tokens won't reach the browser.** In the first version the web app holds the token. After that, a Backend for
-Frontend keeps it on the server and gives the browser a session cookie.
+**Later, tokens won't reach the browser.** In the first version the user app holds the token. After that, the gateway
+keeps it and gives the browser a session cookie.
 
 ## How the services talk
 
@@ -54,12 +55,8 @@ We decided these on 22 December 2026, for [step 1](step-1-plan.md):
 - **After closing:** we disable the login and keep the records for a time the tenant sets. Staff can reopen the account.
 - **Personal details:** the user service keeps the legal name and birth date, and Keycloak keeps only the login.
 
-We decided these on 23 December 2026, for the [wallet](paths/wallet/README.md):
-
-- **A wallet** is one row for a user, a currency and a type, cash or promo.
-- **A win** is split the way its bet was paid.
-- **A reversed deposit** is refused if the user has spent the money.
-- **A correction** needs a second person above the tenant's limit.
+On 23 December 2026 we decided that a [wallet](paths/wallet/README.md) is one row for a user, a currency and a type,
+cash or promo.
 
 We decided these on 24 December 2026, for [transactions](paths/transaction/README.md):
 
@@ -77,16 +74,19 @@ And on the same day, for the parts around them:
 - **Settings:** a tenant sets everything itself, and each service keeps its own settings.
 - **[Back office](paths/back-office/README.md):** one app and one backend.
 
-We decided these on 25, 28 and 29 December 2026, for [promo](paths/promo/README.md),
-[referral](paths/referral/README.md), [fidelity](paths/fidelity/README.md) and
-[staff](paths/back-office/README.md#roles):
+We decided these on 25, 28 and 29 December 2026:
 
-- **Promo:** a tenant builds the rules in a wizard, and we hard-code none.
-- **Referral:** a user earns promo money by bringing others with a link.
-- **Fidelity:** a user earns points on transactions, and turns them into promo money or a gift.
-- **Staff:** five fixed roles, in the same realm as the tenant's users.
+- **[Promo](paths/promo/README.md):** a tenant builds the rules in a wizard, and we hard-code none.
+- **[Referral](paths/referral/README.md):** a user earns promo money by bringing others with a link.
+- **[Fidelity](paths/fidelity/README.md):** a user earns points on transactions, and turns them into promo money or a
+  gift.
+- **[Staff](paths/back-office/README.md#roles):** five fixed roles, in the same realm as the tenant's users.
 - **[Notifications](paths/notification/README.md):** messages in the app and by email, with texts the tenant can change.
-- **Adapter:** one service with a part for each provider. A tenant's own system calls our API instead.
+- **Adapter:** one service with a part for each provider, and no database. A tenant's own system calls our API instead.
+- **API gateway:** our own, on Spring Cloud Gateway ([why not Kong](paths/service-calls/README.md#why-not-kong)).
+- **Databases:** [three PostgreSQL servers](step-1-plan.md#where-it-runs) for money, accounts and the rest, and more
+  when we need them.
+- **Monitoring:** Grafana, with Prometheus, Loki and Tempo.
 - **Copies:** [two of each service](step-1-plan.md#copies) that bets need, and one of each database at first.
 
 ## Features per service

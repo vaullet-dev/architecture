@@ -84,6 +84,8 @@ We also refuse two choices that lose money:
 
 - **A user we don't know** gets an [account and a wallet](../user/README.md#a-user-who-arrives-with-a-transaction)
   first.
+- **A transaction from a provider keeps the provider's name and the provider's own ID for it.** The adapter stores
+  nothing, so this is how we find it again.
 - **The first transition wins.** If staff approve just before the user cancels, we refuse the cancel and show the
   current status.
 - **The amount and currency never change** after the start.
@@ -95,9 +97,6 @@ We also refuse two choices that lose money:
 
 The wallet does its part during the transition, and refuses if there isn't enough money. Promo, Fidelity and Referral
 hear about it afterwards, through the [message relay](../relay/README.md), so no transaction waits for them.
-
-Promo runs a rule when a type reaches the status that the rule names. Fidelity and
-Referral count the types that the tenant picked, once a transaction closes as done.
 
 ## Open questions
 
