@@ -77,16 +77,16 @@ And on the same day, for the parts around them:
 - **[Back office](paths/back-office/README.md):** one app and one backend.
 - **Reports:** each service calculates its part, and the office backend caches the answers.
 
-We decided these on 25 and 28 December 2026, for [promo](paths/promo/README.md),
+We decided these on 25, 28 and 29 December 2026, for [promo](paths/promo/README.md),
 [referral](paths/referral/README.md), [fidelity](paths/fidelity/README.md) and
 [staff](paths/back-office/README.md#roles):
 
 - **A promo** is promo money in a promo wallet.
 - **Promo rules:** a tenant builds them in a wizard, and we hard-code none.
 - **Referral:** a user earns promo money by bringing others with a link.
-- **Fidelity:** a user earns points on transactions, and turns them into promo money or a gift. Points have one
-  wallet, without a currency.
+- **Fidelity:** a user earns points on transactions, and turns them into promo money or a gift.
 - **Staff:** five fixed roles, in the same realm as the tenant's users.
+- **Copies:** [two of each service](step-1-plan.md#copies) that bets need, and one of each database at first.
 
 ## Features per service
 
@@ -111,4 +111,3 @@ These actions have no steps yet: ask for a refund, subscribe.
 ## Open questions
 
 - Other actions the end user needs.
-- How many copies of each service run.

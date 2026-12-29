@@ -50,6 +50,23 @@ We prove each one with tests:
 - **Monitoring:** metrics, logs and traces.
 - **Backups:** Hetzner storage, away from the server.
 
+## Copies
+
+The cluster is [three virtual servers on one machine](docs/adr/015-cluster-topology-three-servers-on-one-machine.md).
+
+| What | With test money | With real money |
+|---|---|---|
+| What bets need: API gateway, user, transaction and wallet services, dice game | 2 | 2 or more, on separate machines |
+| Keycloak, because bets fail [5 minutes after it stops](paths/service-calls/README.md#rules-for-tokens) | 2 | 2 or more, on separate machines |
+| Message relay | 2 | 2 or more, on separate machines |
+| Promo, Fidelity and Referral, which catch up from the relay | 1 | 2 |
+| Office backend and tenant manager, which bets don't need | 1 | 2 |
+| Each database | 1, with backups | 3, on separate machines |
+
+- **Two copies run on different virtual servers.** We can update a service, or lose one copy, without stopping bets.
+- **If the machine or a database stops, bets stop too,** until it is back or we have restored the backup.
+- **Only one copy of a service sends news** to the [relay](paths/relay/README.md#rules) at a time.
+
 ## Repositories
 
 - `gitops`, renamed and reorganized into three groups: infra for the cluster basics, platform for Keycloak, databases,
