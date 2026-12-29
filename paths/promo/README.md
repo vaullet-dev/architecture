@@ -19,6 +19,7 @@ first.
   first](../wallet/README.md#promo-money).
 - **Every active rule that matches gives its own promo.** With two birthday rules, a user gets two promos.
 - **What's left goes back to the tenant** when a promo runs out or is cancelled.
+- **Promo money from [Referral](../referral/README.md) is a promo too,** and Promo counts its bets.
 
 ## The wizard
 
@@ -75,7 +76,8 @@ birthday, so Promo stores no birth dates. A user who hasn't entered one gets no 
 
 ## Money routes
 
-The [picture on the transaction page](../transaction/README.md#money-routes) shows these too. Only Promo starts them:
+The [picture on the transaction page](../transaction/README.md#money-routes) shows these too. Promo starts them, and
+Referral uses the first one to [pay a referrer](../referral/README.md#how-we-pay-it):
 
 | Route | When |
 |---|---|
