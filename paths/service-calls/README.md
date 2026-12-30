@@ -29,8 +29,8 @@ Linkerd, calls inside the cluster aren't encrypted.
 - **A token lasts 5 minutes.** If Keycloak is down, a service carries on until its token runs out. After that, calls
   that need a token fail, and so do bets.
 - **Each permission covers one job.** The one that holds money can't open or close a wallet.
-- **A user's token stops at the first service.** That service passes on the user's ID, so nobody can reach the wallets
-  with a stolen user token.
+- **A user's token stops at the [API gateway](#the-api-gateway).** The gateway passes on the user's ID, so nobody can
+  reach the wallets with a stolen user token. A staff member's token stops at the office backend.
 - **When Kafka replaces the [message relay](../relay/README.md),** services sign in to it with the same tokens.
 
 **Linkerd's main certificate has an end date.** If we miss it, all calls between services fail. We get an alert 30 days
@@ -48,6 +48,7 @@ A call needs one if it can move money, change an account or read an email addres
 
 | Caller | What it may do |
 |---|---|
+| API gateway | What a user or a tenant's own system asks for, with the user's ID |
 | Transaction service | Move money in wallets, create a user, send a payout to the adapter |
 | Adapter | Start or change a transaction |
 | User service | Open and close wallets, report an account's state, start a payout, take back promo money and points |
@@ -58,6 +59,35 @@ A call needs one if it can move money, change an account or read an email addres
 | User service, transaction service, Promo, Fidelity, Referral | Send news to the relay |
 
 False news could make Promo give out money, so sending it needs a token. Reading it doesn't.
+
+## The API gateway
+
+A call from the user app or a tenant's own system reaches the API gateway first. The gateway checks who is calling,
+picks the service, and passes on the user's ID and the tenant. Staff go through the office backend instead, and game
+providers and banks through the [adapter](../../arch.md#how-the-services-talk).
+
+It is a small Java service of ours, built on Spring Cloud Gateway. **It holds no business logic and has no database,**
+so we can swap it without touching the services behind it.
+
+### Why not Kong
+
+We compared the two on 29 December 2026. Each tenant has its own Keycloak realm, and each realm signs its tokens with
+its own keys. So with each new tenant, the gateway has to accept new keys.
+
+| | Spring Cloud Gateway | Kong, free version |
+|---|---|---|
+| A new tenant | It reads our tenant list and [accepts the new realm without a restart](https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/multitenancy.html) | We [upload the realm's key](https://developer.konghq.com/support/configure-kong-to-handle-public-key-rotation-for-consumer-credentials-without-hardcoding-the-public-key/) |
+| A realm changes its key | It fetches the new one | We upload the new one |
+| What we look after | A small service in Java, like our others | One more product, with settings for each tenant |
+| New versions | Free | [Stops at 3.9](https://github.com/docker-library/official-images/blob/master/library/kong), and only the paid version goes on |
+| Limits and API keys | We build what we need | Ready to use |
+
+Kong has a plugin that fetches the keys, but
+[only in the paid version](https://developer.konghq.com/plugins/openid-connect/reference/). Traefik is already our way
+in, and its [token check](https://doc.traefik.io/traefik/reference/routing-configuration/http/middlewares/jwt/) is also
+only in the paid product.
+
+We look at Kong again if outside developers use our API with keys, plans and quotas.
 
 ## Open questions
 

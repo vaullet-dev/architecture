@@ -28,7 +28,7 @@ We finish the user path before we start the others.
 |---|---|---|
 | 1 | **Decisions** | Done on 22 December 2026, see the [architecture page](arch.md#decisions) |
 | 2 | **Foundation:** repositories, build checks, local setup, deployment, network rules, monitoring, backups | An empty service reaches production from a merge, a service that isn't on its list can't call it, its traces show up, and a test restore works |
-| 3 | **User path:** a small [tenant manager](paths/tenant/README.md), sign up, sign in, personal details, wallet creation, balances, close and reopen an empty account | A new user in each tenant gets one empty wallet, a repeated request changes nothing, a closed account can't sign in, and no tenant sees another's users |
+| 3 | **User path:** the [API gateway](paths/service-calls/README.md#the-api-gateway), a small [tenant manager](paths/tenant/README.md), sign up, sign in, personal details, wallet creation, balances, close and reopen an empty account | A new user in each tenant gets one empty wallet, a repeated request changes nothing, a closed account can't sign in, and no tenant sees another's users |
 | 4 | **State machine:** the tenants' own types, statuses and transitions, money routes, the checks before a workflow goes live, the adapter, deposit and withdrawal with the stand-in for the bank, blocking an account, closing one that has money, a transaction that creates its user | Three tenants run different workflows on the same code, a workflow that could lose money can't go live, the money tests pass, a closing account pays out once, and two first transactions at once create one user |
 | 5 | **Dice game** | A user plays in the app, and the load target holds |
 | 6 | **Back office** and its backend, with screens for users and reports, and the tool for new tenants | Staff change a workflow on screen, running transactions finish under the old version, and a role that isn't allowed gets a 403 |
@@ -50,7 +50,10 @@ We prove each one with tests:
 - **Server:** the existing Kubernetes cluster, deployed by Argo CD. Each old service stays until the new one replaces
   it.
 - **Environments:** local with Docker Compose, and production.
-- **Monitoring:** metrics, logs and traces.
+- **Databases:** three PostgreSQL servers: one for money (transactions, wallets), one for accounts (users, logins,
+  tenants) and one for the rest. Transactions and wallets share one, so a restore brings both back to the same moment.
+  We can move a database to its own server later.
+- **Monitoring:** Grafana, with Prometheus for metrics, Loki for logs and Tempo for traces.
 - **Backups:** Hetzner storage, away from the server.
 
 ## Copies
@@ -64,17 +67,18 @@ The cluster is [three virtual servers on one machine](docs/adr/015-cluster-topol
 | Message relay | 2 | 2 or more, on separate machines |
 | Promo, Fidelity, Referral and notifications, which catch up from the relay | 1 | 2 |
 | Office backend and tenant manager, which bets don't need | 1 | 2 |
-| Each database | 1, with backups | 3, on separate machines |
+| Each PostgreSQL server | 1, with backups | 3, on separate machines |
 
 - **Two copies run on different virtual servers.** We can update a service, or lose one copy, without stopping bets.
-- **If the machine or a database stops, bets stop too,** until it is back or we have restored the backup.
+- **If the machine stops, or the PostgreSQL server for money or accounts, bets stop too,** until it is back or we have
+  restored the backup. Bets go on without the third one.
 - **Only one copy of a service sends news** to the [relay](paths/relay/README.md#rules) at a time.
 
 ## Repositories
 
 - `gitops`, renamed and reorganized into three groups: infra for the cluster basics, platform for Keycloak, databases,
   secrets and monitoring, and apps for our services.
-- One for each service: user, transaction, wallet, tenant manager, office backend, adapter and dice game.
+- One for each service: API gateway, user, transaction, wallet, tenant manager, office backend, adapter and dice game.
 - One for each frontend: user app and back office.
 - A shared Java library, and this repository.
 

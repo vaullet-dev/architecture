@@ -14,7 +14,7 @@ Keycloak does everything about the login, on its own pages.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="wallet-creation-dark.svg">
-  <img alt="How an account and its wallet open: Keycloak, web app, API gateway, then the user service finds the account or creates the user and has the wallet service open an empty wallet" src="wallet-creation-light.svg">
+  <img alt="How an account and its wallet open: Keycloak, user app, API gateway, then the user service finds the account or creates the user and has the wallet service open an empty wallet" src="wallet-creation-light.svg">
 </picture>
 
 - **Register and sign in end in the same request.** If a user leaves before the wallet opens, the next sign-in opens it.
@@ -44,9 +44,9 @@ A tenant's system can send a transaction for a user we don't know, such as a cus
 
 ## Personal details
 
-The user service keeps the legal name and birth date, because we need them after Keycloak deletes the login. The web app
-asks for them before the first deposit. Once we have verified the name, the user can't change it. We also keep when the
-user agreed to [offers by email](../notification/README.md#rules).
+The user service keeps the legal name and birth date, because we need them after Keycloak deletes the login. The user
+app asks for them before the first deposit. Once we have verified the name, the user can't change it. We also keep when
+the user agreed to [offers by email](../notification/README.md#rules).
 
 ## Account states
 

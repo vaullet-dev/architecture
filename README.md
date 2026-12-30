@@ -11,14 +11,25 @@ betting platforms.
 > **Status, December 2026:** we are redesigning Vaullet from the ground up. The high-level design on this page is a
 > draft, and we haven't built it yet. The earlier version still runs at [vaullet.dev](https://vaullet.dev).
 
-## The system in one picture
+## The system in two pictures
+
+The services, and how they talk to each other and to the outer world:
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/design/system-design-dark.svg">
-  <img alt="System design: end user, web app, Keycloak, API gateway, tenant manager, and the user, wallet and transaction services, each service with its own database" src="docs/design/system-design-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/design/service-calls-dark.svg">
+  <img alt="Game providers and banks reach the transaction service through the adapter. The user and transaction services call each other and the wallet service, and Referral, Fidelity, Promo and notifications use the message relay" src="docs/design/service-calls-light.svg">
 </picture>
 
-[The architecture page](arch.md) explains the picture and shows which service does each step. The
+Everything that runs, with the apps on the left and the databases below. Click it to move around and zoom:
+
+<a href="https://vaullet-dev.github.io/architecture/">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/design/system-design-dark.svg">
+  <img alt="The whole system, from the apps through the API gateway, office backend and adapter to the core services, three PostgreSQL servers and shared tools. Opens the whiteboard" src="docs/design/system-design-light.svg">
+</picture>
+</a>
+
+[The architecture page](arch.md) explains both and shows which service does each step. The
 [business rules](business-rules.md) say what each tenant runs and what it can set. The [step 1 plan](step-1-plan.md)
 lists what we build first.
 
@@ -37,7 +48,7 @@ We design Vaullet one path at a time, and each path has its own page.
 | [Referral](paths/referral/README.md) | How a user earns promo money by bringing other users | Agreed |
 | [Message relay](paths/relay/README.md) | How the services hear what happened | Agreed |
 | [Notifications](paths/notification/README.md) | How a user hears from a tenant, in the app and by email | Agreed |
-| [Calls between services](paths/service-calls/README.md) | How a service knows who is calling, and what the caller may do | Agreed |
+| [Calls between services](paths/service-calls/README.md) | How a service knows who is calling, what the caller may do, and which API gateway we use | Agreed |
 | [Back office](paths/back-office/README.md) | What a tenant's staff see and set, their roles, and how reports work | Agreed |
 
 ## The earlier version

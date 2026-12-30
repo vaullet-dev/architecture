@@ -28,6 +28,7 @@ These rules hold while it works, and after:
 - **If the only super admin leaves,** our staff invite a new one with the same tool.
 - **It never touches another service's database.** It logs each action our staff take.
 - **The other services keep a copy of the tenant list and the basics,** so they work while the tenant manager is down.
+  The API gateway and the adapter have no database, so they keep it in memory.
 
 ## Who keeps which settings
 
@@ -48,9 +49,9 @@ The tenant manager also sets the languages and the email address in the tenant's
 
 - **Logins:** one Keycloak server, with a realm for each tenant. Its users and its
   [staff](../back-office/README.md#roles) share the realm. The same email at two tenants gives two accounts.
-- **Data:** one PostgreSQL schema for each tenant, in each service's database. The user's token names the tenant, or the
-  calling [service](../service-calls/README.md#realms-and-tenants) does, and the service picks the schema at the start
-  of each database transaction. If the code forgets, the query fails.
+- **Data:** one PostgreSQL schema for each tenant, in each service's database. Each call
+  [names the tenant](../service-calls/README.md#realms-and-tenants), which the API gateway reads from the user's token,
+  and the service picks the schema at the start of each database transaction. If the code forgets, the query fails.
 - **Sign-in at the shop:** the shop's login system connects to its realm through OpenID Connect or SAML.
 - **Addresses:** a subdomain for each tenant, such as `bet.vaullet.dev`, so the browser keeps the apps apart.
 
