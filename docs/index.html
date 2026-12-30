@@ -56,7 +56,8 @@
   let used = false;                   // has the viewer moved or zoomed yet?
 
   const wide = () => (board.clientWidth - 2 * EDGE) / width;
-  const whole = () => Math.min(wide(), (board.clientHeight - 2 * EDGE) / height);
+  const room = () => document.querySelector('aside').offsetTop;  // the height above the boxes at the bottom
+  const whole = () => Math.min(wide(), (room() - 2 * EDGE) / height);
 
   function draw() {
     const w = board.clientWidth, h = board.clientHeight;
@@ -70,7 +71,7 @@
   function show(scale, top) {
     k = scale;
     x = (board.clientWidth - width * k) / 2;
-    y = top ?? (board.clientHeight - height * k) / 2;
+    y = top ?? (room() - height * k) / 2;
     draw();
   }
   // A wide screen starts at the top with text that's big enough to read. A phone starts with the whole picture.
