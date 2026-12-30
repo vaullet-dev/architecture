@@ -20,12 +20,14 @@ The services, and how they talk to each other and to the outer world:
   <img alt="Game providers and banks reach the transaction service through the adapter. The user and transaction services call each other and the wallet service, and Referral, Fidelity, Promo and notifications use the message relay" src="docs/design/service-calls-light.svg">
 </picture>
 
-Everything that runs, with the apps on the left and the databases below:
+Everything that runs, with the apps on the left and the databases below. Click it to move around and zoom:
 
+<a href="https://vaullet-dev.github.io/architecture/">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/design/system-design-dark.svg">
-  <img alt="The whole system: apps and outside systems, Traefik, the API gateway, office backend, adapter and tenant manager, the core services with the message relay, three PostgreSQL servers, and shared tools such as Keycloak and monitoring" src="docs/design/system-design-light.svg">
+  <img alt="The whole system, from the apps through the API gateway, office backend and adapter to the core services, three PostgreSQL servers and shared tools. Opens the whiteboard" src="docs/design/system-design-light.svg">
 </picture>
+</a>
 
 [The architecture page](arch.md) explains both and shows which service does each step. The
 [business rules](business-rules.md) say what each tenant runs and what it can set. The [step 1 plan](step-1-plan.md)

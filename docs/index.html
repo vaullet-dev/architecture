@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaullet, the whole system</title>
+<!-- The whiteboard, for moving around and zooming. GitHub Pages serves this folder, and .nojekyll makes it serve the
+     files as they are. tools/diagrams/design.js draws the picture, as system-board. -->
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: light-dark(#fff, #0d1117);
+    --panel: light-dark(#fff, #161b22);
+    --hover: light-dark(#eef1f4, #262c36);
+    --ink: light-dark(#1f2328, #f0f6fc);
+    --line: light-dark(#818b98, #656c76);
+    --link: light-dark(#0969da, #4493f8);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  #board { position: fixed; inset: 0; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #board.held { cursor: grabbing; }
+  #board svg { display: block; width: 100%; height: 100%; }
+  aside, nav { position: fixed; bottom: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  aside { left: 16px; padding: 10px 14px; }
+  aside p { margin: 0; }
+  a { color: var(--link); }
+  nav { right: 16px; display: flex; overflow: hidden; }
+  button { min-width: 44px; height: 44px; padding: 0 14px; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+  button:hover { background: var(--hover); }
+  #in, #out { font-size: 24px; line-height: 1; }
+  output { align-self: center; width: 48px; text-align: center; }
+  :focus-visible { outline: 3px solid #7fb2f0; outline-offset: -3px; }
+  @media (max-width: 800px) { aside { right: 16px; bottom: 76px; } }
+  @media (pointer: coarse) { .mouse { display: none; } }
+</style>
+</head>
+<body>
+<div id="board" tabindex="0"></div>
+<aside>
+  <p>A draft of the new Vaullet. <a href="https://github.com/vaullet-dev/architecture/blob/master/arch.md">Read about it</a></p>
+  <p id="hint">Drag to move, <span class="mouse">scroll to go up and down, </span>pinch <span class="mouse">or Ctrl + scroll </span>to zoom.</p>
+</aside>
+<nav aria-label="Zoom">
+  <button id="out" aria-label="Zoom out">−</button>
+  <output id="size"></output>
+  <button id="in" aria-label="Zoom in">+</button>
+  <button id="all">Show all</button>
+</nav>
+<script>
+  const EDGE = 24, KEEP = 160;
+  const $ = id => document.getElementById(id), board = $('board');
+  const dark = matchMedia('(prefers-color-scheme: dark)');
+  let svg, width, height;             // the picture and its size
+  let x = 0, y = 0, k = 1;            // where its corner is on the screen, and its scale
+  let used = false;                   // has the viewer moved or zoomed yet?
+
+  const wide = () => (board.clientWidth - 2 * EDGE) / width;
+  const whole = () => Math.min(wide(), (board.clientHeight - 2 * EDGE) / height);
+
+  function draw() {
+    const w = board.clientWidth, h = board.clientHeight;
+    // Some of the picture always stays on the screen, so nobody gets lost.
+    x = Math.min(w - KEEP, Math.max(KEEP - width * k, x));
+    y = Math.min(h - KEEP, Math.max(KEEP - height * k, y));
+    // Moving the viewBox, and not the element, keeps the text sharp at every size.
+    svg.setAttribute('viewBox', [-x / k, -y / k, w / k, h / k].join(' '));
+    $('size').textContent = Math.round(k * 100) + '%';
+  }
+  function show(scale, top) {
+    k = scale;
+    x = (board.clientWidth - width * k) / 2;
+    y = top ?? (board.clientHeight - height * k) / 2;
+    draw();
+  }
+  // A wide screen starts at the top with text that's big enough to read. A phone starts with the whole picture.
+  const start = () => board.clientWidth > 900 ? show(wide(), EDGE) : show(whole());
+
+  function touched() { used = true; $('hint').hidden = true; }
+  function move(dx, dy) { x += dx; y += dy; touched(); draw(); }
+  function zoom(by, cx = board.clientWidth / 2, cy = board.clientHeight / 2) {
+    const next = Math.min(4, Math.max(whole() * 0.8, k * by));
+    x = cx - (cx - x) * next / k;
+    y = cy - (cy - y) * next / k;
+    k = next;
+    touched();
+    draw();
+  }
+
+  board.addEventListener('wheel', e => {
+    e.preventDefault();
+    const unit = e.deltaMode ? 24 : 1;
+    // A pinch on a trackpad arrives as a scroll with Ctrl.
+    if (e.ctrlKey || e.metaKey) zoom(Math.exp(-Math.max(-60, Math.min(60, e.deltaY * unit)) * 0.006), e.clientX, e.clientY);
+    else move(-e.deltaX * unit, -e.deltaY * unit);
+  }, { passive: false });
+
+  // One finger or the mouse moves the picture, and two fingers zoom.
+  const held = new Map();
+  board.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    board.setPointerCapture(e.pointerId);
+    held.set(e.pointerId, [e.clientX, e.clientY]);
+    board.classList.add('held');
+  });
+  board.addEventListener('pointermove', e => {
+    const was = held.get(e.pointerId), now = [e.clientX, e.clientY];
+    if (!was) return;
+    held.set(e.pointerId, now);
+    const other = [...held].find(([id]) => id !== e.pointerId)?.[1];
+    if (!other) return move(now[0] - was[0], now[1] - was[1]);
+    const far = p => Math.hypot(p[0] - other[0], p[1] - other[1]);
+    x += (now[0] - was[0]) / 2;
+    y += (now[1] - was[1]) / 2;
+    zoom(far(now) / Math.max(1, far(was)), (now[0] + other[0]) / 2, (now[1] + other[1]) / 2);
+  });
+  for (const end of ['pointerup', 'pointercancel']) board.addEventListener(end, e => {
+    held.delete(e.pointerId);
+    if (!held.size) board.classList.remove('held');
+  });
+
+  // Safari on a Mac reports a trackpad pinch in its own way.
+  let pinch = 1;
+  board.addEventListener('gesturestart', e => { e.preventDefault(); pinch = 1; });
+  board.addEventListener('gesturechange', e => {
+    e.preventDefault();
+    if (!held.size) zoom(e.scale / pinch, e.clientX, e.clientY);
+    pinch = e.scale;
+  });
+
+  const KEYS = {
+    ArrowLeft: () => move(80, 0), ArrowRight: () => move(-80, 0), ArrowUp: () => move(0, 80), ArrowDown: () => move(0, -80),
+    '+': () => zoom(1.25), '=': () => zoom(1.25), '-': () => zoom(0.8), 0: () => show(whole()),
+  };
+  board.addEventListener('keydown', e => {
+    if (!KEYS[e.key] || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    KEYS[e.key]();
+  });
+  $('in').addEventListener('click', () => zoom(1.25));
+  $('out').addEventListener('click', () => zoom(0.8));
+  $('all').addEventListener('click', () => { touched(); show(whole()); });
+
+  async function load() {
+    const file = await fetch(`design/system-board-${dark.matches ? 'dark' : 'light'}.svg`);
+    board.innerHTML = await file.text();
+    svg = board.querySelector('svg');
+    ({ width, height } = svg.viewBox.baseVal);
+    used ? draw() : start();
+  }
+  dark.addEventListener('change', load);
+  addEventListener('resize', () => svg && (used ? draw() : start()));
+  load();
+</script>
+</body>
+</html>

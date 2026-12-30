@@ -80,22 +80,55 @@ function drawDesign() {
     }
   }
 
+  // The whole system, drawn twice: system-design fits on a page, and system-board has more room, for the whiteboard in
+  // docs/index.html. A change to the system goes into both.
+  const SYSTEM = 'The whole system, from left to right. The user app, a tenant’s own system, the back office, game providers and banks come in through Traefik, the HTTPS entry. Behind it, Keycloak signs in users, staff and our services. The API gateway serves the user app and the tenant’s system: it checks tokens and calls the services in the core. The office backend serves the back office. The adapter translates between the transaction service and the game providers and banks. Our own staff use a command line tool, which calls the tenant manager. It creates each tenant’s realm in Keycloak and its schemas in the core, and every service copies the tenant’s basics. In the core, the user and transaction services call each other and the wallet service, and send news to the message relay. Notifications, Referral, Fidelity and Promo read the news. Notifications asks the user service for the address and language, and sends emails through an email provider. The other three send news too, and start transactions to give promo money or points. The databases are on three PostgreSQL servers: 1 for money, 2 for accounts and 3 for the rest, with backups on Hetzner storage. Everything we run uses Kubernetes, Argo CD, Linkerd, OpenBao, and Grafana with Prometheus, Loki and Tempo.';
+  const outlined = (p, x, y, w, name, does) => {
+    p.action(x, y, w, 64, '');
+    p.text(x + w / 2, y + 27.3, name, 18, 'middle', undefined, 600);
+    p.text(x + w / 2, y + 49, does, 17);
+  };
+  const relay = (p, x, y, w, h) => {
+    p.box(x, y, w, h, 'gray', '');
+    [['Message', 18, 600], ['relay', 18, 600], ['Kafka', 17, 400], ['later', 17, 400]]
+      .forEach(([s, size, weight], i) => p.text(x + w / 2, y + h / 2 - 33 + 22 * i + size * 0.35, s, size, 'middle', ON_FILL, weight));
+  };
+  const servers = (p, y, w, each, step) => {
+    p.section(10, y, w, 150, 'PostgreSQL, three servers. The number on a box shows which one it uses');
+    [['1. Money', 'wallets, transactions'], ['2. Accounts', 'users, logins, tenants'], ['3. The rest', 'promos, points, referrals,', 'messages, news, reports']]
+      .forEach((list, n) => {
+        const x = 30 + step * n;
+        p.database(x, y + 20, each, 110, 'gray', '');
+        list.forEach((s, i) => p.text(x + each / 2, y + 81.5 - 11 * (list.length - 1) + 22 * i + (i ? 6 : 6.3), s, i ? 17 : 18, 'middle', ON_FILL, i ? 400 : 600));
+      });
+  };
+  const tools = (p, y, w, step) => {
+    p.title(14, y - 14, 'Everything we run uses these');
+    [['Kubernetes', 'three virtual servers'], ['Argo CD', 'installs all from Git'], ['Linkerd', 'encrypts the calls', 'between services'],
+      ['OpenBao', 'passwords and keys'], ['Monitoring', 'Grafana, Prometheus,', 'Loki, Tempo']]
+      .forEach((list, i) => p.box(10 + step * i, y, w, 88, 'gray', ...list));
+  };
+  const legend = (p, y) => {
+    [[10, 'blue', 'accounts', 'green', 'wallets'], [240, 'orange', 'transactions', 'yellow', 'rewards'],
+      [470, 'purple', 'administration', 'teal', 'talks to the outside'], [700, 'gray', 'shared tools', null, 'outer world']]
+      .forEach(([x, c1, s1, c2, s2]) => { p.key(x, y, c1, s1); p.key(x, y + 30, c2, s2); });
+    p.arrow([990, y], [1050, y]);
+    p.text(1062, y + 5, 'waits for the answer', 16, 'start');
+    p.later([990, y + 30], [1050, y + 30]);
+    p.text(1062, y + 35, 'news, nobody waits', 16, 'start');
+  };
+
   picture('system-design', 1300, 1426,
-    'The whole system, from left to right. The user app, a tenant’s own system, the back office, game providers and banks come in through Traefik, the HTTPS entry. Behind it, Keycloak signs in users, staff and our services. The API gateway serves the user app and the tenant’s system: it checks tokens and calls the services in the core. The office backend serves the back office. The adapter translates between the transaction service and the game providers and banks. Our own staff use a command line tool, which calls the tenant manager. It creates each tenant’s realm in Keycloak and its schemas in the core, and every service copies the tenant’s basics. In the core, the user and transaction services call each other and the wallet service, and send news to the message relay. Notifications, Referral, Fidelity and Promo read the news. Notifications asks the user service for the address and language, and sends emails through an email provider. The other three send news too, and start transactions to give promo money or points. The databases are on three PostgreSQL servers: 1 for money, 2 for accounts and 3 for the rest, with backups on Hetzner storage. Everything we run uses Kubernetes, Argo CD, Linkerd, OpenBao, and Grafana with Prometheus, Loki and Tempo.',
+    SYSTEM,
     p => {
-      const outlined = (x, y, w, name, does) => {
-        p.action(x, y, w, 64, '');
-        p.text(x + w / 2, y + 27.3, name, 18, 'middle', undefined, 600);
-        p.text(x + w / 2, y + 49, does, 17);
-      };
       // Each group on the left sits in the row of the box that it calls behind Traefik.
       p.title(14, 36, 'Apps and outside systems');
       p.box(10, 58, 186, 64, 'purple', 'Command line tool', 'for our own staff');
       p.box(10, 388, 186, 64, 'teal', 'User app', 'React, for end users');
-      outlined(10, 476, 186, 'Tenant’s system', 'uses our API');
+      outlined(p, 10, 476, 186, 'Tenant’s system', 'uses our API');
       p.box(10, 596, 186, 64, 'purple', 'Back office', 'Angular, for tenants');
-      outlined(10, 716, 186, 'Game providers', 'bets and wins');
-      outlined(10, 804, 186, 'Banks', 'deposits, payouts');
+      outlined(p, 10, 716, 186, 'Game providers', 'bets and wins');
+      outlined(p, 10, 804, 186, 'Banks', 'deposits, payouts');
 
       p.box(248, 256, 76, 612, 'gray', 'Traefik', 'HTTPS', 'way in');
       for (const y of [420, 508, 628, 748, 836]) p.arrow([196, y], [246, y]);
@@ -141,9 +174,7 @@ function drawDesign() {
       p.arrow([676, 312], [690, 312]);
       p.arrow([692, 274], [586, 274]);
 
-      p.box(948, 293, 96, 543, 'gray', '');
-      [['Message', 18, 600], ['relay', 18, 600], ['Kafka', 17, 400], ['later', 17, 400]]
-        .forEach(([s, size, weight], i) => p.text(996, 531.5 + 22 * i + size * 0.35, s, size, 'middle', '#1f2328', weight));
+      relay(p, 948, 293, 96, 543);
       p.server(1044, 836, 'gray', 3);
       p.later([900, 312], [946, 312]);
       p.later([900, 792], [946, 792]);
@@ -163,30 +194,109 @@ function drawDesign() {
       p.arrow([1184, 878], [1184, 908], [796, 908], [796, 838]);
       p.text(990, 930, 'to give promo money or points, they start a transaction', 16);
 
-      outlined(1094, 58, 178, 'Email provider', 'sends our emails');
+      outlined(p, 1094, 58, 178, 'Email provider', 'sends our emails');
       p.arrow([1183, 256], [1183, 124]);
 
-      p.section(10, 1014, 990, 150, 'PostgreSQL, three servers. The number on a box shows which one it uses');
-      [[30, '1. Money', 'wallets, transactions'], [355, '2. Accounts', 'users, logins, tenants'], [680, '3. The rest', 'promos, points, referrals,', 'messages, news, reports']]
-        .forEach(([x, ...list]) => {
-          p.database(x, 1034, 300, 110, 'gray', '');
-          list.forEach((s, i) => p.text(x + 150, 1095.5 - 11 * (list.length - 1) + 22 * i + (i ? 6 : 6.3), s, i ? 17 : 18, 'middle', '#1f2328', i ? 400 : 600));
-        });
+      servers(p, 1014, 990, 300, 325);
       p.box(1080, 1052, 210, 74, 'gray', 'Backups', 'on Hetzner storage');
       p.arrow([1000, 1089], [1078, 1089]);
 
-      p.title(14, 1222, 'Everything we run uses these');
-      [['Kubernetes', 'three virtual servers'], ['Argo CD', 'installs all from Git'], ['Linkerd', 'encrypts the calls', 'between services'],
-        ['OpenBao', 'passwords and keys'], ['Monitoring', 'Grafana, Prometheus,', 'Loki, Tempo']]
-        .forEach((list, i) => p.box(10 + 261 * i, 1236, 236, 88, 'gray', ...list));
+      tools(p, 1236, 236, 261);
+      legend(p, 1372);
+    });
 
-      [[10, 'blue', 'accounts', 'green', 'wallets'], [240, 'orange', 'transactions', 'yellow', 'rewards'],
-        [470, 'purple', 'administration', 'teal', 'talks to the outside'], [700, 'gray', 'shared tools', null, 'outer world']]
-        .forEach(([x, c1, s1, c2, s2]) => { p.key(x, 1372, c1, s1); p.key(x, 1402, c2, s2); });
-      p.arrow([990, 1372], [1050, 1372]);
-      p.text(1062, 1377, 'waits for the answer', 16, 'start');
-      p.later([990, 1402], [1050, 1402]);
-      p.text(1062, 1407, 'news, nobody waits', 16, 'start');
+  picture('system-board', 2196, 1710,
+    SYSTEM,
+    p => {
+      const above = (x, y, ...list) => list.forEach((s, i) => p.text(x, y - 10 - 20 * (list.length - 1 - i), s));
+      const beside = (x, y, ...list) => list.forEach((s, i) => p.text(x + 13, y + 20 * i, s, 16, 'start'));
+      // Each group on the left sits in the row of the box that it calls behind Traefik.
+      p.title(14, 36, 'Apps and outside systems');
+      p.box(10, 65, 190, 64, 'purple', 'Command line tool', 'for our own staff');
+      p.box(10, 499, 190, 64, 'teal', 'User app', 'React, for end users');
+      outlined(p, 10, 593, 190, 'Tenant’s system', 'uses our API');
+      p.box(10, 734, 190, 64, 'purple', 'Back office', 'Angular, for tenants');
+      outlined(p, 10, 875, 190, 'Game providers', 'bets and wins');
+      outlined(p, 10, 969, 190, 'Banks', 'deposits, payouts');
+      p.box(305, 337, 82, 713, 'gray', 'Traefik', 'HTTPS', 'way in');
+      for (const y of [531, 625, 766, 907, 1001]) p.arrow([200, y], [303, y]);
+      for (const [y, s] of [[405, 'sign-in'], [578, 'requests, with a token'], [766, 'what staff do'], [954, 'bets, wins, deposits']]) {
+        p.arrow([387, y], [573, y]);
+        above(480, y, s);
+      }
+
+      p.box(575, 48, 210, 98, 'purple', 'Tenant manager', 'creates tenants and', 'shares their basics');
+      p.server(785, 146, 'purple', 2);
+      p.arrow([200, 97], [573, 97]);
+      p.arrow([680, 146], [680, 335]);
+      beside(680, 246, 'new realm');
+      p.arrow([785, 82], [1375, 82], [1375, 284]);
+      above(1080, 82, 'new schemas');
+      p.box(575, 337, 210, 106, 'gray', 'Keycloak', 'signs in users, staff', 'and our services');
+      p.server(785, 443, 'gray', 2);
+      p.box(575, 529, 210, 98, 'teal', 'API gateway', 'Spring Cloud Gateway', 'checks tokens');
+      p.arrow([680, 529], [680, 445]);
+      beside(680, 492, 'keys');
+      p.arrow([785, 578], [978, 578]);
+      above(882, 578, 'requests, with', 'the user’s ID');
+      p.box(575, 717, 210, 98, 'purple', 'Office backend', 'roles, staff log,', 'reports, settings');
+      p.server(785, 815, 'purple', 3);
+      p.arrow([785, 766], [978, 766]);
+      above(882, 766, 'what staff do,', 'with their name');
+      p.box(575, 894, 210, 120, 'teal', 'Adapter', 'translates both ways');
+      p.arrow([785, 959], [1263, 959]);
+      above(882, 959, 'start or change', 'a transaction');
+      p.arrow([1265, 989], [787, 989]);
+      p.text(882, 1009, 'payouts');
+      p.arrow([680, 1014], [680, 1088], [105, 1088], [105, 1035]);
+      p.text(392, 1111, 'payouts');
+
+      p.section(980, 286, 1206, 856, 'The core');
+      p.box(1265, 337, 220, 106, 'blue', 'User service', 'accounts');
+      p.server(1485, 443, 'blue', 2);
+      p.box(1265, 623, 220, 98, 'green', 'Wallet service', 'holds and balances');
+      p.server(1485, 721, 'green', 1);
+      p.box(1265, 894, 220, 120, 'orange', 'Transaction service', 'state machine');
+      p.server(1485, 1014, 'orange', 1);
+      p.arrow([1265, 358], [787, 358]);
+      above(882, 358, 'logins');
+      p.arrow([1265, 390], [1022, 390], [1022, 934], [1263, 934]);
+      beside(1022, 665, 'account state,', 'payout');
+      p.arrow([1265, 910], [1158, 910], [1158, 420], [1263, 420]);
+      beside(1158, 665, 'create a', 'new user');
+      p.arrow([1375, 443], [1375, 621]);
+      beside(1375, 528, 'open and', 'close wallets');
+      p.arrow([1375, 894], [1375, 723]);
+      beside(1375, 804, 'hold, take, release', 'or add money');
+
+      relay(p, 1688, 384, 98, 630);
+      p.server(1786, 1014, 'gray', 3);
+      p.later([1485, 409], [1686, 409]);
+      ['new user, referrer,', 'sign-in, birthday,', 'account change'].forEach((s, i) => p.text(1590, 433 + 20 * i, s));
+      p.later([1485, 954], [1686, 954]);
+      above(1587, 954, 'each transition');
+      p.box(1958, 337, 176, 106, 'teal', 'Notifications', 'app and email');
+      p.server(2134, 443, 'teal', 3);
+      p.later([1786, 409], [1956, 409]);
+      p.arrow([1958, 358], [1487, 358]);
+      above(1737, 358, 'address, language');
+      p.section(1936, 510, 220, 528, 'Rewards');
+      [[578, 'Referral', 'pays referrers'], [766, 'Fidelity', 'points and gifts'], [954, 'Promo', 'promo rules']].forEach(([y, name, does]) => {
+        p.box(1958, y - 42, 176, 84, 'yellow', name, does);
+        p.server(2134, y + 42, 'yellow', 3);
+        p.later([1786, y - 13], [1956, y - 13]);
+        p.later([1958, y + 13], [1788, y + 13]);
+      });
+      p.arrow([2046, 1038], [2046, 1088], [1375, 1088], [1375, 1016]);
+      p.text(1710, 1111, 'to give promo money or points, they start a transaction');
+      outlined(p, 1958, 65, 176, 'Email provider', 'sends our emails');
+      p.arrow([2046, 337], [2046, 131]);
+
+      servers(p, 1250, 1650, 500, 555);
+      p.box(1916, 1281, 270, 88, 'gray', 'Backups', 'on Hetzner storage');
+      p.arrow([1660, 1325], [1914, 1325]);
+      tools(p, 1514, 404, 443);
+      legend(p, 1660);
     });
 
   picture('features-per-service', 1300, 822,
