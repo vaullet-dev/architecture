@@ -3,7 +3,8 @@
 These rules apply to all tenants and their users. This page is a draft, and we haven't built any of it yet.
 
 Vaullet has four parts: **Wallet** for money, **Promo** for promo money, **Fidelity** for loyalty points and
-**Referral** for users who bring other users.
+**Referral** for users who bring other users. We left out subscriptions, because payments that repeat need a service of
+their own.
 
 ## Tenants
 
@@ -59,6 +60,7 @@ account and correct that.
 
 - A user can hold several currencies, with a cash wallet and a promo wallet for each. Points have
   one wallet, without a currency.
+- Users can't move money between their currencies yet, or send it to each other. Each transaction moves one currency.
 - Bets and payments use cash first, then promo money. A tenant can choose cash only or promo only for a type. A win is
   split the same way as its bet.
 - If a bank takes back a deposit that the user has spent, we refuse the reversal and staff settle it.
@@ -97,10 +99,5 @@ by email only if the user agreed to them. The [notifications page](paths/notific
 
 Each tenant sees all its transactions, its balances, the promos and points it still owes, and what its
 referrers earned. The [back office](paths/back-office/README.md#reports) shows how reports work.
-
-## Open questions
-
-- Can a user move money between their own currencies, or send it to another user? Each needs a new money route.
-  Proposal: not yet, and each transaction moves one currency.
 
 [All paths](README.md#the-paths)

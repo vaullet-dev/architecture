@@ -101,15 +101,13 @@ picture.
   <img alt="Features per service: the steps for register, sign in, reset password or change login, close account, top up, pay, and see balance and history, coloured by the service that does each step" src="docs/design/features-per-service-light.svg">
 </picture>
 
-The [transaction path](paths/transaction/README.md) shows a withdrawal from start to end.
-
-These actions have no steps yet: ask for a refund, subscribe.
+The [transaction path](paths/transaction/README.md) shows a withdrawal from start to end. How a
+[refund](paths/transaction/README.md#open-questions) works is still open.
 
 ## Planned after the first version
 
 - **A payment provider** for top-ups with real money, and Linkerd before that.
-- **The message relay and Promo,** then Fidelity, Referral and notifications.
-
-## Open questions
-
-- Other actions the end user needs.
+- **The message relay and Promo,** then Fidelity, Referral and notifications. With them, users can see their
+  [promos](paths/promo/README.md#what-a-promo-is), spend [points](paths/fidelity/README.md#how-a-user-spends-points),
+  [invite friends](paths/referral/README.md#the-referral-link) and read
+  [messages](paths/notification/README.md#messages).
