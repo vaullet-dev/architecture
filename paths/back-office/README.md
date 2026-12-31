@@ -87,9 +87,4 @@ service calculates its part. The office backend puts the parts together and cach
 - **Each cached number belongs to one tenant,** and we check the role before we show it.
 - **If a service is down,** staff see its last numbers, with the time.
 
-## Later
-
-Two pages in the user app: one where each referrer sees their link, the users they brought and what they earned, and one
-where users see and use their points.
-
 [All paths](../../README.md#the-paths)

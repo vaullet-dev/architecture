@@ -36,6 +36,7 @@ at a time.
 
 - **We tell a user when they meet the condition,** in the app and by email, and say what they can earn. They can then
   send their link to friends. Users who met it before the tenant built the definition hear about it too.
+- **The app shows the referrer** their link, the users they brought and what they earned.
 - **The [notification service](../notification/README.md) sends the email,** if the user has agreed to get emails. A
   tenant with its own app gets the message through our API and shows it there.
 - **The first link counts.** If Marko opens Ana's link and then Iva's, he is Ana's referred user, unless Ana's link has

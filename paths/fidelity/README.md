@@ -37,7 +37,7 @@ rule](../promo/README.md#what-can-start-a-rule). These rules hold:
 - **Only cash earns points.** For a €10 bet paid with €6 cash and €4 promo money, the €6 count. A purchase copied from a
   shop counts in full.
 - **Parts of a point carry over** to the next period.
-- **The app shows the points that are on their way** before the period ends.
+- **The app shows the user's points,** and the ones on their way before the period ends.
 
 A user has **one points wallet** for all currencies. The [wallet service](../wallet/README.md#points) keeps it.
 
